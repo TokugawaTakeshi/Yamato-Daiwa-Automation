@@ -13,7 +13,6 @@ import GulpStreamsBasedTaskExecutor from
 import MarkupProcessingSharedState from "@MarkupProcessing/MarkupProcessingSharedState";
 
 /* ─── Applied Utils ──────────────────────────────────────────────────────────────────────────────────────────────── */
-import createImmediatelyEndingEmptyStream from "@Utils/createImmediatelyEndingEmptyStream";
 import Gulp from "gulp";
 import type VinylFile from "vinyl";
 import extractStringifiedContentFromVinylFile from "@Utils/extractStringifiedContentFromVinylFile";
@@ -25,6 +24,7 @@ import WebpackConfigGenerator from "@ECMA_ScriptProcessing/Utils/WebpackConfigGe
 import WebpackSpecialist from "@ThirdPartySolutionsSpecialists/WebpackSpecialist";
 import type TypeScript from "typescript";
 import TypeScriptSpecialist from "@ThirdPartySolutionsSpecialists/TypeScriptSpecialist";
+import StreamTypeGulpTask from "@Utils/Gulp/TasksTypes/StreamTypeGulpTask";
 
 /* ─── General Utils ──────────────────────────────────────────────────────────────────────────────────────────────── */
 import FileSystem from "fs";
@@ -60,7 +60,7 @@ export default class CompiledTypeScriptImporterForPug extends GulpStreamsBasedTa
         projectBuildingMasterConfigRepresentative.markupProcessingSettingsRepresentative;
 
     if (isUndefined(markupProcessingSettingsRepresentative)) {
-      return createImmediatelyEndingEmptyStream();
+      return StreamTypeGulpTask.createAndFinishImmediately();
     }
 
 
@@ -68,7 +68,7 @@ export default class CompiledTypeScriptImporterForPug extends GulpStreamsBasedTa
         markupProcessingSettingsRepresentative.importingFromTypeScriptSettings;
 
     if (isUndefined(importingFromTypeScriptSettings)) {
-      return createImmediatelyEndingEmptyStream();
+      return StreamTypeGulpTask.createAndFinishImmediately();
     }
 
     const dataHoldingSelfInstance: CompiledTypeScriptImporterForPug =

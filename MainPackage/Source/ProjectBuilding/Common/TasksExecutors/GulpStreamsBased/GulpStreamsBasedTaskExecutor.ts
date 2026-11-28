@@ -95,9 +95,9 @@ abstract class GulpStreamsBasedTaskExecutor {
           title: "｟ ➞□  Input ｠",
           description:
               `[ ${ this.TASK_TITLE_FOR_LOGGING } ] ` +
-              ImprovedPath.computeRelativePath({
-                basePath: this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
-                comparedPath: file.path,
+              ImprovedPath.computeRelative({
+                forWhichPath: file.path,
+                relativeToWhichPath: this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
                 alwaysForwardSlashSeparators: true
               }),
           compactLayout: true
@@ -140,9 +140,9 @@ abstract class GulpStreamsBasedTaskExecutor {
           title: "｟ □➞ Output ｠",
           description:
               `[ ${ this.TASK_TITLE_FOR_LOGGING } ] ` +
-              ImprovedPath.computeRelativePath({
-                basePath: this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
-                comparedPath: file.path,
+              ImprovedPath.computeRelative({
+                forWhichPath: file.path,
+                relativeToWhichPath: this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
                 alwaysForwardSlashSeparators: true
               }),
           compactLayout: true

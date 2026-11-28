@@ -94,6 +94,7 @@ export default abstract class VinylFileClass extends VinylFile {
 
   }
 
+
   public getContentsExpectedToBeBuffer(): Buffer {
 
     /*  ※ Because of incompatibility of the types definitions (`@types/vinyl`) with the class, TypeScript think that

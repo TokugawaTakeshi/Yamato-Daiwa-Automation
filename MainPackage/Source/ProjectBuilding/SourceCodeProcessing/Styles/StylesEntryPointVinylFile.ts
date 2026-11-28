@@ -1,21 +1,24 @@
-/* ─── Normalized settings ───────────────────────────────────────────────────────────────────────────────────────── */
+/* ━━━ < Imports ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/* ┅┅┅ Normalized Settings ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import type StylesProcessingSettings__Normalized from "@StylesProcessing/StylesProcessingSettings__Normalized";
 
-/* ─── Settings representatives ──────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Settings Representatives ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import StylesProcessingSettingsRepresentative from "@StylesProcessing/StylesProcessingSettingsRepresentative";
 
-/* ─── Vinyl FS ──────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Vinyl FS ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import type VinylFile from "vinyl";
 import VinylFileClass from "@Utils/VinylFileClass";
 
-/* ─── Utils ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Utils ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import { ImprovedPath } from "@yamato-daiwa/es-extensions-nodejs";
+/* ━━━ Imports > ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 
 class StylesEntryPointVinylFile extends VinylFileClass {
 
   public readonly sourceAbsolutePath: string;
   public readonly outputDirectoryAbsolutePath: string;
+
   public readonly actualEntryPointsGroupSettings: StylesProcessingSettings__Normalized.EntryPointsGroup;
 
 
@@ -35,8 +38,8 @@ class StylesEntryPointVinylFile extends VinylFileClass {
     this.sourceAbsolutePath = ImprovedPath.replacePathSeparatorsToForwardSlashes(initialPlainVinylFile.path);
     this.actualEntryPointsGroupSettings = actualEntryPointsGroupSettings;
 
-    this.outputDirectoryAbsolutePath = StylesProcessingSettingsRepresentative.
-        computeRelevantOutputDirectoryAbsolutePathForTargetSourceFile(
+    this.outputDirectoryAbsolutePath =
+        StylesProcessingSettingsRepresentative.computeRelevantOutputDirectoryAbsolutePathForTargetSourceFile(
           this.sourceAbsolutePath, this.actualEntryPointsGroupSettings
         );
 
@@ -47,10 +50,11 @@ class StylesEntryPointVinylFile extends VinylFileClass {
 
 namespace StylesEntryPointVinylFile {
 
-  export type ConstructorParameter = Readonly<{
-    initialPlainVinylFile: VinylFile;
-    actualEntryPointsGroupSettings: StylesProcessingSettings__Normalized.EntryPointsGroup;
-  }>;
+  export type ConstructorParameter =
+      Readonly<{
+        initialPlainVinylFile: VinylFile;
+        actualEntryPointsGroupSettings: StylesProcessingSettings__Normalized.EntryPointsGroup;
+      }>;
 
 }
 

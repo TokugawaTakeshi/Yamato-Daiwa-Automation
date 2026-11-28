@@ -49,9 +49,9 @@ class RoutingSettingsNormalizer {
     RoutingSettingsNormalizer.projectRootDirectoryAbsolutePath = projectRootDirectoryAbsolutePath;
 
     const rawRouting: unknown = ObjectDataFilesProcessor.processFile({
-      filePath: ImprovedPath.joinPathSegments([
+      filePath: ImprovedPath.joinSegments(
         projectRootDirectoryAbsolutePath, routingSettings__fromFile__rawValid.specificationFileRelativePath
-      ]),
+      ),
       synchronously: true,
       schema: ObjectDataFilesProcessor.SupportedSchemas.YAML
     });
@@ -63,7 +63,7 @@ class RoutingSettingsNormalizer {
           Object.entries(routingSettings__fromFile__rawValid.localizations ?? {})
     ) {
 
-      const routingLocalizationFileAbsolutePath: string = ImprovedPath.joinPathSegments(
+      const routingLocalizationFileAbsolutePath: string = ImprovedPath.joinSegments(
         [ projectRootDirectoryAbsolutePath, localizationFileRelativePath ],
         { alwaysForwardSlashSeparators: true }
       );
@@ -435,7 +435,7 @@ class RoutingSettingsNormalizer {
     }
 
 
-    const rawSectioningSchemaFileAbsolutePath: string = ImprovedPath.joinPathSegments(
+    const rawSectioningSchemaFileAbsolutePath: string = ImprovedPath.joinSegments(
       [
         RoutingSettingsNormalizer.projectRootDirectoryAbsolutePath,
         rawSectioningSpecification.$specificationFileRelativePath
@@ -448,10 +448,10 @@ class RoutingSettingsNormalizer {
     try {
 
       rawSectioningSchema = ObjectDataFilesProcessor.processFile({
-        filePath: ImprovedPath.joinPathSegments([
+        filePath: ImprovedPath.joinSegments(
           RoutingSettingsNormalizer.projectRootDirectoryAbsolutePath,
           rawSectioningSpecification.$specificationFileRelativePath
-        ]),
+        ),
         synchronously: true,
         schema: ObjectDataFilesProcessor.SupportedSchemas.YAML
       });
@@ -522,7 +522,7 @@ class RoutingSettingsNormalizer {
       }
 
 
-      const targetLocalizationFileAbsolutePath: string = ImprovedPath.joinPathSegments(
+      const targetLocalizationFileAbsolutePath: string = ImprovedPath.joinSegments(
         [ RoutingSettingsNormalizer.projectRootDirectoryAbsolutePath, targetLocalizationFileRelativePath ],
         { alwaysForwardSlashSeparators: true }
       );

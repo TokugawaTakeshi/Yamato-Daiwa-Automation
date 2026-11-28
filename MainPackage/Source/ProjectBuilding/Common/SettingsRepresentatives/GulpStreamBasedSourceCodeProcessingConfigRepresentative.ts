@@ -42,12 +42,11 @@ export default abstract class GulpStreamBasedSourceCodeProcessingConfigRepresent
     let outputDirectoryAbsolutePathForTargetSourceFile: string =
         relevantEntryPointsGroupSettings.isSingeEntryPointGroup ?
             relevantEntryPointsGroupSettings.outputFilesTopDirectoryAbsolutePath :
-            ImprovedPath.joinPathSegments(
+            ImprovedPath.joinSegments(
               [
                 relevantEntryPointsGroupSettings.outputFilesTopDirectoryAbsolutePath,
-                ImprovedPath.computeRelativePath({
-                  basePath: relevantEntryPointsGroupSettings.sourceFilesTopDirectoryAbsolutePath,
-                  comparedPath: ImprovedPath.extractDirectoryFromFilePath({
+                ImprovedPath.computeRelative({
+                  forWhichPath: ImprovedPath.extractDirectoryFromFilePath({
                     targetPath: targetSourceFileAbsolutePath,
                     ambiguitiesResolution: {
                       mustConsiderLastSegmentWithNonLeadingDotAsDirectory: false,
@@ -55,7 +54,8 @@ export default abstract class GulpStreamBasedSourceCodeProcessingConfigRepresent
                       mustConsiderLastSegmentWithoutDotsAsFileNameWithoutExtension: true
                     },
                     alwaysForwardSlashSeparators: true
-                  })
+                  }),
+                  relativeToWhichPath: relevantEntryPointsGroupSettings.sourceFilesTopDirectoryAbsolutePath
                 })
               ],
               { alwaysForwardSlashSeparators: true }

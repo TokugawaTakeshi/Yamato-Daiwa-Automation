@@ -82,7 +82,7 @@ abstract class AssetsProcessingRawSettingsNormalizer {
 
       const currentAssetsGroupSourceFilesDirectoryAbsolutePath: string =
           ImprovedPath.extractDirectoryFromFilePath({
-            targetPath: ImprovedPath.joinPathSegments(
+            targetPath: ImprovedPath.joinSegments(
               [
                 this.consumingProjectRootDirectoryAbsolutePath,
                 assetsGroupSettings__rawValid.sourceFilesTopDirectoryRelativePath
@@ -101,7 +101,7 @@ abstract class AssetsProcessingRawSettingsNormalizer {
           (assetsGroupSettings__rawValid.referenceCustomAliasName ?? groupID);
 
       const outputFilesBaseDirectoryAbsolutePathActualForCurrentProjectBuildingMode: string =
-          ImprovedPath.joinPathSegments(
+          ImprovedPath.joinSegments(
             [
               this.consumingProjectRootDirectoryAbsolutePath,
               assetsGroupSettings__buildingModeDependent__rawValid.outputTopDirectoryRelativePath

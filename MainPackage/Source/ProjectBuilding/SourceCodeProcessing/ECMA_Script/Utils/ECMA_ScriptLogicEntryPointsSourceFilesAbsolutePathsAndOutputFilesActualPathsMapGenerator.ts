@@ -60,12 +60,11 @@ export default class ECMA_ScriptLogicEntryPointsSourceFilesAbsolutePathsAndOutpu
 
     if (entryPointsGroupNormalizedSettings.revisioning.mustExecute) {
 
-      const targetOutputFileGlobSelector: string = ImprovedPath.joinPathSegments(
+      const targetOutputFileGlobSelector: string = ImprovedPath.joinSegments(
         [
             entryPointsGroupNormalizedSettings.outputFilesTopDirectoryAbsolutePath,
-            ImprovedPath.computeRelativePath({
-              basePath: entryPointsGroupNormalizedSettings.sourceFilesTopDirectoryAbsolutePath,
-              comparedPath: ImprovedPath.extractDirectoryFromFilePath({
+            ImprovedPath.computeRelative({
+              forWhichPath: ImprovedPath.extractDirectoryFromFilePath({
                 targetPath: sourceFileAbsolutePath,
                 ambiguitiesResolution: {
                   mustConsiderLastSegmentStartingWithDotAsDirectory: false,
@@ -73,7 +72,8 @@ export default class ECMA_ScriptLogicEntryPointsSourceFilesAbsolutePathsAndOutpu
                   mustConsiderLastSegmentWithoutDotsAsFileNameWithoutExtension: true
                 },
                 alwaysForwardSlashSeparators: true
-              })
+              }),
+              relativeToWhichPath: entryPointsGroupNormalizedSettings.sourceFilesTopDirectoryAbsolutePath
             }),
           `${ 
             ImprovedPath.extractFileNameWithoutExtensionFromPath({
@@ -115,11 +115,11 @@ export default class ECMA_ScriptLogicEntryPointsSourceFilesAbsolutePathsAndOutpu
 
     } else {
 
-      correspondingOutputFileAbsolutePath = ImprovedPath.joinPathSegments(
+      correspondingOutputFileAbsolutePath = ImprovedPath.joinSegments(
         [
           entryPointsGroupNormalizedSettings.outputFilesTopDirectoryAbsolutePath,
-          ImprovedPath.computeRelativePath({
-            comparedPath: ImprovedPath.extractDirectoryFromFilePath({
+          ImprovedPath.computeRelative({
+            forWhichPath: ImprovedPath.extractDirectoryFromFilePath({
               targetPath: sourceFileAbsolutePath,
               ambiguitiesResolution: {
                 mustConsiderLastSegmentStartingWithDotAsDirectory: false,
@@ -128,7 +128,7 @@ export default class ECMA_ScriptLogicEntryPointsSourceFilesAbsolutePathsAndOutpu
               },
               alwaysForwardSlashSeparators: true
             }),
-            basePath: entryPointsGroupNormalizedSettings.sourceFilesTopDirectoryAbsolutePath
+            relativeToWhichPath: entryPointsGroupNormalizedSettings.sourceFilesTopDirectoryAbsolutePath
           }),
           `${ 
             extractFileNameWithAllExtensionsFromPath({ 

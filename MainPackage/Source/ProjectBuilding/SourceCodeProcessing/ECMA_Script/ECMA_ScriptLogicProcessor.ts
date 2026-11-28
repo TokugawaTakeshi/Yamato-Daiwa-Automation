@@ -222,10 +222,10 @@ class ECMA_ScriptLogicProcessor {
         },
         consumingProjectRootDirectoryAbsolutePath:
             this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
-        cacheFileAbsolutePath: ImprovedPath.joinPathSegments([
+        cacheFileAbsolutePath: ImprovedPath.joinSegments(
           DotYDA_DirectoryManager.OPTIMIZATION_FILES_DIRECTORY_ABSOLUTE_PATH,
           ECMA_ScriptLogicProcessor.ENTRY_POINTS_AND_PARTIAL_FILES_MAPPING_CACHE_FILE_NAME_WITH_EXTENSION
-        ])
+        )
       });
 
       ECMA_ScriptSourceFilesWatcher.
@@ -348,12 +348,14 @@ class ECMA_ScriptLogicProcessor {
             [];
 
         const actualConfigurationsNames: ReadonlyArray<string> = Array.from(
-          filterMap(
-            this.entryPointsSourceFilesAbsolutePathsAndWebpackConfigurationNamesMap,
-            (targetEntryPointAbsolutePath__forwardSlashSeparators: string): boolean =>
-              absolutePathOfEntryPointsWhichMustBeReprocessed__forwardSlashSeparators.
-                  includes(targetEntryPointAbsolutePath__forwardSlashSeparators)
-          ).values()
+          filterMap({
+            targetMap: this.entryPointsSourceFilesAbsolutePathsAndWebpackConfigurationNamesMap,
+            filter:
+                (targetEntryPointAbsolutePath__forwardSlashSeparators: string): boolean =>
+                    absolutePathOfEntryPointsWhichMustBeReprocessed__forwardSlashSeparators.
+                        includes(targetEntryPointAbsolutePath__forwardSlashSeparators),
+            mutably: false
+          }).values()
         );
 
         if (actualConfigurationsNames.length === 1) {

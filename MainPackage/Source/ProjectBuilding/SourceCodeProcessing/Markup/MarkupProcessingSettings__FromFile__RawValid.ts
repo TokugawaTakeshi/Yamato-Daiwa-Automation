@@ -757,6 +757,7 @@ namespace MarkupProcessingSettings__FromFile__RawValid {
 
     },
 
+    /* ┅┅┅ Entry Points Groups ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
     ...SourceCodeProcessingSettingsGenericProperties__FromFile__RawValid.generatePropertiesSpecification({
 
       entryPointsGroupBuildingModeIndependentSpecificSettingsLocalizedPropertiesSpecification: {

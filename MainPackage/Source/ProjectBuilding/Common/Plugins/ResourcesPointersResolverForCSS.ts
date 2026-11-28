@@ -196,15 +196,15 @@ abstract class ResourcesPointersResolverForCSS extends ResourcesPointersResolver
   ): string {
     return isNotUndefined(publicDirectoryAbsolutePath) ?
         `/${ 
-          ImprovedPath.computeRelativePath({
-            basePath: publicDirectoryAbsolutePath,
-            comparedPath: resolvedOutputAbsolutePathOfResourceFile,
+          ImprovedPath.computeRelative({
+            forWhichPath: resolvedOutputAbsolutePathOfResourceFile,
+            relativeToWhichPath: publicDirectoryAbsolutePath,
             alwaysForwardSlashSeparators: true
           })
         }` :
-        ImprovedPath.computeRelativePath({
-          basePath: absolutePathOfOutputDirectoryForParentFile,
-          comparedPath: resolvedOutputAbsolutePathOfResourceFile,
+        ImprovedPath.computeRelative({
+          forWhichPath: resolvedOutputAbsolutePathOfResourceFile,
+          relativeToWhichPath: absolutePathOfOutputDirectoryForParentFile,
           alwaysForwardSlashSeparators: true
         });
   }

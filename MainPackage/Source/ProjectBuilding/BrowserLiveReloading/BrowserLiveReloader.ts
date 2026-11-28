@@ -317,14 +317,14 @@ class BrowserLiveReloader {
 
 
     const targetHTML_FileAbsolutePath__forwardSlashesPathSeparators: string = request.url === "/" ?
-        ImprovedPath.joinPathSegments(
+        ImprovedPath.joinSegments(
           [
             this.browserLiveReloadingSettingsRepresentative.targetFilesRootDirectoryAbsolutePath,
             this.browserLiveReloadingSettingsRepresentative.startingFileNameWithExtension
           ],
           { alwaysForwardSlashSeparators: true }
         ) :
-        ImprovedPath.joinPathSegments(
+        ImprovedPath.joinSegments(
           [ this.browserLiveReloadingSettingsRepresentative.targetFilesRootDirectoryAbsolutePath, request.url ],
           { alwaysForwardSlashSeparators: true }
         );

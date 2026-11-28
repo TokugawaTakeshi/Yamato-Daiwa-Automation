@@ -52,9 +52,9 @@ class ImageVinyFile extends AssetVinylFile<ImagesProcessingSettings__Normalized.
     if (mustBeOptimizedIfNoAlreadyOptimizedCachedFile) {
 
       const sourceFilePathRelativeToConsumingProjectRootDirectory: string =
-          ImprovedPath.computeRelativePath({
-            basePath: consumingProjectRootDirectoryAbsolutePath,
-            comparedPath: this.sourceAbsolutePath,
+          ImprovedPath.computeRelative({
+            forWhichPath: this.sourceAbsolutePath,
+            relativeToWhichPath: consumingProjectRootDirectoryAbsolutePath,
             alwaysForwardSlashSeparators: true
           });
 
@@ -73,8 +73,8 @@ class ImageVinyFile extends AssetVinylFile<ImagesProcessingSettings__Normalized.
            *  the original encoding (critical for non-SVG files). */
           this.setBufferedContent(
             FileSystem.readFileSync(
-              ImprovedPath.joinPathSegments(
-                [ cachedOptimizedImagesDirectoryAbsolutePath, cachedOptimizedImageMetadata.cachedImageFileNameWithExtension ]
+              ImprovedPath.joinSegments(
+                cachedOptimizedImagesDirectoryAbsolutePath, cachedOptimizedImageMetadata.cachedImageFileNameWithExtension
               )
             )
           );

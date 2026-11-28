@@ -17,8 +17,8 @@ import type VinylFile from "vinyl";
 import GulpStreamsBasedAssetsProcessor from "@ProjectBuilding/Common/TasksExecutors/GulpStreamsBasedAssetsProcessor";
 import GulpStreamModifier from "@Utils/GulpStreamModifier";
 import VideosSourceFilesWatcher from "@VideosProcessing/VideosSourceFilesWatcher";
-import createImmediatelyEndingEmptyStream from "@Utils/createImmediatelyEndingEmptyStream";
 import AssetVinylFile from "@ProjectBuilding/Common/VinylFiles/AssetVinylFile";
+import StreamTypeGulpTask from "@Utils/Gulp/TasksTypes/StreamTypeGulpTask";
 
 /* ┅┅┅ General Utils ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import { isUndefined, readonlyArrayToMutableOne } from "@yamato-daiwa/es-extensions";
@@ -34,13 +34,13 @@ export default class VideosProcessor extends GulpStreamsBasedAssetsProcessor<
 
   public static provideVideosProcessingIfMust(
     projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative
-  ): () => NodeJS.ReadWriteStream {
+  ): StreamTypeGulpTask {
 
     const videosProcessingSettingsRepresentative: VideosProcessingSettingsRepresentative | undefined =
         projectBuildingMasterConfigRepresentative.videosProcessingSettingsRepresentative;
 
     if (isUndefined(videosProcessingSettingsRepresentative)) {
-      return createImmediatelyEndingEmptyStream();
+      return StreamTypeGulpTask.createAndFinishImmediately();
     }
 
 
@@ -148,7 +148,7 @@ export default class VideosProcessor extends GulpStreamsBasedAssetsProcessor<
 
     VideosProcessingSharedState.sourceFilesAbsolutePathsAndOutputFilesActualPathsMap.set(
       ImprovedPath.replacePathSeparatorsToForwardSlashes(processedVideoFile.sourceAbsolutePath),
-        ImprovedPath.joinPathSegments(
+        ImprovedPath.joinSegments(
           [ processedVideoFile.outputDirectoryAbsolutePath, processedVideoFile.basename ],
           { alwaysForwardSlashSeparators: true }
         )

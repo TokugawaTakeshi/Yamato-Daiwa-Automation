@@ -172,7 +172,7 @@ class MarkupProcessingRawSettingsNormalizer extends SourceCodeProcessingRawSetti
         []
       ).map(
         (excludedFilePathRelativeRelativeToProjectRootDirectory: string): string =>
-            ImprovedPath.joinPathSegments(
+            ImprovedPath.joinSegments(
               [
                 constructorParameter.projectBuildingCommonSettings__normalized.projectRootDirectoryAbsolutePath,
                 excludedFilePathRelativeRelativeToProjectRootDirectory
@@ -239,7 +239,7 @@ class MarkupProcessingRawSettingsNormalizer extends SourceCodeProcessingRawSetti
               MarkupProcessingSettings__Default.linting.mustExecute,
 
           ...isNotUndefined(this.markupProcessingSettings__fromFile__rawValid.linting.presetFileRelativePath) ? {
-            presetFileAbsolutePath: ImprovedPath.joinPathSegments(
+            presetFileAbsolutePath: ImprovedPath.joinSegments(
               [
                 this.consumingProjectRootDirectoryAbsolutePath,
                 this.markupProcessingSettings__fromFile__rawValid.linting.presetFileRelativePath
@@ -256,7 +256,7 @@ class MarkupProcessingRawSettingsNormalizer extends SourceCodeProcessingRawSetti
     importingFromTypeScriptSettings__fromFile__rawValid: MarkupProcessingSettings__FromFile__RawValid.ImportingFromTypeScript
   ): MarkupProcessingSettings__Normalized.ImportingFromTypeScript {
 
-    const sourceFileAbsolutePath: string = ImprovedPath.joinPathSegments(
+    const sourceFileAbsolutePath: string = ImprovedPath.joinSegments(
       [
         this.consumingProjectRootDirectoryAbsolutePath,
         importingFromTypeScriptSettings__fromFile__rawValid.sourceFileRelativePath
@@ -266,7 +266,7 @@ class MarkupProcessingRawSettingsNormalizer extends SourceCodeProcessingRawSetti
 
     return {
       typeScriptConfigurationFileAbsolutePath:
-          ImprovedPath.joinPathSegments(
+          ImprovedPath.joinSegments(
             [
               this.consumingProjectRootDirectoryAbsolutePath,
               isNotUndefined(importingFromTypeScriptSettings__fromFile__rawValid.typeScriptConfigurationFileRelativePath) ?
@@ -289,7 +289,7 @@ class MarkupProcessingRawSettingsNormalizer extends SourceCodeProcessingRawSetti
     experimental1Settings__fromFile__rawValid: MarkupProcessingSettings__FromFile__RawValid.ImportingFromJavaScript
   ): MarkupProcessingSettings__Normalized.ImportingFromJavaScript {
     return {
-      sourceFileAbsolutePath: ImprovedPath.joinPathSegments(
+      sourceFileAbsolutePath: ImprovedPath.joinSegments(
         [
           this.consumingProjectRootDirectoryAbsolutePath,
           experimental1Settings__fromFile__rawValid.sourceFileRelativePath
@@ -318,7 +318,7 @@ class MarkupProcessingRawSettingsNormalizer extends SourceCodeProcessingRawSetti
     }
 
 
-    const variationsByStatesSpecificationFileAbsolutePath: string = ImprovedPath.joinPathSegments(
+    const variationsByStatesSpecificationFileAbsolutePath: string = ImprovedPath.joinSegments(
       [
         this.consumingProjectRootDirectoryAbsolutePath,
         stateDependentPagesVariationsSettings.specificationFileRelativePath
@@ -446,7 +446,7 @@ class MarkupProcessingRawSettingsNormalizer extends SourceCodeProcessingRawSetti
         });
       }
 
-      const markupSourceFileFileAbsolutePath: string = ImprovedPath.joinPathSegments(
+      const markupSourceFileFileAbsolutePath: string = ImprovedPath.joinSegments(
         [ this.consumingProjectRootDirectoryAbsolutePath, markupEntryPointSourceFileRelativePath ],
         { alwaysForwardSlashSeparators: true }
       );
@@ -484,7 +484,7 @@ class MarkupProcessingRawSettingsNormalizer extends SourceCodeProcessingRawSetti
       }
 
       stateDependentPagesVariationsMetadata.set(
-        ImprovedPath.joinPathSegments(
+        ImprovedPath.joinSegments(
           [ this.consumingProjectRootDirectoryAbsolutePath, markupEntryPointSourceFileRelativePath ],
           { alwaysForwardSlashSeparators: true }
         ),
@@ -517,9 +517,10 @@ class MarkupProcessingRawSettingsNormalizer extends SourceCodeProcessingRawSetti
       try {
 
         importedData = ObjectDataFilesProcessor.processFile({
-          filePath: ImprovedPath.joinPathSegments([
-            this.consumingProjectRootDirectoryAbsolutePath, importFromStaticDataFile.fileRelativePath
-          ]),
+          filePath:
+              ImprovedPath.joinSegments(
+                this.consumingProjectRootDirectoryAbsolutePath, importFromStaticDataFile.fileRelativePath
+              ),
           synchronously: true
         });
 
@@ -579,7 +580,7 @@ class MarkupProcessingRawSettingsNormalizer extends SourceCodeProcessingRawSetti
         ignoring: {
           filesAbsolutePaths: (entryPointsGroupSettings__rawValid.HTML_Validation?.ignoring?.files ?? []).
               map(
-                (fileRelativePath: string): string => ImprovedPath.joinPathSegments(
+                (fileRelativePath: string): string => ImprovedPath.joinSegments(
                   [
                     this.consumingProjectRootDirectoryAbsolutePath,
                     fileRelativePath
@@ -589,7 +590,7 @@ class MarkupProcessingRawSettingsNormalizer extends SourceCodeProcessingRawSetti
               ),
           directoriesAbsolutePaths: (entryPointsGroupSettings__rawValid.HTML_Validation?.ignoring?.directories ?? []).
               map(
-                (directoryRelativePath: string): string => ImprovedPath.joinPathSegments(
+                (directoryRelativePath: string): string => ImprovedPath.joinSegments(
                   [
                     this.consumingProjectRootDirectoryAbsolutePath,
                     directoryRelativePath
@@ -615,7 +616,7 @@ class MarkupProcessingRawSettingsNormalizer extends SourceCodeProcessingRawSetti
         ignoring: {
           filesAbsolutePaths: (entryPointsGroupSettings__rawValid.HTML_Validation?.ignoring?.files ?? []).
               map(
-                (fileRelativePath: string): string => ImprovedPath.joinPathSegments(
+                (fileRelativePath: string): string => ImprovedPath.joinSegments(
                   [
                     this.consumingProjectRootDirectoryAbsolutePath,
                     fileRelativePath
@@ -625,7 +626,7 @@ class MarkupProcessingRawSettingsNormalizer extends SourceCodeProcessingRawSetti
               ),
           directoriesAbsolutePaths: (entryPointsGroupSettings__rawValid.HTML_Validation?.ignoring?.directories ?? []).
               map(
-                (directoryRelativePath: string): string => ImprovedPath.joinPathSegments(
+                (directoryRelativePath: string): string => ImprovedPath.joinSegments(
                   [
                     this.consumingProjectRootDirectoryAbsolutePath,
                     directoryRelativePath
@@ -790,7 +791,7 @@ class MarkupProcessingRawSettingsNormalizer extends SourceCodeProcessingRawSetti
             entryPointGroupLocalizationSettings__rawValid?.
             excludedFilesPathsRelativeToSourcesFilesTopDirectory?.
             map(
-              (excludedFilePathRelativeRelativeToSourcesFileTopDirectory: string): string => ImprovedPath.joinPathSegments(
+              (excludedFilePathRelativeRelativeToSourcesFileTopDirectory: string): string => ImprovedPath.joinSegments(
                 [ sourceFilesTopDirectoryAbsolutePath, excludedFilePathRelativeRelativeToSourcesFileTopDirectory ],
                 { alwaysForwardSlashSeparators: true }
               )
@@ -817,7 +818,7 @@ class MarkupProcessingRawSettingsNormalizer extends SourceCodeProcessingRawSetti
 
   private getStringResourcesFromFile(stringResourcesFileRelativePath: string): ArbitraryObject {
 
-    const stringResourcesFileAbsolutePath: string = ImprovedPath.joinPathSegments(
+    const stringResourcesFileAbsolutePath: string = ImprovedPath.joinSegments(
       [ this.consumingProjectRootDirectoryAbsolutePath, stringResourcesFileRelativePath ],
       { alwaysForwardSlashSeparators: true }
     );

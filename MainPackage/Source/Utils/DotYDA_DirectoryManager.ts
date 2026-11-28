@@ -102,27 +102,27 @@ export default class DotYDA_DirectoryManager {
   private constructor(consumingProjectRootDirectoryAbsolutePath: string) {
 
     this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH = consumingProjectRootDirectoryAbsolutePath;
-    this.DOT_YDA_DIRECTORY_ABSOLUTE_PATH = ImprovedPath.joinPathSegments(
+    this.DOT_YDA_DIRECTORY_ABSOLUTE_PATH = ImprovedPath.joinSegments(
       [ this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH, DotYDA_DirectoryManager.DOT_YDA_DIRECTORY_NAME ],
       { alwaysForwardSlashSeparators: true }
     );
 
-    this.TEMPORARY_FILES_DIRECTORY_ABSOLUTE_PATH = ImprovedPath.joinPathSegments(
+    this.TEMPORARY_FILES_DIRECTORY_ABSOLUTE_PATH = ImprovedPath.joinSegments(
       [ this.DOT_YDA_DIRECTORY_ABSOLUTE_PATH, DotYDA_DirectoryManager.TEMPORARY_FILES_SUBDIRECTORY_NAME ],
       { alwaysForwardSlashSeparators: true }
     );
 
-    this.OPTIMIZATION_FILES_DIRECTORY_ABSOLUTE_PATH = ImprovedPath.joinPathSegments(
+    this.OPTIMIZATION_FILES_DIRECTORY_ABSOLUTE_PATH = ImprovedPath.joinSegments(
       [ this.DOT_YDA_DIRECTORY_ABSOLUTE_PATH, DotYDA_DirectoryManager.OPTIMIZATION_FILES_SUBDIRECTORY_NAME ],
       { alwaysForwardSlashSeparators: true }
     );
 
-    this.GIT_IGNORE_FILE_ABSOLUTE_PATH = ImprovedPath.joinPathSegments(
+    this.GIT_IGNORE_FILE_ABSOLUTE_PATH = ImprovedPath.joinSegments(
       [ this.DOT_YDA_DIRECTORY_ABSOLUTE_PATH, DotYDA_DirectoryManager.GIT_IGNORE_FILE_NAME ],
       { alwaysForwardSlashSeparators: true }
     );
 
-    this.DOT_VERSION_FILE_ABSOLUTE_PATH = ImprovedPath.joinPathSegments(
+    this.DOT_VERSION_FILE_ABSOLUTE_PATH = ImprovedPath.joinSegments(
       [ this.DOT_YDA_DIRECTORY_ABSOLUTE_PATH, DotYDA_DirectoryManager.DOT_VERSION_FILE_NAME ],
       { alwaysForwardSlashSeparators: true }
     );

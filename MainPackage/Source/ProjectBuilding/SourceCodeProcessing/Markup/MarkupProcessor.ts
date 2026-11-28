@@ -1,4 +1,7 @@
 /* ━━━ < Imports ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+import GulpStreamsBasedTaskExecutor from
+    "@ProjectBuilding/Common/TasksExecutors/GulpStreamsBased/GulpStreamsBasedTaskExecutor";
+
 /* ┅┅┅ Restrictions ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import MarkupProcessingRestrictions from "@MarkupProcessing/MarkupProcessingRestrictions";
 
@@ -11,10 +14,6 @@ import type MarkupProcessingSettingsRepresentative from "@MarkupProcessing/Marku
 
 /* ┅┅┅ Source Files Watcher ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import MarkupSourceFilesWatcher from "@MarkupProcessing/MarkupSourceFilesWatcher";
-
-/* ┅┅┅ Superclass ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
-import GulpStreamsBasedTaskExecutor from
-    "@ProjectBuilding/Common/TasksExecutors/GulpStreamsBased/GulpStreamsBasedTaskExecutor";
 
 /* ┅┅┅ Shared State ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import MarkupProcessingSharedState from "@MarkupProcessing/MarkupProcessingSharedState";
@@ -29,8 +28,8 @@ import gulpPug from "gulp-pug";
 import PugPreProcessorSpecialist from "@ThirdPartySolutionsSpecialists/PugPreProcessorSpecialist";
 
 /* ┅┅┅ Applied Utils ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
+import StreamTypeGulpTask from "@Utils/Gulp/TasksTypes/StreamTypeGulpTask";
 import GulpStreamModifier from "@Utils/GulpStreamModifier";
-import createImmediatelyEndingEmptyStream from "@Utils/createImmediatelyEndingEmptyStream";
 import MarkupEntryPointVinylFile from "@MarkupProcessing/MarkupEntryPointVinylFile";
 import SourceCodeSelectiveReprocessingHelper from "@Utils/SourceCodeSelectiveReprocessingHelper";
 import DotYDA_DirectoryManager from "@Utils/DotYDA_DirectoryManager";
@@ -79,31 +78,32 @@ export default class MarkupProcessor extends GulpStreamsBasedTaskExecutor {
 
   private readonly absolutePathOfFilesWaitingForReProcessing: Set<string> = new Set<string>();
   private sourceCodeSelectiveReprocessingHelper: SourceCodeSelectiveReprocessingHelper | null = null;
+
   private subsequentFilesStateChangeTimeout: NodeJS.Timeout | null = null;
 
 
   public static provideMarkupProcessingIfMust(
     projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative
-  ): () => NodeJS.ReadWriteStream {
+  ): StreamTypeGulpTask {
 
     const markupProcessingSettingsRepresentative: MarkupProcessingSettingsRepresentative | undefined =
         projectBuildingMasterConfigRepresentative.markupProcessingSettingsRepresentative;
 
     if (isUndefined(markupProcessingSettingsRepresentative)) {
-      return createImmediatelyEndingEmptyStream();
+      return StreamTypeGulpTask.createAndFinishImmediately();
     }
 
 
-    const dataHoldingSelfInstance: MarkupProcessor = new MarkupProcessor(
-      markupProcessingSettingsRepresentative, projectBuildingMasterConfigRepresentative
-    );
+    const dataHoldingSelfInstance: MarkupProcessor =
+        new MarkupProcessor(markupProcessingSettingsRepresentative, projectBuildingMasterConfigRepresentative);
 
-    MarkupProcessingSharedState.pagesVariationsMetadata = markupProcessingSettingsRepresentative.createPagesVariationsMetadata(
-      ImprovedGlob.getFilesAbsolutePathsSynchronously(
-        markupProcessingSettingsRepresentative.initialRelevantEntryPointsSourceFilesAbsolutePaths,
-        { alwaysForwardSlashSeparators: true }
-      )
-    );
+    MarkupProcessingSharedState.pagesVariationsMetadata =
+        markupProcessingSettingsRepresentative.createPagesVariationsMetadata(
+          ImprovedGlob.getFilesAbsolutePathsSynchronously(
+            markupProcessingSettingsRepresentative.initialRelevantEntryPointsSourceFilesAbsolutePaths,
+            { alwaysForwardSlashSeparators: true }
+          )
+        );
 
     if (markupProcessingSettingsRepresentative.mustValidateHTML) {
 
@@ -121,8 +121,8 @@ export default class MarkupProcessor extends GulpStreamsBasedTaskExecutor {
 
     if (markupProcessingSettingsRepresentative.mustInspectAccessibility) {
       AccessibilityInspector.beginInitialization({
-        cachedInspectionsResultsFileParentDirectoryAbsolutePath: dataHoldingSelfInstance.
-            CACHED_ACCESSIBILITY_INSPECTION_RESULTS_DIRECTORY_ABSOLUTE_PATH,
+        cachedInspectionsResultsFileParentDirectoryAbsolutePath:
+            dataHoldingSelfInstance.CACHED_ACCESSIBILITY_INSPECTION_RESULTS_DIRECTORY_ABSOLUTE_PATH,
         consumingProjectBuildingMode: projectBuildingMasterConfigRepresentative.consumingProjectBuildingMode,
         projectBuildingSelectiveExecutionID: projectBuildingMasterConfigRepresentative.selectiveExecutionID,
         logging: {
@@ -136,28 +136,36 @@ export default class MarkupProcessor extends GulpStreamsBasedTaskExecutor {
 
     if (projectBuildingMasterConfigRepresentative.mustProvideIncrementalBuilding) {
 
-      dataHoldingSelfInstance.sourceCodeSelectiveReprocessingHelper = new SourceCodeSelectiveReprocessingHelper({
-        initialEntryPointsSourceFilesAbsolutePaths: markupProcessingSettingsRepresentative.
-            initialRelevantEntryPointsSourceFilesAbsolutePaths,
-        childrenFilesResolutionRules: {
-          childrenFilesIncludingDeclarationsPatterns: PugPreProcessorSpecialist.partialFilesIncludingDeclarationPatterns,
-          implicitFilesNamesExtensionsWithoutLeadingDotsOfChildrenFiles: PugPreProcessorSpecialist.
-              implicitFilesNamesExtensionsWithoutLeadingDotsOfPartials
-        },
-        isEntryPoint: markupProcessingSettingsRepresentative.isEntryPoint.bind(markupProcessingSettingsRepresentative),
-        logging: {
-          mustEnable: markupProcessingSettingsRepresentative.loggingSettings.partialFilesAndParentEntryPointsCorrespondence,
-          targetFilesTypeInSingularForm: markupProcessingSettingsRepresentative.TARGET_FILES_KIND_FOR_LOGGING__SINGULAR_FORM
-        },
-        consumingProjectRootDirectoryAbsolutePath: projectBuildingMasterConfigRepresentative.
-            consumingProjectRootDirectoryAbsolutePath,
-        cacheFileAbsolutePath: ImprovedPath.joinPathSegments(
-          [
-            DotYDA_DirectoryManager.OPTIMIZATION_FILES_DIRECTORY_ABSOLUTE_PATH,
-            MarkupProcessor.ENTRY_POINTS_AND_PARTIAL_FILES_MAPPING_CACHE_FILE_NAME_WITH_EXTENSION
-          ]
-        )
-      });
+      dataHoldingSelfInstance.sourceCodeSelectiveReprocessingHelper =
+
+          new SourceCodeSelectiveReprocessingHelper({
+
+            initialEntryPointsSourceFilesAbsolutePaths:
+                markupProcessingSettingsRepresentative.initialRelevantEntryPointsSourceFilesAbsolutePaths,
+
+            childrenFilesResolutionRules: {
+              childrenFilesIncludingDeclarationsPatterns: PugPreProcessorSpecialist.partialFilesIncludingDeclarationPatterns,
+              implicitFilesNamesExtensionsWithoutLeadingDotsOfChildrenFiles:
+                  PugPreProcessorSpecialist.implicitFilesNamesExtensionsWithoutLeadingDotsOfPartials
+            },
+
+            isEntryPoint: markupProcessingSettingsRepresentative.isEntryPoint.bind(markupProcessingSettingsRepresentative),
+
+            logging: {
+              mustEnable: markupProcessingSettingsRepresentative.loggingSettings.partialFilesAndParentEntryPointsCorrespondence,
+              targetFilesTypeInSingularForm: markupProcessingSettingsRepresentative.TARGET_FILES_KIND_FOR_LOGGING__SINGULAR_FORM
+            },
+
+            consumingProjectRootDirectoryAbsolutePath:
+                projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
+
+            cacheFileAbsolutePath:
+                ImprovedPath.joinSegments(
+                  DotYDA_DirectoryManager.OPTIMIZATION_FILES_DIRECTORY_ABSOLUTE_PATH,
+                  MarkupProcessor.ENTRY_POINTS_AND_PARTIAL_FILES_MAPPING_CACHE_FILE_NAME_WITH_EXTENSION
+                )
+
+          });
 
       MarkupSourceFilesWatcher.
           initializeIfRequiredAndGetInstance({
@@ -190,16 +198,15 @@ export default class MarkupProcessor extends GulpStreamsBasedTaskExecutor {
         });
 
         if (!projectBuildingMasterConfigRepresentative.processingOnDemandSettings.fullInitialBuilding) {
-          return createImmediatelyEndingEmptyStream();
+          return StreamTypeGulpTask.createAndFinishImmediately();
         }
 
       }
 
     }
 
-    return dataHoldingSelfInstance.processEntryPoints(
-      markupProcessingSettingsRepresentative.initialRelevantEntryPointsSourceFilesAbsolutePaths
-    );
+    return dataHoldingSelfInstance.
+        processEntryPoints(markupProcessingSettingsRepresentative.initialRelevantEntryPointsSourceFilesAbsolutePaths);
 
   }
 
@@ -211,7 +218,7 @@ export default class MarkupProcessor extends GulpStreamsBasedTaskExecutor {
 
     super({
       projectBuildingMasterConfigRepresentative,
-      taskTitleForLogging: markupProcessingSettingsRepresentative.TASK_NAME_FOR_LOGGING
+      taskTitleForLogging: "Markup Processing"
     });
 
     this.logging = {
@@ -221,24 +228,25 @@ export default class MarkupProcessor extends GulpStreamsBasedTaskExecutor {
 
     this.markupProcessingSettingsRepresentative = markupProcessingSettingsRepresentative;
 
-    this.CACHED_ACCESSIBILITY_INSPECTION_RESULTS_DIRECTORY_ABSOLUTE_PATH = ImprovedPath.joinPathSegments(
-      [
-        DotYDA_DirectoryManager.OPTIMIZATION_FILES_DIRECTORY_ABSOLUTE_PATH,
-        MarkupProcessor.CACHED_ACCESSIBILITY_INSPECTION_RESULTS_DIRECTORY_NAME
-      ],
-      { alwaysForwardSlashSeparators: true }
-    );
+    this.CACHED_ACCESSIBILITY_INSPECTION_RESULTS_DIRECTORY_ABSOLUTE_PATH =
+        ImprovedPath.joinSegments(
+          [
+            DotYDA_DirectoryManager.OPTIMIZATION_FILES_DIRECTORY_ABSOLUTE_PATH,
+            MarkupProcessor.CACHED_ACCESSIBILITY_INSPECTION_RESULTS_DIRECTORY_NAME
+          ],
+          { alwaysForwardSlashSeparators: true }
+        );
 
   }
 
 
-  private processEntryPoints(entryPointsSourceFilesAbsolutePaths: Array<string>): () => NodeJS.ReadWriteStream {
+  private processEntryPoints(entryPointsSourceFilesAbsolutePaths: Array<string>): StreamTypeGulpTask {
 
     /* [ Theory ] If to pass the empty array to 'Gulp.src()' error will occur but the cause will not be told clearly.
      *    However, the empty array is usual scenario (for example when user declared the configuration but has not added
      *    files of specific entry points group yet).  */
     if (entryPointsSourceFilesAbsolutePaths.length === 0) {
-      return createImmediatelyEndingEmptyStream();
+      return StreamTypeGulpTask.createAndFinishImmediately();
     }
 
 
@@ -421,7 +429,7 @@ export default class MarkupProcessor extends GulpStreamsBasedTaskExecutor {
         }
 
         case MarkupProcessingRestrictions.OutputFormats.razor:
-        case MarkupProcessingRestrictions.OutputFormats.CSHTML:{
+        case MarkupProcessingRestrictions.OutputFormats.CSHTML: {
 
           RazorCodeGenerator.generateAndSetContentForVinylFile(markupEntryPointVinylFile);
 
@@ -470,9 +478,9 @@ export default class MarkupProcessor extends GulpStreamsBasedTaskExecutor {
 
 
     const entryPointFileContentRelativeToConsumingProjectRootDirectory__forwardSlashesSeparatorsOnly: string =
-        ImprovedPath.computeRelativePath({
-          basePath: this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
-          comparedPath: markupEntryPointVinylFile.path,
+        ImprovedPath.computeRelative({
+          forWhichPath: markupEntryPointVinylFile.path,
+          relativeToWhichPath: this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
           alwaysForwardSlashSeparators: true
         });
 

@@ -49,7 +49,7 @@ export default abstract class DockerComposeSettingsNormalizer {
 
         ...isNotUndefined(actualSetup.composingOptions.composeFileNameWithExtension) ?
             {
-              absolutePathOfCustomDockerComposeFile: ImprovedPath.joinPathSegments(
+              absolutePathOfCustomDockerComposeFile: ImprovedPath.joinSegments(
                 [ projectRootDirectoryAbsolutePath, actualSetup.composingOptions.composeFileNameWithExtension ],
                 { alwaysForwardSlashSeparators: true }
               )
@@ -58,7 +58,7 @@ export default abstract class DockerComposeSettingsNormalizer {
 
         ...isNotUndefined(actualSetup.composingOptions.environmentFileNameWithExtensions) ?
             {
-              absolutePathOfCustomEnvironmentFile: ImprovedPath.joinPathSegments(
+              absolutePathOfCustomEnvironmentFile: ImprovedPath.joinSegments(
                 [ projectRootDirectoryAbsolutePath, actualSetup.composingOptions.environmentFileNameWithExtensions ],
                 { alwaysForwardSlashSeparators: true }
               )

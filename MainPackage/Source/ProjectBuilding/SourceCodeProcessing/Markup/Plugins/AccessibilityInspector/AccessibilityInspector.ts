@@ -181,7 +181,7 @@ class AccessibilityInspector {
 
     AccessibilityInspector.hasInitializationStarted = true;
 
-    const cachedInspectionResultsFileAbsolutePath: string = ImprovedPath.joinPathSegments([
+    const cachedInspectionResultsFileAbsolutePath: string = ImprovedPath.joinSegments(
       configuration.cachedInspectionsResultsFileParentDirectoryAbsolutePath,
       "AccessibilityInspection." +
           insertSubstring(
@@ -190,7 +190,7 @@ class AccessibilityInspector {
           ) +
           toLowerCamelCase(configuration.consumingProjectBuildingMode) +
           ".json"
-    ]);
+    );
 
     AccessibilityInspector.initializeAsynchronousRequirements({
       cachedInspectionResultsFileAbsolutePath,
@@ -995,25 +995,31 @@ class AccessibilityInspector {
     });
 
     const cachedInspectionsResultsFileContent: AccessibilityInspector.CachedPastInspectionsRawResults =
-        Array.from(
-          filterMap(
-            this.cachedInspectionsResults,
-            (filePathRelativeToConsumingProjectRootDirectory: string): boolean =>
-                this.relativePathsOfFilesWhichHasBeenInspectedCurrentDuringExecution.
-                    has(filePathRelativeToConsumingProjectRootDirectory)
-          ).entries()
-        ).
-        reduce(
-          (
-            accumulatingValue: AccessibilityInspector.CachedPastInspectionsRawResults,
-            [ filePathRelativeToConsumingProjectRootDirectory, cachedInspectionRawResultsForSpecificFile ]:
-                [ string, AccessibilityInspector.CachedInspectionsResults.File ]
-          ): AccessibilityInspector.CachedPastInspectionsRawResults => {
-            accumulatingValue[filePathRelativeToConsumingProjectRootDirectory] = cachedInspectionRawResultsForSpecificFile;
-            return accumulatingValue;
-          },
-          {}
-        );
+
+        Array.
+            from(
+              filterMap({
+                targetMap: this.cachedInspectionsResults,
+                filter:
+                    (filePathRelativeToConsumingProjectRootDirectory: string): boolean =>
+                        this.relativePathsOfFilesWhichHasBeenInspectedCurrentDuringExecution.
+                            has(filePathRelativeToConsumingProjectRootDirectory),
+                mutably: false
+              }).
+                  entries()
+            ).
+
+            reduce(
+              (
+                accumulatingValue: AccessibilityInspector.CachedPastInspectionsRawResults,
+                [ filePathRelativeToConsumingProjectRootDirectory, cachedInspectionRawResultsForSpecificFile ]:
+                    [ string, AccessibilityInspector.CachedInspectionsResults.File ]
+              ): AccessibilityInspector.CachedPastInspectionsRawResults => {
+                accumulatingValue[filePathRelativeToConsumingProjectRootDirectory] = cachedInspectionRawResultsForSpecificFile;
+                return accumulatingValue;
+              },
+              {}
+            );
 
     ImprovedFileSystem.writeFileToPossiblyNotExistingDirectory({
       filePath: this.CACHED_INSPECTIONS_RESULTS_FILE_ABSOLUTE_PATH,

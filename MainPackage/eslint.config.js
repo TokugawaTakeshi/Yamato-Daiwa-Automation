@@ -25,7 +25,8 @@ module.exports = [
       "**/*Settings__Normalized.ts",
       "Source/ProjectBuilding/ProjectBuildingConfig__FromFile__RawValid.ts",
       "Source/ProjectBuilding/Common/Plugins/ResourcesPointersResolver.ts",
-      "Source/ProjectBuilding/SourceCodeProcessing/Markup/Worktypes/PagesVariationsMetadata.ts"
+      "Source/ProjectBuilding/SourceCodeProcessing/Markup/Worktypes/PagesVariationsMetadata.ts",
+      "Source/Utils/Gulp/TasksTypes/*.ts"
     ],
     rules: {
 

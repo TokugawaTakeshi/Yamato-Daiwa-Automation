@@ -94,7 +94,7 @@ abstract class SourceCodeProcessingRawSettingsNormalizer {
 
         isSingeEntryPointGroup = true;
 
-        const absolutePathOfSingleEntryPointOfGroup: string = ImprovedPath.joinPathSegments(
+        const absolutePathOfSingleEntryPointOfGroup: string = ImprovedPath.joinSegments(
           [
             this.consumingProjectRootDirectoryAbsolutePath,
             entryPointsGroupSettings__rawValid.singleEntryPointSourceFileRelativePath
@@ -121,7 +121,7 @@ abstract class SourceCodeProcessingRawSettingsNormalizer {
         isSingeEntryPointGroup = false;
 
         entryPointsGroupSourceFilesTopDirectoryAbsolutePath = ImprovedPath.extractDirectoryFromFilePath({
-          targetPath: ImprovedPath.joinPathSegments(
+          targetPath: ImprovedPath.joinSegments(
             [
               this.consumingProjectRootDirectoryAbsolutePath,
               entryPointsGroupSettings__rawValid.sourceFilesTopDirectoryRelativePath
@@ -150,7 +150,7 @@ abstract class SourceCodeProcessingRawSettingsNormalizer {
 
 
       const entryPointsOutputFilesActualBaseDirectoryAbsolutePath: string =
-          ImprovedPath.joinPathSegments(
+          ImprovedPath.joinSegments(
             [
               this.consumingProjectRootDirectoryAbsolutePath,
               entryPointsGroupSettings__buildingModeDependent__rawValid.outputTopDirectoryRelativePath

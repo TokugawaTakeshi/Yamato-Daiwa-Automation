@@ -57,7 +57,7 @@ export default abstract class SourceCodeProcessingConfigRepresentative<
 
       /* eslint-disable-next-line no-param-reassign --
       * Yes, basically the parameter reassigning must not be, but here is the emergency measures. */
-      targetFileAbsolutePath = ImprovedPath.joinPathSegments(
+      targetFileAbsolutePath = ImprovedPath.joinSegments(
         [
           this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
           targetFileAbsolutePath

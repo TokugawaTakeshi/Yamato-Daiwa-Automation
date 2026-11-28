@@ -64,13 +64,10 @@ export default class PlainCopyingSettingsRepresentative {
     return PlainCopyingSharedState.
         sourceFilesAbsolutePathsAndRespectiveFilesGroupSettingsCorrespondenceMap.
         get(
-            ImprovedPath.joinPathSegments(
-                [
-                  sourceDirectoryAbsolutePath,
-                  ...segmentsOfPickedPath.slice(1)
-                ],
-                { alwaysForwardSlashSeparators: true }
-            )
+          ImprovedPath.joinSegments(
+            [ sourceDirectoryAbsolutePath, ...segmentsOfPickedPath.slice(1) ],
+            { alwaysForwardSlashSeparators: true }
+          )
         ) ??
         null;
 

@@ -19,8 +19,8 @@ import ESLintSpecialist from "@ThirdPartySolutionsSpecialists/ESLintSpecialist";
 import { ESLint } from "eslint";
 import type { Linter as ESLinter } from "eslint";
 import GulpStreamModifier from "@Utils/GulpStreamModifier";
-import createImmediatelyEndingEmptyStream from "@Utils/createImmediatelyEndingEmptyStream";
 import extractStringifiedContentFromVinylFile from "@Utils/extractStringifiedContentFromVinylFile";
+import StreamTypeGulpTask from "@Utils/Gulp/TasksTypes/StreamTypeGulpTask";
 
 /* ─── General Utils ──────────────────────────────────────────────────────────────────────────────────────────────── */
 import {
@@ -53,13 +53,13 @@ class ECMA_ScriptSourceCodeLinter extends LinterLikeTaskExecutor<ECMA_ScriptSour
 
   public static provideLintingIfMust(
     projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative
-  ): () => NodeJS.ReadWriteStream {
+  ): StreamTypeGulpTask {
 
     const ecmaScriptLogicProcessingSettingsRepresentative: ECMA_ScriptLogicProcessingSettingsRepresentative | undefined =
         projectBuildingMasterConfigRepresentative.ECMA_ScriptLogicProcessingSettingsRepresentative;
 
     if (isUndefined(ecmaScriptLogicProcessingSettingsRepresentative)) {
-      return createImmediatelyEndingEmptyStream();
+      return StreamTypeGulpTask.createAndFinishImmediately();
     }
 
 
@@ -230,8 +230,8 @@ class ECMA_ScriptSourceCodeLinter extends LinterLikeTaskExecutor<ECMA_ScriptSour
         }),
 
         ImprovedGlob.buildExcludingOfDirectoryWithSubdirectoriesGlobSelector(
-          ImprovedPath.joinPathSegments(
-            [ projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath, "node_modules" ]
+          ImprovedPath.joinSegments(
+            projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath, "node_modules"
           )
         ),
 

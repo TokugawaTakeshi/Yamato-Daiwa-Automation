@@ -71,8 +71,6 @@ export default class MarkupProcessingSettingsRepresentative extends
   public readonly mustValidateHTML: boolean;
   public readonly mustInspectAccessibility: boolean;
 
-  public readonly TASK_NAME_FOR_LOGGING: string = "Markup Processing";
-
   public readonly entryPointsGroupsNormalizedSettingsMappedByReferences:
       ReadonlyMap<string, MarkupProcessingSettings__Normalized.EntryPointsGroup>;
 
@@ -380,7 +378,7 @@ export default class MarkupProcessingSettingsRepresentative extends
 
         sourceAndOutputAbsolutePathsOfAllVariations.set(
           absolutePathOfLocalizedEntryPointSourceFile,
-          ImprovedPath.joinPathSegments(
+          ImprovedPath.joinSegments(
             [
               outputDirectoryForCurrentMarkupFileAndDerivedOnes,
               MarkupProcessingRestrictions.computeOutputFileNameWithAllExtensionsForLocalizedMarkupEntryPoint({
@@ -433,7 +431,7 @@ export default class MarkupProcessingSettingsRepresentative extends
 
       sourceAndOutputAbsolutePathsOfAllVariations.set(
         sourceFileAbsolutePath__forwardSlashesSeparators,
-        ImprovedPath.joinPathSegments(
+        ImprovedPath.joinSegments(
           [
             outputDirectoryForCurrentMarkupFileAndDerivedOnes,
             `${ extractFileNameWithoutLastExtension(sourceFileAbsolutePath__forwardSlashesSeparators) }.` +
@@ -472,7 +470,7 @@ export default class MarkupProcessingSettingsRepresentative extends
 
           sourceAndOutputAbsolutePathsOfAllVariations.set(
             absolutePathOfLocalizeEntryPointSourceFile,
-            ImprovedPath.joinPathSegments(
+            ImprovedPath.joinSegments(
               [
                 outputDirectoryForCurrentMarkupFileAndDerivedOnes,
                 MarkupProcessingRestrictions.computeOutputFileNameWithAllExtensionsForLocalizedMarkupEntryPoint({
@@ -527,7 +525,7 @@ export default class MarkupProcessingSettingsRepresentative extends
 
         sourceAndOutputAbsolutePathsOfAllVariations.set(
           derivedSourceFileAbsolutePath,
-          ImprovedPath.joinPathSegments(
+          ImprovedPath.joinSegments(
             [
               outputDirectoryForCurrentMarkupFileAndDerivedOnes,
               `${ extractFileNameWithoutLastExtension(derivedSourceFileAbsolutePath) }.` +

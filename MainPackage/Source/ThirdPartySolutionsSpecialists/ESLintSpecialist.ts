@@ -40,7 +40,7 @@ export default abstract class ESLintSpecialist {
       try {
 
         configurationFileContent = FileSystem.readFileSync(
-          ImprovedPath.joinPathSegments(
+          ImprovedPath.joinSegments(
             [
               consumingProjectRootDirectoryAbsolutePath,
               potentialConfigurationFileNameWithExtension
@@ -186,7 +186,7 @@ export default abstract class ESLintSpecialist {
 
             if (isNotNull(lastPathPatternSegment) && lastPathPatternSegment.includes(".")) {
 
-              const targetAbsolutePath: string = ImprovedPath.joinPathSegments(
+              const targetAbsolutePath: string = ImprovedPath.joinSegments(
                 [ consumingProjectRootDirectoryAbsolutePath, ignoredFilesPattern ],
                 { alwaysForwardSlashSeparators: true }
               );

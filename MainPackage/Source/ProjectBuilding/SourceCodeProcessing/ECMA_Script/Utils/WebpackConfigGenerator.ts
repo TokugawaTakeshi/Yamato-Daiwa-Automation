@@ -527,9 +527,9 @@ export default abstract class WebpackConfigGenerator {
     for (const entryPointSourceFileAbsolutePath of entryPointsSourceFilesAbsolutePaths) {
 
       const targetSourceFilePathRelativeToSourceEntryPointsTopDirectory: string = ImprovedPath.
-          computeRelativePath({
-            comparedPath: entryPointSourceFileAbsolutePath,
-            basePath: webpackContext
+          computeRelative({
+            forWhichPath: entryPointSourceFileAbsolutePath,
+            relativeToWhichPath: webpackContext
           });
 
       const outputFilePathWithoutLastFilenameExtensionRelativeToBaseOutputDirectory: string =

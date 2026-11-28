@@ -7,8 +7,8 @@ import type ECMA_ScriptLogicProcessingSettingsRepresentative from
 import ElectronOutputFilesWatcher from "@ECMA_ScriptProcessing/Watchers/ElectronOutputFilesWatcher";
 
 /* ─── Utils ──────────────────────────────────────────────────────────────────────────────────────────────────────── */
+import PromiseTypeGulpTask from "@Utils/Gulp/TasksTypes/PromiseTypeGulpTask";
 import ChildProcess from "child_process";
-import { type VoidPromiseReturningFunction, voidPromiseReturningFunction } from "@Utils/VoidPromiseReturningFunction";
 import { ImprovedPath } from "@yamato-daiwa/es-extensions-nodejs";
 import {
   Logger,
@@ -29,13 +29,13 @@ export default class ElectronCoordinator {
 
   public static coordinateIfMust(
     projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative
-  ): VoidPromiseReturningFunction {
+  ): PromiseTypeGulpTask {
 
     const ecmaScriptLogicProcessingSettingsRepresentative: ECMA_ScriptLogicProcessingSettingsRepresentative | undefined =
       projectBuildingMasterConfigRepresentative.ECMA_ScriptLogicProcessingSettingsRepresentative;
 
     if (isUndefined(ecmaScriptLogicProcessingSettingsRepresentative?.electronSettings)) {
-      return voidPromiseReturningFunction;
+      return PromiseTypeGulpTask.createAndFinishImmediately();
     }
 
 
@@ -62,7 +62,7 @@ export default class ElectronCoordinator {
 
     this.projectBuildingMasterConfigRepresentative = projectBuildingMasterConfigRepresentative;
 
-    this.electronExecutableFileAbsolutePath = ImprovedPath.joinPathSegments(
+    this.electronExecutableFileAbsolutePath = ImprovedPath.joinSegments(
       [
         this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
         "node_modules",

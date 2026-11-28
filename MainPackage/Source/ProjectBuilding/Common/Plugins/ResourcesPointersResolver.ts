@@ -89,7 +89,7 @@ abstract class ResourcesPointersResolver {
       }
 
 
-      const sourceFileComputedAbsolutePathPossiblyWithoutFileNameExtension: string = ImprovedPath.joinPathSegments(
+      const sourceFileComputedAbsolutePathPossiblyWithoutFileNameExtension: string = ImprovedPath.joinSegments(
         [ sourceFilesTopDirectoryAbsolutePathOfCurrentAlias, ...segmentsOfPickedPath.slice(1) ],
         { alwaysForwardSlashSeparators: true }
       );
@@ -118,11 +118,13 @@ abstract class ResourcesPointersResolver {
                   )
             );
 
-        const searchingResultsInSourceFilesAbsolutePathsAndOutputFilesActualPathsMap: Map<string, string> = filterMap(
-          sourceAndOutputFilesAbsolutePathsCorrespondenceMap,
-          (sourceFileAbsolutePath: string): boolean =>
-              possibleAbsolutePathsOfTargetSourceFileWithoutFragment.includes(sourceFileAbsolutePath)
-        );
+        const searchingResultsInSourceFilesAbsolutePathsAndOutputFilesActualPathsMap: Map<string, string> = filterMap({
+          targetMap: sourceAndOutputFilesAbsolutePathsCorrespondenceMap,
+          filter:
+              (sourceFileAbsolutePath: string): boolean =>
+                  possibleAbsolutePathsOfTargetSourceFileWithoutFragment.includes(sourceFileAbsolutePath),
+          mutably: false
+        });
 
         if (searchingResultsInSourceFilesAbsolutePathsAndOutputFilesActualPathsMap.size === 0) {
 

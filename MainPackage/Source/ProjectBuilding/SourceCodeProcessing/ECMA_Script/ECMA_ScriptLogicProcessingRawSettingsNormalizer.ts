@@ -106,7 +106,7 @@ export default class ECMA_ScriptLogicProcessingRawSettingsNormalizer extends Sou
             ECMA_ScriptLogicProcessingSettings__Default.linting.mustExecute,
 
         ...isNotUndefined(lintingSettings__fromFile__rawValid.presetFileRelativePath) ? {
-          presetFileAbsolutePath: ImprovedPath.joinPathSegments(
+          presetFileAbsolutePath: ImprovedPath.joinSegments(
             [
               dataHoldingSelfInstance.consumingProjectRootDirectoryAbsolutePath,
               lintingSettings__fromFile__rawValid.presetFileRelativePath
@@ -130,7 +130,7 @@ export default class ECMA_ScriptLogicProcessingRawSettingsNormalizer extends Sou
 
               hotReloadingForLocalDevelopmentMode: {
 
-                rootDirectoryAbsolutePath: ImprovedPath.joinPathSegments(
+                rootDirectoryAbsolutePath: ImprovedPath.joinSegments(
                   [
                     dataHoldingSelfInstance.consumingProjectRootDirectoryAbsolutePath,
                     ECMA_ScriptLogicProcessingSettings__fromFile__rawValid.electron.
@@ -148,7 +148,7 @@ export default class ECMA_ScriptLogicProcessingRawSettingsNormalizer extends Sou
 
                         map(
                           (ignoredFileOrDirectoryRelativePath: string): string =>
-                              ImprovedPath.joinPathSegments(
+                              ImprovedPath.joinSegments(
                                 [
                                   dataHoldingSelfInstance.consumingProjectRootDirectoryAbsolutePath,
                                   ignoredFileOrDirectoryRelativePath
@@ -241,7 +241,7 @@ export default class ECMA_ScriptLogicProcessingRawSettingsNormalizer extends Sou
       ECMA_ScriptLogicProcessingSettings__Default.typeScriptConfigurationFileRelativePath
     );
 
-    const typeScriptConfigurationFileAbsolutePath: string = ImprovedPath.joinPathSegments(
+    const typeScriptConfigurationFileAbsolutePath: string = ImprovedPath.joinSegments(
       [ this.consumingProjectRootDirectoryAbsolutePath, typeScriptConfigurationFileRelativePath ],
       { alwaysForwardSlashSeparators: true }
     );
@@ -450,10 +450,10 @@ export default class ECMA_ScriptLogicProcessingRawSettingsNormalizer extends Sou
     if (isNotUndefined(localDevelopmentServerOrchestrationSettings__rawValid.environmentVariablesFileRelativePath)) {
       environmentVariablesFromFile = DotEnv.parse(
         FileSystem.readFileSync(
-          ImprovedPath.joinPathSegments([
+          ImprovedPath.joinSegments(
             this.consumingProjectRootDirectoryAbsolutePath,
             localDevelopmentServerOrchestrationSettings__rawValid.environmentVariablesFileRelativePath
-          ]),
+          ),
           "utf-8"
         )
       );
@@ -527,7 +527,7 @@ export default class ECMA_ScriptLogicProcessingRawSettingsNormalizer extends Sou
         ([ rawAlias, rawPaths ]: [ string, ReadonlyArray<string> ]): [ string, ReadonlyArray<string> ] => [
           rawAlias.endsWith("/*") ? rawAlias.slice(0, -"/*".length) : rawAlias,
           rawPaths.map(
-            (rawPath: string): string => ImprovedPath.joinPathSegments(
+            (rawPath: string): string => ImprovedPath.joinSegments(
               [
                 typeScriptBasicAbsolutePath,
                 ...rawPath.endsWith("/*") ? [ rawPath.slice(0, -"/*".length) ] : [ rawPath ]

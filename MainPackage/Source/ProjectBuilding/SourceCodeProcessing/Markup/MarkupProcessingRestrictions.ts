@@ -25,10 +25,11 @@ namespace MarkupProcessingRestrictions {
     {
       initialAbsolutePathOfMarkupEntryPointSourceFile,
       localeIdentifyingPenultimateFileNameExtensionWithoutLeadingDot
-    }: Readonly<{
-      initialAbsolutePathOfMarkupEntryPointSourceFile: string;
-      localeIdentifyingPenultimateFileNameExtensionWithoutLeadingDot: string;
-    }>
+    }:
+        Readonly<{
+          initialAbsolutePathOfMarkupEntryPointSourceFile: string;
+          localeIdentifyingPenultimateFileNameExtensionWithoutLeadingDot: string;
+        }>
   ): string {
     return addPenultimateFileNameExtension({
       targetPath: initialAbsolutePathOfMarkupEntryPointSourceFile,
@@ -44,17 +45,21 @@ namespace MarkupProcessingRestrictions {
       sourceFileNameWithoutLastExtension,
       localeIdentifyingPenultimateFileNameExtensionWithoutLeadingDot,
       outputFileNameWithLastExtensionWithLeadingDot
-    }: Readonly<{
-      sourceFileNameWithoutLastExtension: string;
-      localeIdentifyingPenultimateFileNameExtensionWithoutLeadingDot: string;
-      outputFileNameWithLastExtensionWithLeadingDot: string;
-    }>
+    }:
+        Readonly<{
+          sourceFileNameWithoutLastExtension: string;
+          localeIdentifyingPenultimateFileNameExtensionWithoutLeadingDot: string;
+          outputFileNameWithLastExtensionWithLeadingDot: string;
+        }>
   ): string {
+
     return [
       sourceFileNameWithoutLastExtension,
       localeIdentifyingPenultimateFileNameExtensionWithoutLeadingDot,
       outputFileNameWithLastExtensionWithLeadingDot
-    ].join(".");
+    ].
+        join(".");
+
   }
 
 }

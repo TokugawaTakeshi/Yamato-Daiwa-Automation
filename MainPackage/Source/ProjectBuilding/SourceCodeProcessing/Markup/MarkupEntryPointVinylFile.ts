@@ -29,6 +29,7 @@ class MarkupEntryPointVinylFile extends VinylFileClass {
 
   public readonly sourceAbsolutePath: string;
   public readonly outputDirectoryAbsolutePath: string;
+
   public readonly actualEntryPointsGroupSettings: MarkupProcessingSettings__Normalized.EntryPointsGroup;
 
   public readonly pageStateDependentVariationData?: MarkupEntryPointVinylFile.PageStateDependentVariationData;
