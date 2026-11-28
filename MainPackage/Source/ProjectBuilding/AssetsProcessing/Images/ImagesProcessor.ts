@@ -23,7 +23,7 @@ import pngQuant from "imagemin-pngquant";
 import GulpStreamsBasedAssetsProcessor from "@ProjectBuilding/Common/TasksExecutors/GulpStreamsBasedAssetsProcessor";
 import GulpStreamModifier from "@Utils/GulpStreamModifier";
 import ImagesSourceFilesWatcher from "@ImagesProcessing/ImagesSourceFilesWatcher";
-import createImmediatelyEndingEmptyStream from "@Utils/createImmediatelyEndingEmptyStream";
+import StreamTypeGulpTask from "@Utils/Gulp/TasksTypes/StreamTypeGulpTask";
 import ImageVinyFile from "./ImageVinyFile";
 import DotYDA_DirectoryManager from "@Utils/DotYDA_DirectoryManager";
 import HTML_Validator from "@MarkupProcessing/Plugins/HTML_Validator/HTML_Validator";
@@ -92,13 +92,13 @@ export default class ImagesProcessor extends GulpStreamsBasedAssetsProcessor<
   /* ━━━ Public Methods ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
   public static provideImagesProcessingIfMust(
     projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative
-  ): () => NodeJS.ReadWriteStream {
+  ): StreamTypeGulpTask {
 
     const imagesProcessingSettingsRepresentative: ImagesProcessingSettingsRepresentative | undefined =
         projectBuildingMasterConfigRepresentative.imagesProcessingSettingsRepresentative;
 
     if (isUndefined(imagesProcessingSettingsRepresentative)) {
-      return createImmediatelyEndingEmptyStream();
+      return StreamTypeGulpTask.createAndFinishImmediately();
     }
 
 
@@ -148,7 +148,7 @@ export default class ImagesProcessor extends GulpStreamsBasedAssetsProcessor<
     });
 
     this.CACHED_OPTIMIZED_IMAGES_DIRECTORY_ABSOLUTE_PATH =
-        ImprovedPath.joinPathSegments(
+        ImprovedPath.joinSegments(
           [
             DotYDA_DirectoryManager.OPTIMIZATION_FILES_DIRECTORY_ABSOLUTE_PATH,
             ImagesProcessor.CACHED_OPTIMIZED_IMAGES_DIRECTORY_NAME
@@ -157,7 +157,7 @@ export default class ImagesProcessor extends GulpStreamsBasedAssetsProcessor<
         );
 
     this.CACHED_OPTIMIZED_IMAGES_METADATA_FILE_ABSOLUTE_PATH =
-        ImprovedPath.joinPathSegments(
+        ImprovedPath.joinSegments(
           [
             DotYDA_DirectoryManager.OPTIMIZATION_FILES_DIRECTORY_ABSOLUTE_PATH,
             ImagesProcessor.CACHED_OPTIMIZED_IMAGES_DIRECTORY_NAME,
@@ -256,7 +256,7 @@ export default class ImagesProcessor extends GulpStreamsBasedAssetsProcessor<
 
                 const cachedImageFileNameWithExtension: string = `${ new Date().getTime() }${ imageVinylFile.extname }`;
                 const cachedImageFileAbsolutePath: string =
-                    ImprovedPath.joinPathSegments(
+                    ImprovedPath.joinSegments(
                       [ this.CACHED_OPTIMIZED_IMAGES_DIRECTORY_ABSOLUTE_PATH, cachedImageFileNameWithExtension ],
                       { alwaysForwardSlashSeparators: true }
                     );
@@ -274,9 +274,9 @@ export default class ImagesProcessor extends GulpStreamsBasedAssetsProcessor<
                     imageVinylFile.sourceFileLastModificationDateTime__ISO8601;
 
                 this.cachedOptimizedImagedMetadata[
-                  ImprovedPath.computeRelativePath({
-                    basePath: this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
-                    comparedPath: imageVinylFile.sourceAbsolutePath,
+                  ImprovedPath.computeRelative({
+                    forWhichPath: imageVinylFile.sourceAbsolutePath,
+                    relativeToWhichPath: this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
                     alwaysForwardSlashSeparators: true
                   })
                 ] =
@@ -371,7 +371,7 @@ export default class ImagesProcessor extends GulpStreamsBasedAssetsProcessor<
 
     ImagesProcessingSharedState.sourceFilesAbsolutePathsAndOutputFilesActualPathsMap.set(
       ImprovedPath.replacePathSeparatorsToForwardSlashes(processedImageFile.sourceAbsolutePath),
-      ImprovedPath.joinPathSegments(
+      ImprovedPath.joinSegments(
         [ processedImageFile.outputDirectoryAbsolutePath, processedImageFile.basename ],
         { alwaysForwardSlashSeparators: true }
       )

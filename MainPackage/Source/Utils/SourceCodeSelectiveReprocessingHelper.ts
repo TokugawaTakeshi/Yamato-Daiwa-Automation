@@ -177,9 +177,9 @@ class SourceCodeSelectiveReprocessingHelper {
     ) {
 
       const pathRelativeRelativeToConsumingProjectRootDirectoryOfFileWithChangedStatus__forwardSlashSeparators: string =
-          ImprovedPath.computeRelativePath({
-            basePath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
-            comparedPath: absolutePathOfFileWithChangedStatus__forwardSlashSeparators,
+          ImprovedPath.computeRelative({
+            forWhichPath: absolutePathOfFileWithChangedStatus__forwardSlashSeparators,
+            relativeToWhichPath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
             alwaysForwardSlashSeparators: true
           });
 
@@ -211,9 +211,9 @@ class SourceCodeSelectiveReprocessingHelper {
     ) {
 
       const pathOfChildFileRelativeToConsumingProjectRootDirectory__forwardSlashSeparators: string = ImprovedPath.
-          computeRelativePath({
-            basePath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
-            comparedPath: absolutePathOfChildFile__forwardSlashSeparators,
+          computeRelative({
+            forWhichPath: absolutePathOfChildFile__forwardSlashSeparators,
+            relativeToWhichPath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
             alwaysForwardSlashSeparators: true
           });
 
@@ -293,7 +293,7 @@ class SourceCodeSelectiveReprocessingHelper {
           directChildrenFilesRelativePaths: new Set(childFileMetadata.directChildrenFilesRelativePaths),
           parentEntryPointsAbsolutePaths: new Set(
             childFileMetadata.parentEntryPointsRelativePaths.map(
-              (parentEntryPointsRelativePath: string): string => ImprovedPath.joinPathSegments(
+              (parentEntryPointsRelativePath: string): string => ImprovedPath.joinSegments(
                 [ this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH, parentEntryPointsRelativePath ],
                 { alwaysForwardSlashSeparators: true }
               )
@@ -326,9 +326,9 @@ class SourceCodeSelectiveReprocessingHelper {
       });
 
       const entryPointPathRelativeToConsumingProjectRootDirectory__forwardSlashSeparators: string = ImprovedPath.
-          computeRelativePath({
-            basePath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
-            comparedPath: entryPointAbsolutePath__forwardSlashSeparators,
+          computeRelative({
+            forWhichPath: entryPointAbsolutePath__forwardSlashSeparators,
+            relativeToWhichPath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
             alwaysForwardSlashSeparators: true
           });
 
@@ -413,7 +413,7 @@ class SourceCodeSelectiveReprocessingHelper {
               cachedMetadataOfCurrentEntryPoint.directChildrenFilesRelativePaths
         ) {
 
-          const absolutePathOfChildFileOfCurrentEntryPoint__forwardSlashSeparators: string = ImprovedPath.joinPathSegments(
+          const absolutePathOfChildFileOfCurrentEntryPoint__forwardSlashSeparators: string = ImprovedPath.joinSegments(
             [
               this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
               pathRelativeToConsumingProjectRootDirectoryOfChildFileOfCurrentEntryPoint__forwardSlashSeparators
@@ -448,9 +448,9 @@ class SourceCodeSelectiveReprocessingHelper {
           directChildrenFilesRelativePaths: createSetBasedOnOtherSet(
             absolutePathsOfExistingDirectChildrenFilesOfCurrentEntryPoint__forwardSlashSeparators,
             (absolutePathOfExistingDirectChildFileOfCurrentEntryPoint__forwardSlashSeparators: string): string =>
-                ImprovedPath.computeRelativePath({
-                  basePath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
-                  comparedPath: absolutePathOfExistingDirectChildFileOfCurrentEntryPoint__forwardSlashSeparators,
+                ImprovedPath.computeRelative({
+                  forWhichPath: absolutePathOfExistingDirectChildFileOfCurrentEntryPoint__forwardSlashSeparators,
+                  relativeToWhichPath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
                   alwaysForwardSlashSeparators: true
                 })
           )
@@ -468,9 +468,9 @@ class SourceCodeSelectiveReprocessingHelper {
             absolutePathsOfExistingDirectChildrenFilesOfCurrentEntryPoint__forwardSlashSeparators
       ) {
 
-        const childFileRelativePath__forwardSlashSeparators: string = ImprovedPath.computeRelativePath({
-          basePath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
-          comparedPath: absolutePathOfDirectExistingChildFileOfCurrentEntryPoint__forwardSlashSeparators,
+        const childFileRelativePath__forwardSlashSeparators: string = ImprovedPath.computeRelative({
+          forWhichPath: absolutePathOfDirectExistingChildFileOfCurrentEntryPoint__forwardSlashSeparators,
+          relativeToWhichPath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
           alwaysForwardSlashSeparators: true
         });
 
@@ -619,7 +619,7 @@ class SourceCodeSelectiveReprocessingHelper {
       possibleIntermediatePathsOfChildFileWithResolvedAlias = createSetBasedOnOtherSet(
         this.directoriesAliasesAndTheirAbsolutePatsMap.get(firstSegmentOfChildFileRawPath) ?? new Set<string>(),
         (absolutePathOfDirectoryOnWhichAliasedFirstPathSegmentCouldRefer: string): string =>
-            ImprovedPath.joinPathSegments(
+            ImprovedPath.joinSegments(
               replaceArrayElementsByIndexesImmutably({
                 targetArray: segmentsOfChildFileRawPath,
                 index: 0,
@@ -700,7 +700,7 @@ class SourceCodeSelectiveReprocessingHelper {
               Array.from(this.childrenFilesResolutionRules.implicitFilesNamesExtensionsWithoutLeadingDotsOfChildrenFiles).
                   map(
                     (childFileNameImplicitExtension: string): string =>
-                      ImprovedPath.joinPathSegments(
+                      ImprovedPath.joinSegments(
                         [
                           ...Path.isAbsolute(possibleIntermediatePathOfChildFileWithResolvedAlias) ?
                               [] : [ parentFileDirectoryAbsolutePath__forwardSlashSeparators ],
@@ -721,7 +721,7 @@ class SourceCodeSelectiveReprocessingHelper {
       ) {
 
         possibleAbsolutePathsOfTargetChildFile__forwardSlashSeparators.add(
-          ImprovedPath.joinPathSegments(
+          ImprovedPath.joinSegments(
             [
               ...Path.isAbsolute(possibleIntermediatePathOfChildFileWithResolvedAlias) ?
                   [] : [ parentFileDirectoryAbsolutePath__forwardSlashSeparators ],
@@ -847,7 +847,7 @@ class SourceCodeSelectiveReprocessingHelper {
         const relativePathOfChildFileOfCurrentOne of cachedMetadataOfCurrentChildFile.directChildrenFilesRelativePaths
       ) {
 
-        const absolutePathOfChildFileOfCurrentOne__forwardSlashSeparators: string = ImprovedPath.joinPathSegments(
+        const absolutePathOfChildFileOfCurrentOne__forwardSlashSeparators: string = ImprovedPath.joinSegments(
           [ this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH, relativePathOfChildFileOfCurrentOne ],
           { alwaysForwardSlashSeparators: true }
         );
@@ -861,10 +861,10 @@ class SourceCodeSelectiveReprocessingHelper {
                 from(cachedMetadataOfCurrentChildFile.directChildrenFilesRelativePaths).
                 map(
                   (directChildFileRelativePath: string): string =>
-                      ImprovedPath.joinPathSegments([
+                      ImprovedPath.joinSegments(
                         this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
                         directChildFileRelativePath
-                      ])
+                      )
                 )
         );
 
@@ -888,9 +888,9 @@ class SourceCodeSelectiveReprocessingHelper {
           directChildrenFilesRelativePaths: createSetBasedOnOtherSet(
               absolutePathsOfExistingChildrenFilesOfTargetOne__forwardSlashSeparators,
               (absolutePathOfExistingAffiliatedFileOfCurrentOne: string): string =>
-                  ImprovedPath.computeRelativePath({
-                    basePath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
-                    comparedPath: absolutePathOfExistingAffiliatedFileOfCurrentOne,
+                  ImprovedPath.computeRelative({
+                    forWhichPath: absolutePathOfExistingAffiliatedFileOfCurrentOne,
+                    relativeToWhichPath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
                     alwaysForwardSlashSeparators: true
                   })
           )
@@ -907,9 +907,9 @@ class SourceCodeSelectiveReprocessingHelper {
           absolutePathsOfExistingChildrenFilesOfTargetOne__forwardSlashSeparators
     ) {
 
-      const relativePathOfChildrenFileOfTargetOne__forwardSlashSeparators: string = ImprovedPath.computeRelativePath({
-        basePath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
-        comparedPath: absolutePathOfExistingAffiliatedFileOfTargetOne__forwardSlashSeparators,
+      const relativePathOfChildrenFileOfTargetOne__forwardSlashSeparators: string = ImprovedPath.computeRelative({
+        forWhichPath: absolutePathOfExistingAffiliatedFileOfTargetOne__forwardSlashSeparators,
+        relativeToWhichPath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
         alwaysForwardSlashSeparators: true
       });
 
@@ -1038,9 +1038,9 @@ class SourceCodeSelectiveReprocessingHelper {
                 parentEntryPointsRelativePaths: Array.from(childFileMetadata.parentEntryPointsAbsolutePaths).
                     map(
                       (parentEntryPointsAbsolutePath: string): string =>
-                          ImprovedPath.computeRelativePath({
-                            basePath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
-                            comparedPath: parentEntryPointsAbsolutePath,
+                          ImprovedPath.computeRelative({
+                            forWhichPath: parentEntryPointsAbsolutePath,
+                            relativeToWhichPath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
                             alwaysForwardSlashSeparators: true
                           })
                     )
@@ -1074,9 +1074,9 @@ class SourceCodeSelectiveReprocessingHelper {
 
       for (const entryPointFileAbsolutePath of childFileMetadata.parentEntryPointsAbsolutePaths) {
         accumulatingString = `${ accumulatingString }  ● ${
-          ImprovedPath.computeRelativePath({
-            basePath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
-            comparedPath: entryPointFileAbsolutePath,
+          ImprovedPath.computeRelative({
+            forWhichPath: entryPointFileAbsolutePath,
+            relativeToWhichPath: this.CONSUMING_PROJECT_ROOT_DIRECTORY_ABSOLUTE_PATH,
             alwaysForwardSlashSeparators: true
           })
         }\n`;

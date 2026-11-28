@@ -3,157 +3,178 @@ import type ConsumingProjectBuildingModes from "@ProjectBuilding/Common/Restrict
 import { LineSeparators } from "@yamato-daiwa/es-extensions";
 
 
-const MarkupProcessingSettings__Default: Readonly<{
+const MarkupProcessingSettings__Default:
 
-  periodBetweenFileUpdatingAndRebuildingStarting__seconds: number;
+    Readonly<{
 
-  staticPreview: Readonly<{
-    typeScriptConfigurationFileRelativePath: string;
-  }>;
+      periodBetweenFileUpdatingAndRebuildingStarting__seconds: number;
 
-  outputCodeFormatting: Readonly<{
-    mustExecute: (
-      factors: Readonly<{
-        consumingProjectBuildingMode: ConsumingProjectBuildingModes;
-        outputFormat: MarkupProcessingRestrictions.OutputFormats;
-      }>
-    ) => boolean;
-    indentationString: string;
-    lineSeparators: LineSeparators;
-    mustGuaranteeTrailingEmptyLine: boolean;
-    mustIndentHeadAndBodyTags: boolean;
-  }>;
+      staticPreview: Readonly<{ typeScriptConfigurationFileRelativePath: string; }>;
 
-  outputCodeMinifying: Readonly<{
-    mustExecute: (
-      factors: Readonly<{
-        consumingProjectBuildingMode: ConsumingProjectBuildingModes;
-        outputFormat: MarkupProcessingRestrictions.OutputFormats;
-      }>
-    ) => boolean;
-    attributesExtraWhitespacesCollapsing: boolean;
-    attributesValuesDeduplication: boolean;
-    commentsRemoving: boolean;
-  }>;
+      outputCodeFormatting:
 
-  linting: Readonly<{
-    mustExecute: boolean;
-  }>;
+          Readonly<{
 
-  HTML_Validation: Readonly<{
-    mustExecute: boolean;
-  }>;
+            mustExecute:
+                (
+                  factors:
+                      Readonly<{
+                        consumingProjectBuildingMode: ConsumingProjectBuildingModes;
+                        outputFormat: MarkupProcessingRestrictions.OutputFormats;
+                      }>
+                ) => boolean;
 
-  accessibilityInspection: Readonly<{
-    mustExecute: boolean;
-    standard: MarkupProcessingRestrictions.SupportedAccessibilityStandards;
-  }>;
+            indentationString: string;
+            lineSeparators: LineSeparators;
+            mustGuaranteeTrailingEmptyLine: boolean;
+            mustIndentHeadAndBodyTags: boolean;
 
-  outputFormat: MarkupProcessingRestrictions.OutputFormats;
+          }>;
 
-  logging: Readonly<{
+      outputCodeMinifying:
 
-    filesPaths: boolean;
-    filesCount: boolean;
-    partialFilesAndParentEntryPointsCorrespondence: boolean;
-    filesWatcherEvents: boolean;
+        Readonly<{
 
-    linting: Readonly<{
-      starting: boolean;
-      completionWithoutIssues: boolean;
-    }>;
+          mustExecute:
 
-    HTML_Validation: Readonly<{
-      starting: boolean;
-      completionWithoutIssues: boolean;
-    }>;
+              (
+                factors:
+                    Readonly<{
+                      consumingProjectBuildingMode: ConsumingProjectBuildingModes;
+                      outputFormat: MarkupProcessingRestrictions.OutputFormats;
+                    }>
+              ) => boolean;
 
-    accessibilityChecking: Readonly<{
-      starting: boolean;
-      completionWithoutIssues: boolean;
-    }>;
+          attributesExtraWhitespacesCollapsing: boolean;
+          attributesValuesDeduplication: boolean;
+          commentsRemoving: boolean;
 
-  }>;
+        }>;
 
-}> = {
+      linting: Readonly<{ mustExecute: boolean; }>;
 
-  periodBetweenFileUpdatingAndRebuildingStarting__seconds: 1,
+      HTML_Validation: Readonly<{ mustExecute: boolean; }>;
 
-  staticPreview: {
-    typeScriptConfigurationFileRelativePath: "tsconfig.json"
-  },
+      accessibilityInspection:
 
-  outputCodeFormatting: {
-    mustExecute: (
-      {
-        outputFormat
-      }: Readonly<{
-        consumingProjectBuildingMode: ConsumingProjectBuildingModes;
-        outputFormat: MarkupProcessingRestrictions.OutputFormats;
-      }>
-    ): boolean =>
-        outputFormat === MarkupProcessingRestrictions.OutputFormats.razor,
-    indentationString: " ",
-    lineSeparators: LineSeparators.lineFeed,
-    mustGuaranteeTrailingEmptyLine: true,
-    mustIndentHeadAndBodyTags: true
-  },
+          Readonly<{
+            mustExecute: boolean;
+            standard: MarkupProcessingRestrictions.SupportedAccessibilityStandards;
+          }>;
 
-  outputCodeMinifying: {
-    mustExecute: (
-      {
-        outputFormat
-      }: Readonly<{
-        outputFormat: MarkupProcessingRestrictions.OutputFormats;
-      }>
-    ): boolean =>
-        outputFormat === MarkupProcessingRestrictions.OutputFormats.HTML ||
-        outputFormat === MarkupProcessingRestrictions.OutputFormats.handlebars,
-    attributesExtraWhitespacesCollapsing: true,
-    attributesValuesDeduplication: true,
-    commentsRemoving: true
-  },
+      outputFormat: MarkupProcessingRestrictions.OutputFormats;
 
-  linting: {
-    mustExecute: true
-  },
+      logging:
 
-  HTML_Validation: {
-    mustExecute: true
-  },
+          Readonly<
 
-  accessibilityInspection: {
-    mustExecute: true,
-    standard: MarkupProcessingRestrictions.SupportedAccessibilityStandards.WCAG2AAA
-  },
+            {
+              filesPaths: boolean;
+              filesCount: boolean;
+              partialFilesAndParentEntryPointsCorrespondence: boolean;
+              filesWatcherEvents: boolean;
+            } &
+            {
+              [
+                keys in
+                  "linting" |
+                  "HTML_Validation" |
+                  "accessibilityChecking"
+              ]:
+                  Readonly<{
+                    starting: boolean;
+                    completionWithoutIssues: boolean;
+                  }>;
+              }
+          >;
 
-  outputFormat: MarkupProcessingRestrictions.OutputFormats.HTML,
+    }> =
 
-  logging: {
+        {
 
-    filesPaths: true,
-    filesCount: false,
-    partialFilesAndParentEntryPointsCorrespondence: false,
-    filesWatcherEvents: true,
+          periodBetweenFileUpdatingAndRebuildingStarting__seconds: 1,
 
-    linting: {
-      starting: true,
-      completionWithoutIssues: true
-    },
+          staticPreview: {
+            typeScriptConfigurationFileRelativePath: "tsconfig.json"
+          },
 
-    HTML_Validation: {
-      starting: true,
-      completionWithoutIssues: true
-    },
+          outputCodeFormatting: {
 
-    accessibilityChecking: {
-      starting: true,
-      completionWithoutIssues: true
-    }
+            mustExecute:
+                (
+                  { outputFormat }:
+                      Readonly<{
+                        consumingProjectBuildingMode: ConsumingProjectBuildingModes;
+                        outputFormat: MarkupProcessingRestrictions.OutputFormats;
+                      }>
+                ): boolean =>
+                    outputFormat === MarkupProcessingRestrictions.OutputFormats.razor,
 
-  }
+            indentationString: " ",
+            lineSeparators: LineSeparators.lineFeed,
+            mustGuaranteeTrailingEmptyLine: true,
+            mustIndentHeadAndBodyTags: true
 
-};
+          },
+
+          outputCodeMinifying: {
+
+            mustExecute:
+                (
+                  { outputFormat }:
+                      Readonly<{
+                        outputFormat: MarkupProcessingRestrictions.OutputFormats;
+                      }>
+                ): boolean =>
+                    outputFormat === MarkupProcessingRestrictions.OutputFormats.HTML ||
+                    outputFormat === MarkupProcessingRestrictions.OutputFormats.handlebars,
+
+            attributesExtraWhitespacesCollapsing: true,
+            attributesValuesDeduplication: true,
+            commentsRemoving: true
+
+          },
+
+          linting: {
+            mustExecute: true
+          },
+
+          HTML_Validation: {
+            mustExecute: true
+          },
+
+          accessibilityInspection: {
+            mustExecute: true,
+            standard: MarkupProcessingRestrictions.SupportedAccessibilityStandards.WCAG2AAA
+          },
+
+          outputFormat: MarkupProcessingRestrictions.OutputFormats.HTML,
+
+          logging: {
+
+            filesPaths: true,
+            filesCount: false,
+            partialFilesAndParentEntryPointsCorrespondence: false,
+            filesWatcherEvents: true,
+
+            linting: {
+              starting: true,
+              completionWithoutIssues: true
+            },
+
+            HTML_Validation: {
+              starting: true,
+              completionWithoutIssues: true
+            },
+
+            accessibilityChecking: {
+              starting: true,
+              completionWithoutIssues: true
+            }
+
+          }
+
+        };
 
 
 export default MarkupProcessingSettings__Default;

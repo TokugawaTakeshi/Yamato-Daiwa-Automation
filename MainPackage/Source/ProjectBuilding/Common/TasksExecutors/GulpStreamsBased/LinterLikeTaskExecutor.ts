@@ -12,7 +12,7 @@ import gulpIf from "gulp-if";
 /* ─── Applied Utils ──────────────────────────────────────────────────────────────────────────────────────────────── */
 import GulpStreamModifier from "@Utils/GulpStreamModifier";
 import { obj as combineObjectStreams } from "stream-combiner2";
-import createImmediatelyEndingEmptyStream from "@Utils/createImmediatelyEndingEmptyStream";
+import StreamTypeGulpTask from "@Utils/Gulp/TasksTypes/StreamTypeGulpTask";
 
 /* ─── General Utils ──────────────────────────────────────────────────────────────────────────────────────────────── */
 import FileSystem from "fs";
@@ -57,7 +57,7 @@ abstract class LinterLikeTaskExecutor<SourceFileCheckingIssue extends ParsedJSON
 
     super(constructorParameter);
 
-    this.ABSOLUTE_PATH_OF_FILE_WITH_CACHED_RESULTS_OF_SOURCE_FILES_CHECKING = ImprovedPath.joinPathSegments(
+    this.ABSOLUTE_PATH_OF_FILE_WITH_CACHED_RESULTS_OF_SOURCE_FILES_CHECKING = ImprovedPath.joinSegments(
       [
         DotYDA_DirectoryManager.OPTIMIZATION_FILES_DIRECTORY_ABSOLUTE_PATH,
         constructorParameter.sourceFilesCachedCheckingResults.fileNameWithExtension
@@ -121,7 +121,7 @@ abstract class LinterLikeTaskExecutor<SourceFileCheckingIssue extends ParsedJSON
   protected checkFiles(globSelectorsOrAbsolutePathsOfTargetFiles: ReadonlyArray<string>): () => NodeJS.ReadWriteStream {
 
     if (globSelectorsOrAbsolutePathsOfTargetFiles.length === 0) {
-      return createImmediatelyEndingEmptyStream();
+      return StreamTypeGulpTask.createAndFinishImmediately();
     }
 
 
@@ -233,9 +233,9 @@ abstract class LinterLikeTaskExecutor<SourceFileCheckingIssue extends ParsedJSON
     targetFile: VinylFile
   ): Promise<GulpStreamModifier.CompletionSignals> {
 
-    const targetFileRelativePath: string = ImprovedPath.computeRelativePath({
-      comparedPath: targetFile.path,
-      basePath: this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath
+    const targetFileRelativePath: string = ImprovedPath.computeRelative({
+      forWhichPath: targetFile.path,
+      relativeToWhichPath: this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath
     });
 
     targetFile[LinterLikeTaskExecutor.CHECKING_ISSUES_MESSAGES_PROPERTY_NAME_AT_VINYL_FILE_INSTANCE] =
@@ -274,9 +274,9 @@ abstract class LinterLikeTaskExecutor<SourceFileCheckingIssue extends ParsedJSON
     /* [ Theory ]
     * If file has been picked by singular blog, `targetSourceFile.relative` will be even with file name with extension. */
     this.sourceFilesCheckingCachedResults.files[
-      ImprovedPath.computeRelativePath({
-        comparedPath: targetSourceFile.path,
-        basePath: this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
+      ImprovedPath.computeRelative({
+        forWhichPath: targetSourceFile.path,
+        relativeToWhichPath: this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
         alwaysForwardSlashSeparators: true
       })
     ] = {
@@ -449,9 +449,9 @@ abstract class LinterLikeTaskExecutor<SourceFileCheckingIssue extends ParsedJSON
 
 
     this.relativePathsOfFilesToDelete.add(
-      ImprovedPath.computeRelativePath({
-        basePath: this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
-        comparedPath: targetFileAbsolutePath,
+      ImprovedPath.computeRelative({
+        forWhichPath: targetFileAbsolutePath,
+        relativeToWhichPath: this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
         alwaysForwardSlashSeparators: true
       })
     );

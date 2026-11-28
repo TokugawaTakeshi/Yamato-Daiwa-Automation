@@ -17,7 +17,7 @@ import type VinylFile from "vinyl";
 import GulpStreamsBasedAssetsProcessor from "@ProjectBuilding/Common/TasksExecutors/GulpStreamsBasedAssetsProcessor";
 import GulpStreamModifier from "@Utils/GulpStreamModifier";
 import AudiosSourceFilesWatcher from "@AudiosProcessing/AudiosSourceFilesWatcher";
-import createImmediatelyEndingEmptyStream from "@Utils/createImmediatelyEndingEmptyStream";
+import StreamTypeGulpTask from "@Utils/Gulp/TasksTypes/StreamTypeGulpTask";
 import AssetVinylFile from "@ProjectBuilding/Common/VinylFiles/AssetVinylFile";
 
 /* ┅┅┅ General Utils ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
@@ -34,13 +34,13 @@ export default class AudiosProcessor extends GulpStreamsBasedAssetsProcessor<
 
   public static provideAudiosProcessingIfMust(
     projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative
-  ): () => NodeJS.ReadWriteStream {
+  ): StreamTypeGulpTask {
 
     const audiosProcessingSettingsRepresentative: AudiosProcessingSettingsRepresentative | undefined =
         projectBuildingMasterConfigRepresentative.audiosProcessingSettingsRepresentative;
 
     if (isUndefined(audiosProcessingSettingsRepresentative)) {
-      return createImmediatelyEndingEmptyStream();
+      return StreamTypeGulpTask.createAndFinishImmediately();
     }
 
 
@@ -149,7 +149,7 @@ export default class AudiosProcessor extends GulpStreamsBasedAssetsProcessor<
 
     AudiosProcessingSharedState.sourceFilesAbsolutePathsAndOutputFilesActualPathsMap.set(
       ImprovedPath.replacePathSeparatorsToForwardSlashes(processedAudioFile.sourceAbsolutePath),
-        ImprovedPath.joinPathSegments(
+        ImprovedPath.joinSegments(
           [ processedAudioFile.outputDirectoryAbsolutePath, processedAudioFile.basename ],
           { alwaysForwardSlashSeparators: true }
         )

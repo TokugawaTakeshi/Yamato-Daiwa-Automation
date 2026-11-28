@@ -1026,7 +1026,7 @@ class ResourcesPointersResolverForHTML {
       }
 
 
-      const sourceFileComputedAbsolutePathPossiblyWithoutFileNameExtension: string = ImprovedPath.joinPathSegments(
+      const sourceFileComputedAbsolutePathPossiblyWithoutFileNameExtension: string = ImprovedPath.joinSegments(
         [ sourceFilesTopDirectoryAbsolutePathOfCurrentAlias, ...segmentsOfPickedPath.slice(1) ],
         { alwaysForwardSlashSeparators: true }
       );
@@ -1055,11 +1055,13 @@ class ResourcesPointersResolverForHTML {
                   )
             );
 
-        const searchingResultsInSourceFilesAbsolutePathsAndOutputFilesActualPathsMap: Map<string, string> = filterMap(
-          sourceAndOutputFilesAbsolutePathsCorrespondenceMap,
-          (sourceFileAbsolutePath: string): boolean =>
-              possibleAbsolutePathsOfTargetSourceFileWithoutFragment.includes(sourceFileAbsolutePath)
-        );
+        const searchingResultsInSourceFilesAbsolutePathsAndOutputFilesActualPathsMap: Map<string, string> = filterMap({
+          targetMap: sourceAndOutputFilesAbsolutePathsCorrespondenceMap,
+          filter:
+              (sourceFileAbsolutePath: string): boolean =>
+                  possibleAbsolutePathsOfTargetSourceFileWithoutFragment.includes(sourceFileAbsolutePath),
+          mutably: false
+        });
 
         if (searchingResultsInSourceFilesAbsolutePathsAndOutputFilesActualPathsMap.size === 0) {
 
@@ -1120,15 +1122,15 @@ class ResourcesPointersResolverForHTML {
   private buildResourceFileFinalPath(resolvedOutputAbsolutePathOfResourceFile: string): string {
     return isNotUndefined(this.publicDirectoryAbsolutePath) ?
         `/${ 
-          ImprovedPath.computeRelativePath({
-            basePath: this.publicDirectoryAbsolutePath,
-            comparedPath: resolvedOutputAbsolutePathOfResourceFile,
+          ImprovedPath.computeRelative({
+            forWhichPath: resolvedOutputAbsolutePathOfResourceFile,
+            relativeToWhichPath: this.publicDirectoryAbsolutePath,
             alwaysForwardSlashSeparators: true
           })
         }` :
-        ImprovedPath.computeRelativePath({
-          basePath: this.contextHTML_FileOutputDirectoryAbsolutePath,
-          comparedPath: resolvedOutputAbsolutePathOfResourceFile,
+        ImprovedPath.computeRelative({
+          forWhichPath: resolvedOutputAbsolutePathOfResourceFile,
+          relativeToWhichPath: this.contextHTML_FileOutputDirectoryAbsolutePath,
           alwaysForwardSlashSeparators: true
         });
   }

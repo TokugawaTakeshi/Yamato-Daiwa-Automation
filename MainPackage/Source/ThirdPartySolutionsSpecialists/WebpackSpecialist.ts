@@ -23,7 +23,7 @@ abstract class WebpackSpecialist {
       const normalizedAlias: string = alias.endsWith("/*") ? alias.slice(0, -"/*".length) : alias;
 
       webpackAliasesConfiguration[normalizedAlias] = paths.map(
-        (path: string): string => ImprovedPath.joinPathSegments(
+        (path: string): string => ImprovedPath.joinSegments(
           [
             typeScriptBasicAbsolutePath,
             ...path.endsWith("/*") ? [ path.slice(0, -"/*".length) ] : [ path ]
@@ -45,13 +45,13 @@ abstract class WebpackSpecialist {
       modules: [
 
         /* [ Theory ] Actual for normal usage via "npm install" */
-        ImprovedPath.joinPathSegments(
+        ImprovedPath.joinSegments(
           [ consumingProjectRootDirectoryAbsolutePath, "node_modules" ],
           { alwaysForwardSlashSeparators: true }
         ),
 
         /* [ Theory ] Actual for usage via "npm-link". */
-        ImprovedPath.joinPathSegments([ __dirname, "node_modules" ], { alwaysForwardSlashSeparators: true })
+        ImprovedPath.joinSegments([ __dirname, "node_modules" ], { alwaysForwardSlashSeparators: true })
 
       ]
     };

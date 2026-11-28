@@ -74,14 +74,14 @@ export default abstract class ImagesAspectRatioAffixer {
         }
 
 
-        imageAbsolutePath = ImprovedPath.joinPathSegments(
+        imageAbsolutePath = ImprovedPath.joinSegments(
           [ publicPath, imageRawPath ],
           { alwaysForwardSlashSeparators: true }
         );
 
       } else {
 
-        imageAbsolutePath = ImprovedPath.joinPathSegments(
+        imageAbsolutePath = ImprovedPath.joinSegments(
           [ absolutePathOfOutputDirectoryForTargetHTML_File, imageRawPath ],
           { alwaysForwardSlashSeparators: true }
         );
@@ -113,9 +113,9 @@ export default abstract class ImagesAspectRatioAffixer {
       }
 
 
-      const imagePathRelativeToConsumingProjectRootDirectory: string = ImprovedPath.computeRelativePath({
-        comparedPath: imageAbsolutePath,
-        basePath: consumingProjectRootDirectoryAbsolutePath,
+      const imagePathRelativeToConsumingProjectRootDirectory: string = ImprovedPath.computeRelative({
+        forWhichPath: imageAbsolutePath,
+        relativeToWhichPath: consumingProjectRootDirectoryAbsolutePath,
         alwaysForwardSlashSeparators: true
       });
 

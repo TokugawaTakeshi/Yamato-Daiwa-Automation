@@ -7,7 +7,7 @@ import type ECMA_ScriptLogicProcessingSettingsRepresentative from
 import ECMA_ScriptSourceFilesWatcher from "@ECMA_ScriptProcessing/ECMA_ScriptSourceFilesWatcher";
 
 /* ─── Applied Utils ─────────────────────────────────────────────────────────────────────────────────────────────── */
-import { type VoidPromiseReturningFunction, voidPromiseReturningFunction } from "@Utils/VoidPromiseReturningFunction";
+import PromiseTypeGulpTask from "@Utils/Gulp/TasksTypes/PromiseTypeGulpTask";
 
 /* ─── Generals Utils ─────────────────────────────────────────────────────────────────────────────────────────────── */
 import ChildProcess from "child_process";
@@ -41,13 +41,13 @@ export default class TypeScriptTypesChecker {
 
   public static provideCheckingIfMust(
     projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative
-  ): VoidPromiseReturningFunction {
+  ): PromiseTypeGulpTask {
 
     const ecmaScriptLogicProcessingSettingsRepresentative: ECMA_ScriptLogicProcessingSettingsRepresentative | undefined =
       projectBuildingMasterConfigRepresentative.ECMA_ScriptLogicProcessingSettingsRepresentative;
 
     if (isUndefined(ecmaScriptLogicProcessingSettingsRepresentative)) {
-      return voidPromiseReturningFunction;
+      return PromiseTypeGulpTask.createAndFinishImmediately();
     }
 
 
@@ -204,7 +204,7 @@ export default class TypeScriptTypesChecker {
 
     for (
       const vueTSC_ExecutableFileAbsolutePath__alwaysForwardSlashesPathSeparators of [
-        ImprovedPath.joinPathSegments(
+        ImprovedPath.joinSegments(
           [
             consumingProjectRootDirectoryAbsolutePath,
             "node_modules",
@@ -214,7 +214,7 @@ export default class TypeScriptTypesChecker {
           ],
           { alwaysForwardSlashSeparators: true }
         ),
-        ImprovedPath.joinPathSegments(
+        ImprovedPath.joinSegments(
           [
             consumingProjectRootDirectoryAbsolutePath,
             "node_modules",

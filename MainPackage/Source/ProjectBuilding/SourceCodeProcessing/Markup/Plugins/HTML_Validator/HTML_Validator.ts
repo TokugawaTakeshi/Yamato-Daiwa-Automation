@@ -334,7 +334,7 @@ class HTML_Validator {
 
 
     /* ─── Caching ────────────────────────────────────────────────────────────────────────────────────────────────── */
-    this.absolutePathOfParentDirectoryOfCachedValidationsResultsFile = ImprovedPath.joinPathSegments(
+    this.absolutePathOfParentDirectoryOfCachedValidationsResultsFile = ImprovedPath.joinSegments(
         [
           DotYDA_DirectoryManager.OPTIMIZATION_FILES_DIRECTORY_ABSOLUTE_PATH,
           HTML_Validator.CACHED_VALIDATIONS_RESULTS_FOLDER_NAME
@@ -385,15 +385,15 @@ class HTML_Validator {
 
 
     /* ─── Temporary Files ────────────────────────────────────────────────────────────────────────────────────────── */
-    this.absolutePathOfParentDirectoryOfTemporaryFormattedHTML_Files = ImprovedPath.joinPathSegments([
+    this.absolutePathOfParentDirectoryOfTemporaryFormattedHTML_Files = ImprovedPath.joinSegments(
       temporaryFilesDirectoryAbsolutePath,
       HTML_Validator.TEMPORARY_FORMATTED_HTML_FILES_FOLDER_NAME
-    ]);
+    );
 
     this.pathRelativeToConsumingProjectRootOfParentDirectoryOfTemporaryFormattedHTML_Files = ImprovedPath.
-        computeRelativePath({
-          basePath: projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
-          comparedPath: this.absolutePathOfParentDirectoryOfTemporaryFormattedHTML_Files,
+        computeRelative({
+          forWhichPath: this.absolutePathOfParentDirectoryOfTemporaryFormattedHTML_Files,
+          relativeToWhichPath: projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
           alwaysForwardSlashSeparators: true
         });
 
@@ -473,7 +473,7 @@ class HTML_Validator {
       );
 
       const formattedTemporaryHTML_FilePathRelativeToConsumingProjectRoot__forwardSlashesSeparatorsOnly: string =
-          ImprovedPath.joinPathSegments(
+          ImprovedPath.joinSegments(
             [
               this.pathRelativeToConsumingProjectRootOfParentDirectoryOfTemporaryFormattedHTML_Files,
               `${ generateNanoID() }.html`
@@ -486,7 +486,7 @@ class HTML_Validator {
       );
 
       const formattedTemporaryHTML_FileAbsolutePath__forwardSlashesSeparatorsOnly: string =
-          ImprovedPath.joinPathSegments(
+          ImprovedPath.joinSegments(
             [
               this.consumingProjectRootDirectoryAbsolutePath,
               formattedTemporaryHTML_FilePathRelativeToConsumingProjectRoot__forwardSlashesSeparatorsOnly
@@ -1032,14 +1032,14 @@ class HTML_Validator {
       consumingProjectBuildingMode: string;
     }>
   ): string {
-    return ImprovedPath.joinPathSegments([
+    return ImprovedPath.joinSegments(
       parentDirectoryAbsolutePath,
       [
         HTML_Validator.CACHED_VALIDATIONS_RESULTS_FILE_CONSTANT_NAME_PART,
         ...isUndefined(projectBuildingSelectiveExecutionID) ? [] : [ projectBuildingSelectiveExecutionID ],
         `${ toLowerCamelCase(consumingProjectBuildingMode) }.json`
       ].join(".")
-    ]);
+    );
   }
 
   private writeCacheToFile(): void {

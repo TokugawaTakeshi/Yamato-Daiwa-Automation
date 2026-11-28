@@ -139,7 +139,7 @@ export default class ImagesProcessingRawSettingsNormalizer extends AssetsProcess
 
       cachedOptimizedImagesDirectoryAbsolutePath:
 
-          ImprovedPath.joinPathSegments(
+          ImprovedPath.joinSegments(
             [
               ...isNotUndefined(
                 imagesOptimizationCommonSettings__rawValid__fromFile?.cachedOptimizedImagesDirectoryRelativePath
@@ -163,7 +163,7 @@ export default class ImagesProcessingRawSettingsNormalizer extends AssetsProcess
             ...(imagesOptimizationCommonSettings__rawValid__fromFile?.relativePathsOfIgnoredFiles ?? []).
                 map(
                   (relativePathsOfIgnoredFile: string): string =>
-                      ImprovedPath.joinPathSegments(
+                      ImprovedPath.joinSegments(
                         [
                           commonSettings__normalized.projectRootDirectoryAbsolutePath,
                           relativePathsOfIgnoredFile
@@ -177,7 +177,7 @@ export default class ImagesProcessingRawSettingsNormalizer extends AssetsProcess
                   (relativePathsOfIgnoredDirectory: string): string =>
                       ImprovedGlob.buildExcludingOfDirectoryWithSubdirectoriesGlobSelector({
                         targetDirectoryPath:
-                            ImprovedPath.joinPathSegments(
+                            ImprovedPath.joinSegments(
                               [
                                 commonSettings__normalized.projectRootDirectoryAbsolutePath,
                                 relativePathsOfIgnoredDirectory

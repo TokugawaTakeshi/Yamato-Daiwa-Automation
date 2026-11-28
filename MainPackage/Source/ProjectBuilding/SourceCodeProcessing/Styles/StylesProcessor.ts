@@ -1,21 +1,21 @@
-/* ─── Normalized Settings ────────────────────────────────────────────────────────────────────────────────────────── */
-import type StylesProcessingSettings__Normalized from "@StylesProcessing/StylesProcessingSettings__Normalized";
-
-/* ─── Settings Representatives ───────────────────────────────────────────────────────────────────────────────────── */
-import type ProjectBuildingMasterConfigRepresentative from "@ProjectBuilding/ProjectBuildingMasterConfigRepresentative";
-import StylesProcessingSettingsRepresentative from "@StylesProcessing/StylesProcessingSettingsRepresentative";
-
-/* ─── Source Files Watcher ───────────────────────────────────────────────────────────────────────────────────────── */
-import StylesSourceFilesWatcher from "@StylesProcessing/StylesSourceFilesWatcher";
-
-/* ─── Superclass ─────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ━━━ < Imports ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 import GulpStreamsBasedTaskExecutor from
     "@ProjectBuilding/Common/TasksExecutors/GulpStreamsBased/GulpStreamsBasedTaskExecutor";
 
-/* ─── Shared State ───────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Normalized Settings ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
+import type StylesProcessingSettings__Normalized from "@StylesProcessing/StylesProcessingSettings__Normalized";
+
+/* ┅┅┅ Settings Representatives ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
+import type ProjectBuildingMasterConfigRepresentative from "@ProjectBuilding/ProjectBuildingMasterConfigRepresentative";
+import StylesProcessingSettingsRepresentative from "@StylesProcessing/StylesProcessingSettingsRepresentative";
+
+/* ┅┅┅ Source Files Watcher ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
+import StylesSourceFilesWatcher from "@StylesProcessing/StylesSourceFilesWatcher";
+
+/* ┅┅┅ Shared State ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import StylesProcessingSharedState from "@StylesProcessing/StylesProcessingSharedState";
 
-/* ─── Gulp & Plugins ─────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Gulp & Plugins ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import Gulp from "gulp";
 import type VinylFile from "vinyl";
 import gulpIf from "gulp-if";
@@ -26,20 +26,20 @@ import Autoprefixer from "autoprefixer";
 import CSS_Nano from "cssnano";
 import normalizeStylusCompatibleContainerQuerySyntax from "postcss-normalize-stylus-compatible-container-query-syntax";
 
-/* ─── Third-party Solutions Specialists ──────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Third-party Solutions Specialists ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import StylusPreProcessorSpecialist from "@ThirdPartySolutionsSpecialists/StylusPreProcessorSpecialist";
 
-/* ─── Applied Utils ──────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Applied Utils ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
+import StreamTypeGulpTask from "@Utils/Gulp/TasksTypes/StreamTypeGulpTask";
 import GulpStreamModifier from "@Utils/GulpStreamModifier";
-import createImmediatelyEndingEmptyStream from "@Utils/createImmediatelyEndingEmptyStream";
+import StylesEntryPointVinylFile from "@StylesProcessing/StylesEntryPointVinylFile";
 import SourceCodeSelectiveReprocessingHelper from "@Utils/SourceCodeSelectiveReprocessingHelper";
 import DotYDA_DirectoryManager from "@Utils/DotYDA_DirectoryManager";
-import StylesEntryPointVinylFile from "@StylesProcessing/StylesEntryPointVinylFile";
 import FileNameRevisionPostfixer from "@Utils/FileNameRevisionPostfixer";
 import CSS_ClassesShortener from "@StylesProcessing/Plugins/CSS_ClassesShortener";
 import ResourcesPointersResolverForCSS from "@ProjectBuilding/Common/Plugins/ResourcesPointersResolverForCSS";
 
-/* ─── General Utils ──────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ General Utils ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import {
   extractFileNameWithoutLastExtension,
   isNotNull,
@@ -47,6 +47,7 @@ import {
   secondsToMilliseconds
 } from "@yamato-daiwa/es-extensions";
 import { ImprovedPath } from "@yamato-daiwa/es-extensions-nodejs";
+/* ━━━ Imports > ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 
 export default class StylesProcessor extends GulpStreamsBasedTaskExecutor {
@@ -66,44 +67,51 @@ export default class StylesProcessor extends GulpStreamsBasedTaskExecutor {
 
   public static provideStylesProcessingIfMust(
     projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative
-  ): () => NodeJS.ReadWriteStream {
+  ): StreamTypeGulpTask {
 
     const stylesProcessingSettingsRepresentative: StylesProcessingSettingsRepresentative | undefined =
         projectBuildingMasterConfigRepresentative.stylesProcessingSettingsRepresentative;
 
     if (isUndefined(stylesProcessingSettingsRepresentative)) {
-      return createImmediatelyEndingEmptyStream();
+      return StreamTypeGulpTask.createAndFinishImmediately();
     }
 
 
-    const dataHoldingSelfInstance: StylesProcessor = new StylesProcessor(
-      stylesProcessingSettingsRepresentative, projectBuildingMasterConfigRepresentative
-    );
+    const dataHoldingSelfInstance: StylesProcessor =
+        new StylesProcessor(stylesProcessingSettingsRepresentative, projectBuildingMasterConfigRepresentative);
 
     if (projectBuildingMasterConfigRepresentative.mustProvideIncrementalBuilding) {
 
-      dataHoldingSelfInstance.sourceCodeSelectiveReprocessingHelper = new SourceCodeSelectiveReprocessingHelper({
-        initialEntryPointsSourceFilesAbsolutePaths: stylesProcessingSettingsRepresentative.
-            initialRelevantEntryPointsSourceFilesAbsolutePaths,
-        childrenFilesResolutionRules: {
-          childrenFilesIncludingDeclarationsPatterns: StylusPreProcessorSpecialist.partialFilesIncludingDeclarationPatterns,
-          implicitFilesNamesExtensionsWithoutLeadingDotsOfChildrenFiles: StylusPreProcessorSpecialist.
-              implicitFilesNamesExtensionsWithoutLeadingDotsOfPartials
-        },
-        isEntryPoint: stylesProcessingSettingsRepresentative.isEntryPoint.bind(stylesProcessingSettingsRepresentative),
-        logging: {
-          mustEnable: stylesProcessingSettingsRepresentative.loggingSettings.partialFilesAndParentEntryPointsCorrespondence,
-          targetFilesTypeInSingularForm: stylesProcessingSettingsRepresentative.TARGET_FILES_KIND_FOR_LOGGING__SINGULAR_FORM
-        },
-        consumingProjectRootDirectoryAbsolutePath: projectBuildingMasterConfigRepresentative.
-            consumingProjectRootDirectoryAbsolutePath,
-        cacheFileAbsolutePath: ImprovedPath.joinPathSegments(
-          [
-            DotYDA_DirectoryManager.OPTIMIZATION_FILES_DIRECTORY_ABSOLUTE_PATH,
-            StylesProcessor.ENTRY_POINTS_AND_PARTIAL_FILES_MAPPING_CACHE_FILE_NAME_WITH_EXTENSION
-          ]
-        )
-      });
+      dataHoldingSelfInstance.sourceCodeSelectiveReprocessingHelper =
+
+          new SourceCodeSelectiveReprocessingHelper({
+
+            initialEntryPointsSourceFilesAbsolutePaths:
+                stylesProcessingSettingsRepresentative.initialRelevantEntryPointsSourceFilesAbsolutePaths,
+
+            childrenFilesResolutionRules: {
+              childrenFilesIncludingDeclarationsPatterns: StylusPreProcessorSpecialist.partialFilesIncludingDeclarationPatterns,
+              implicitFilesNamesExtensionsWithoutLeadingDotsOfChildrenFiles:
+                  StylusPreProcessorSpecialist.implicitFilesNamesExtensionsWithoutLeadingDotsOfPartials
+            },
+
+            isEntryPoint: stylesProcessingSettingsRepresentative.isEntryPoint.bind(stylesProcessingSettingsRepresentative),
+
+            logging: {
+              mustEnable: stylesProcessingSettingsRepresentative.loggingSettings.partialFilesAndParentEntryPointsCorrespondence,
+              targetFilesTypeInSingularForm: stylesProcessingSettingsRepresentative.TARGET_FILES_KIND_FOR_LOGGING__SINGULAR_FORM
+            },
+
+            consumingProjectRootDirectoryAbsolutePath:
+                projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
+
+            cacheFileAbsolutePath:
+                ImprovedPath.joinSegments(
+                  DotYDA_DirectoryManager.OPTIMIZATION_FILES_DIRECTORY_ABSOLUTE_PATH,
+                  StylesProcessor.ENTRY_POINTS_AND_PARTIAL_FILES_MAPPING_CACHE_FILE_NAME_WITH_EXTENSION
+                )
+
+          });
 
       StylesSourceFilesWatcher.
           initializeIfRequiredAndGetInstance({
@@ -125,9 +133,8 @@ export default class StylesProcessor extends GulpStreamsBasedTaskExecutor {
 
     }
 
-    return dataHoldingSelfInstance.processEntryPoints(
-      stylesProcessingSettingsRepresentative.initialRelevantEntryPointsSourceFilesAbsolutePaths
-    );
+    return dataHoldingSelfInstance.
+        processEntryPoints(stylesProcessingSettingsRepresentative.initialRelevantEntryPointsSourceFilesAbsolutePaths);
 
   }
 
@@ -152,13 +159,13 @@ export default class StylesProcessor extends GulpStreamsBasedTaskExecutor {
   }
 
 
-  protected processEntryPoints(entryPointsSourceFilesAbsolutePaths: Array<string>): () => NodeJS.ReadWriteStream {
+  protected processEntryPoints(entryPointsSourceFilesAbsolutePaths: Array<string>): StreamTypeGulpTask {
 
     /* [ Theory ] If to pass the empty array to 'Gulp.src()' error will occur but the cause will not be told clearly.
      *    However, the empty array is usual scenario (for example when user declared the configuration but has not added
      *    files of specific entry points group yet).  */
     if (entryPointsSourceFilesAbsolutePaths.length === 0) {
-      return createImmediatelyEndingEmptyStream();
+      return StreamTypeGulpTask.createAndFinishImmediately();
     }
 
 
@@ -297,7 +304,7 @@ export default class StylesProcessor extends GulpStreamsBasedTaskExecutor {
         entryPointsSourceAndOutputFilesAbsolutePathsCorrespondenceMap.
         set(
           targetEntryPointFileAbsolutePath,
-          ImprovedPath.joinPathSegments(
+          ImprovedPath.joinSegments(
             [
               StylesProcessingSettingsRepresentative.computeRelevantOutputDirectoryAbsolutePathForTargetSourceFile(
                 targetEntryPointFileAbsolutePath, stylesEntryPointsGroupSettingsActualForCurrentFile
@@ -354,7 +361,7 @@ export default class StylesProcessor extends GulpStreamsBasedTaskExecutor {
         entryPointsSourceAndOutputFilesAbsolutePathsCorrespondenceMap.
         set(
           processedEntryPointVinylFile.sourceAbsolutePath,
-          ImprovedPath.joinPathSegments(
+          ImprovedPath.joinSegments(
             [ processedEntryPointVinylFile.outputDirectoryAbsolutePath, processedEntryPointVinylFile.basename ],
             { alwaysForwardSlashSeparators: true }
           )
@@ -367,7 +374,7 @@ export default class StylesProcessor extends GulpStreamsBasedTaskExecutor {
       absolutePathOfOutputDirectoryForParentFile: processedEntryPointVinylFile.outputDirectoryAbsolutePath,
       projectBuildingMasterConfigRepresentative: this.projectBuildingMasterConfigRepresentative,
       logging: {
-        parentFileAbsolutePath: ImprovedPath.joinPathSegments(
+        parentFileAbsolutePath: ImprovedPath.joinSegments(
           [
             processedEntryPointVinylFile.outputDirectoryAbsolutePath,
             processedEntryPointVinylFile.basename

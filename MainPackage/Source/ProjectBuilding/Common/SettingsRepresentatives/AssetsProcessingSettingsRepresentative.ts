@@ -64,13 +64,12 @@ export default abstract class AssetsProcessingSettingsRepresentative<
     }>
   ): string {
 
-    let outputDirectoryAbsolutePathForTargetSourceFile: string = ImprovedPath.joinPathSegments(
+    let outputDirectoryAbsolutePathForTargetSourceFile: string = ImprovedPath.joinSegments(
       [
         relevantAssetsGroupNormalizedSettings.outputFilesTopDirectoryAbsolutePath,
-        ImprovedPath.computeRelativePath(
+        ImprovedPath.computeRelative(
           {
-            basePath: relevantAssetsGroupNormalizedSettings.sourceFilesTopDirectoryAbsolutePath,
-            comparedPath: ImprovedPath.extractDirectoryFromFilePath({
+            forWhichPath: ImprovedPath.extractDirectoryFromFilePath({
               targetPath: targetSourceFileAbsolutePath,
               ambiguitiesResolution: {
                 mustConsiderLastSegmentWithNonLeadingDotAsDirectory: false,
@@ -78,7 +77,8 @@ export default abstract class AssetsProcessingSettingsRepresentative<
                 mustConsiderLastSegmentWithoutDotsAsFileNameWithoutExtension: true
               },
               alwaysForwardSlashSeparators: true
-            })
+            }),
+            relativeToWhichPath: relevantAssetsGroupNormalizedSettings.sourceFilesTopDirectoryAbsolutePath
           }
         )
       ],

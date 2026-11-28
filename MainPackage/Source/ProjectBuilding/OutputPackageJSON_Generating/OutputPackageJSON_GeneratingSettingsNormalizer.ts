@@ -66,7 +66,7 @@ class OutputPackageJSON_GeneratingSettingsNormalizer {
             ObjectDataFilesProcessor.processFile<
               OutputPackageJSON_GeneratingSettingsNormalizer.ActualFieldsOfPackageJSON_OfConsumingProject
             >({
-              filePath: ImprovedPath.joinPathSegments(
+              filePath: ImprovedPath.joinSegments(
                 [ commonSettings__normalized.projectRootDirectoryAbsolutePath, "package.json" ],
                 { alwaysForwardSlashSeparators: true }
               ),
@@ -183,7 +183,7 @@ class OutputPackageJSON_GeneratingSettingsNormalizer {
           outputPackageJSON_GeneratingSettings__fromFile__rawValid.linesSeparator ??
           OutputPackageJSON_GeneratingSettings__Default.linesSeparator,
 
-      outputFileAbsolutePath: ImprovedPath.joinPathSegments(
+      outputFileAbsolutePath: ImprovedPath.joinSegments(
         [
           commonSettings__normalized.projectRootDirectoryAbsolutePath,
           outputPackageJSON_GeneratingSettingsActualForCurrentProjectBuildingMode__fromFile__rawValid.

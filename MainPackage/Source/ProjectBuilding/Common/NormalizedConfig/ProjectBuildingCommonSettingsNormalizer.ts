@@ -51,7 +51,7 @@ export default abstract class ProjectBuildingCommonSettingsNormalizer {
     let actualPublicDirectoryAbsolutePath: string | undefined;
 
     if (isNotUndefined(actualPublicDirectoryRelativePath)) {
-      actualPublicDirectoryAbsolutePath = ImprovedPath.joinPathSegments(
+      actualPublicDirectoryAbsolutePath = ImprovedPath.joinSegments(
         [ consumingProjectRootDirectoryAbsolutePath__forwardSlashes, actualPublicDirectoryRelativePath ],
         { alwaysForwardSlashSeparators: true }
       );
@@ -126,7 +126,7 @@ export default abstract class ProjectBuildingCommonSettingsNormalizer {
                 (fileRelativePath: string): string =>
 
                     /* [ Theory ] In this case the Glob even with a directory absolute path. */
-                    ImprovedPath.joinPathSegments(
+                    ImprovedPath.joinSegments(
                       [ consumingProjectRootDirectoryAbsolutePath, fileRelativePath ],
                       { alwaysForwardSlashSeparators: true }
                     )
@@ -156,7 +156,7 @@ export default abstract class ProjectBuildingCommonSettingsNormalizer {
                 (directoryRelativePath: string): string =>
 
                     ImprovedGlob.buildAllFilesInCurrentDirectoryAndBelowGlobSelector({
-                      basicDirectoryPath: ImprovedPath.joinPathSegments(
+                      basicDirectoryPath: ImprovedPath.joinSegments(
                         [ consumingProjectRootDirectoryAbsolutePath, directoryRelativePath ],
                         { alwaysForwardSlashSeparators: true }
                       )
@@ -253,9 +253,9 @@ export default abstract class ProjectBuildingCommonSettingsNormalizer {
       partialSetups.push(
         ObjectDataFilesProcessor.processFile({
           filePath:
-              ImprovedPath.joinPathSegments([
+              ImprovedPath.joinSegments(
                 consumingProjectRootDirectoryAbsolutePath, pathOfPartialSetupFileRelativeToProjectRootDirectory
-              ]),
+              ),
           schema: ObjectDataFilesProcessor.SupportedSchemas.YAML,
           synchronously: true,
           validDataSpecification: {

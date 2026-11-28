@@ -18,7 +18,7 @@ import PugPreProcessorSpecialist from "@ThirdPartySolutionsSpecialists/PugPrePro
 import PugLint from "pug-lint";
 import PugLintConfigFile from "pug-lint/lib/config-file";
 import GulpStreamModifier from "@Utils/GulpStreamModifier";
-import createImmediatelyEndingEmptyStream from "@Utils/createImmediatelyEndingEmptyStream";
+import StreamTypeGulpTask from "@Utils/Gulp/TasksTypes/StreamTypeGulpTask";
 
 /* ─── General Utils ──────────────────────────────────────────────────────────────────────────────────────────────── */
 import {
@@ -51,13 +51,13 @@ class MarkupSourceCodeLinter extends LinterLikeTaskExecutor<MarkupSourceCodeLint
 
   public static provideLintingIfMust(
     projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative
-  ): () => NodeJS.ReadWriteStream {
+  ): StreamTypeGulpTask {
 
     const markupProcessingSettingsRepresentative: MarkupProcessingSettingsRepresentative | undefined =
         projectBuildingMasterConfigRepresentative.markupProcessingSettingsRepresentative;
 
     if (isUndefined(markupProcessingSettingsRepresentative)) {
-      return createImmediatelyEndingEmptyStream();
+      return StreamTypeGulpTask.createAndFinishImmediately();
     }
 
 
@@ -95,7 +95,7 @@ class MarkupSourceCodeLinter extends LinterLikeTaskExecutor<MarkupSourceCodeLint
         occurrenceLocation: "MarkupSourceCodeLinter.provideLintingIfMust(projectBuildingMasterConfigRepresentative)"
       });
 
-      return createImmediatelyEndingEmptyStream();
+      return StreamTypeGulpTask.createAndFinishImmediately();
 
     }
 
@@ -233,8 +233,8 @@ class MarkupSourceCodeLinter extends LinterLikeTaskExecutor<MarkupSourceCodeLint
         }),
 
         ImprovedGlob.buildExcludingOfDirectoryWithSubdirectoriesGlobSelector(
-          ImprovedPath.joinPathSegments(
-            [ projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath, "node_modules" ]
+          ImprovedPath.joinSegments(
+            projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath, "node_modules"
           )
         ),
 

@@ -86,7 +86,7 @@ class BrowserLiveReloadingSettingsNormalizer {
 
         localServer: {
 
-          rootDirectoryAbsolutePath: ImprovedPath.joinPathSegments(
+          rootDirectoryAbsolutePath: ImprovedPath.joinSegments(
               [
                 projectBuilderCommonSettings__normalized.projectRootDirectoryAbsolutePath,
                 actualBrowserLiveReloadingSetup__rawValid.localServer.rootDirectoryRelativePath
@@ -108,14 +108,14 @@ class BrowserLiveReloadingSettingsNormalizer {
           ...isNotUndefined(actualBrowserLiveReloadingSetup__rawValid.localServer.HTTPS) ? {
 
             HTTPS: {
-              keyAbsolutePath: ImprovedPath.joinPathSegments(
+              keyAbsolutePath: ImprovedPath.joinSegments(
                 [
                   projectBuilderCommonSettings__normalized.projectRootDirectoryAbsolutePath,
                   actualBrowserLiveReloadingSetup__rawValid.localServer.HTTPS.SSL_KeyRelativePath
                 ],
                 { alwaysForwardSlashSeparators: true }
               ),
-              certificateAbsolutePath: ImprovedPath.joinPathSegments(
+              certificateAbsolutePath: ImprovedPath.joinSegments(
                 [
                   projectBuilderCommonSettings__normalized.projectRootDirectoryAbsolutePath,
                   actualBrowserLiveReloadingSetup__rawValid.localServer.HTTPS.SSL_CertificateRelativePath

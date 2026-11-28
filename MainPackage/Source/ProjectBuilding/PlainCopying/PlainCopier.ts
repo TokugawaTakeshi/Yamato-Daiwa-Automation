@@ -7,8 +7,8 @@ import PlainCopyingSharedState from "@ProjectBuilding/PlainCopying/PlainCopyingS
 /* ─── Applied Utils ──────────────────────────────────────────────────────────────────────────────────────────────── */
 import Gulp from "gulp";
 import GulpStreamModifier from "@Utils/GulpStreamModifier";
-import createImmediatelyEndingEmptyStream from "@Utils/createImmediatelyEndingEmptyStream";
 import type VinylFile from "vinyl";
+import StreamTypeGulpTask from "@Utils/Gulp/TasksTypes/StreamTypeGulpTask";
 
 /* ─── General Utils ──────────────────────────────────────────────────────────────────────────────────────────────── */
 import { isUndefined, replaceDoubleBackslashesWithForwardSlashes } from "@yamato-daiwa/es-extensions";
@@ -25,7 +25,7 @@ export default abstract class PlainCopier {
       isUndefined(masterConfigRepresentative.plainCopyingSettingsRepresentative) ||
       Object.entries(masterConfigRepresentative.plainCopyingSettingsRepresentative.filesGroups).length === 0
     ) {
-      return createImmediatelyEndingEmptyStream();
+      return StreamTypeGulpTask.createAndFinishImmediately();
     }
 
 
@@ -34,7 +34,7 @@ export default abstract class PlainCopier {
     );
 
     if (targetSourceFilesAbsolutePaths.length === 0) {
-      return createImmediatelyEndingEmptyStream();
+      return StreamTypeGulpTask.createAndFinishImmediately();
     }
 
 

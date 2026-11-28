@@ -8,17 +8,17 @@ import type DockerSettingsRepresentative from "@ProjectBuilding/DockerCompose/Do
 /* ─── Utils ──────────────────────────────────────────────────────────────────────────────────────────────────────── */
 import ChildProcess from "child_process";
 import { Logger, isUndefined, isNotUndefined, isNotNull } from "@yamato-daiwa/es-extensions";
-import { type VoidPromiseReturningFunction, voidPromiseReturningFunction } from "@Utils/VoidPromiseReturningFunction";
+import PromiseTypeGulpTask from "@Utils/Gulp/TasksTypes/PromiseTypeGulpTask";
 
 
 export default class DockerComposeLauncher {
 
   public static launchIfMust(
     projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative
-  ): VoidPromiseReturningFunction {
+  ): PromiseTypeGulpTask {
 
     if (!projectBuildingMasterConfigRepresentative.mustProvideIncrementalBuilding) {
-      return voidPromiseReturningFunction;
+      return PromiseTypeGulpTask.createAndFinishImmediately();
     }
 
 
@@ -26,7 +26,7 @@ export default class DockerComposeLauncher {
         projectBuildingMasterConfigRepresentative.dockerComposeSettingsRepresentative;
 
     if (isUndefined(dockerComposeSettingsRepresentative)) {
-      return voidPromiseReturningFunction;
+      return PromiseTypeGulpTask.createAndFinishImmediately();
     }
 
 

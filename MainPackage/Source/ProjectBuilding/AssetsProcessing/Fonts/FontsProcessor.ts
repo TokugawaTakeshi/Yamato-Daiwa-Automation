@@ -17,7 +17,7 @@ import type VinylFile from "vinyl";
 import GulpStreamsBasedAssetsProcessor from "@ProjectBuilding/Common/TasksExecutors/GulpStreamsBasedAssetsProcessor";
 import GulpStreamModifier from "@Utils/GulpStreamModifier";
 import FontsSourceFilesWatcher from "@FontsProcessing/FontsSourceFilesWatcher";
-import createImmediatelyEndingEmptyStream from "@Utils/createImmediatelyEndingEmptyStream";
+import StreamTypeGulpTask from "@Utils/Gulp/TasksTypes/StreamTypeGulpTask";
 import AssetVinylFile from "@ProjectBuilding/Common/VinylFiles/AssetVinylFile";
 
 /* ┅┅┅ General Utils ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
@@ -34,13 +34,13 @@ export default class FontsProcessor extends GulpStreamsBasedAssetsProcessor<
 
   public static provideFontsProcessingIfMust(
     projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative
-  ): () => NodeJS.ReadWriteStream {
+  ): StreamTypeGulpTask {
 
     const fontsProcessingSettingsRepresentative: FontsProcessingSettingsRepresentative | undefined =
         projectBuildingMasterConfigRepresentative.fontsProcessingSettingsRepresentative;
 
     if (isUndefined(fontsProcessingSettingsRepresentative)) {
-      return createImmediatelyEndingEmptyStream();
+      return StreamTypeGulpTask.createAndFinishImmediately();
     }
 
 
@@ -148,7 +148,7 @@ export default class FontsProcessor extends GulpStreamsBasedAssetsProcessor<
 
     FontsProcessingSharedState.sourceFilesAbsolutePathsAndOutputFilesActualPathsMap.set(
       ImprovedPath.replacePathSeparatorsToForwardSlashes(processedFontFile.sourceAbsolutePath),
-        ImprovedPath.joinPathSegments(
+        ImprovedPath.joinSegments(
           [ processedFontFile.outputDirectoryAbsolutePath, processedFontFile.basename ],
           { alwaysForwardSlashSeparators: true }
         )

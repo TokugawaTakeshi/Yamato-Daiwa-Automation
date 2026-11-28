@@ -2,81 +2,100 @@ import ConsumingProjectBuildingModes from
     "@ProjectBuilding/Common/Restrictions/ConsumingProjectBuildingModes";
 
 
-const StylesProcessingSettings__Default: Readonly<{
+const StylesProcessingSettings__Default:
 
-  periodBetweenFileUpdatingAndRebuildingStarting__seconds: number;
+    Readonly<{
 
-  sourcemaps: Readonly<{
-    mustGenerate:
-      (compoundParameter: Readonly<{ consumingProjectBuildingMode: ConsumingProjectBuildingModes; }>) =>
-          boolean;
-  }>;
+      periodBetweenFileUpdatingAndRebuildingStarting__seconds: number;
 
-  revisioning: Readonly<{
-    mustExecute:
-      (compoundParameter: Readonly<{ consumingProjectBuildingMode: ConsumingProjectBuildingModes; }>) =>
-          boolean;
-    contentHashPostfixSeparator: string;
-  }>;
+      sourcemaps:
 
-  linting: Readonly<{
-    mustExecute: boolean;
-  }>;
+          Readonly<{
+            mustGenerate:
+              (compoundParameter: Readonly<{ consumingProjectBuildingMode: ConsumingProjectBuildingModes; }>) =>
+                  boolean;
+          }>;
 
-  logging: Readonly<{
+      revisioning:
 
-    filesPaths: boolean;
-    filesCount: boolean;
-    partialFilesAndParentEntryPointsCorrespondence: boolean;
-    filesWatcherEvents: boolean;
+          Readonly<{
 
-    linting: Readonly<{
-      starting: boolean;
-      completionWithoutIssues: boolean;
-    }>;
+            mustExecute:
+                (compoundParameter: Readonly<{ consumingProjectBuildingMode: ConsumingProjectBuildingModes; }>) =>
+                    boolean;
 
-  }>;
+            contentHashPostfixSeparator: string;
 
-}> = {
+          }>;
 
-  periodBetweenFileUpdatingAndRebuildingStarting__seconds: 1,
+      linting: Readonly<{ mustExecute: boolean; }>;
 
-  sourcemaps: {
-    mustGenerate: (
-      compoundParameter: Readonly<{ consumingProjectBuildingMode: ConsumingProjectBuildingModes; }>
-    ): boolean =>
-        compoundParameter.consumingProjectBuildingMode === ConsumingProjectBuildingModes.staticPreview ||
-        compoundParameter.consumingProjectBuildingMode === ConsumingProjectBuildingModes.localDevelopment
-  },
+      logging:
 
-  revisioning: {
-    mustExecute: (
-      compoundParameter: Readonly<{ consumingProjectBuildingMode: ConsumingProjectBuildingModes; }>
-    ): boolean =>
-        compoundParameter.consumingProjectBuildingMode !== ConsumingProjectBuildingModes.staticPreview &&
-        compoundParameter.consumingProjectBuildingMode !== ConsumingProjectBuildingModes.localDevelopment,
-    contentHashPostfixSeparator: "--"
-  },
+          Readonly<{
 
-  linting: {
-    mustExecute: true
-  },
+            filesPaths: boolean;
+            filesCount: boolean;
+            partialFilesAndParentEntryPointsCorrespondence: boolean;
+            filesWatcherEvents: boolean;
 
-  logging: {
+            linting:
 
-    filesPaths: true,
-    filesCount: false,
-    partialFilesAndParentEntryPointsCorrespondence: false,
-    filesWatcherEvents: true,
+                Readonly<{
+                  starting: boolean;
+                  completionWithoutIssues: boolean;
+                }>;
 
-    linting: {
-      starting: true,
-      completionWithoutIssues: true
-    }
+          }>;
 
-  }
+    }> =
 
-};
+        {
+
+          periodBetweenFileUpdatingAndRebuildingStarting__seconds: 1,
+
+          sourcemaps:
+
+              {
+                mustGenerate:
+                    (compoundParameter: Readonly<{ consumingProjectBuildingMode: ConsumingProjectBuildingModes; }>): boolean =>
+                        compoundParameter.consumingProjectBuildingMode === ConsumingProjectBuildingModes.staticPreview ||
+                        compoundParameter.consumingProjectBuildingMode === ConsumingProjectBuildingModes.localDevelopment
+              },
+
+          revisioning:
+
+
+              {
+
+                mustExecute:
+                    (compoundParameter: Readonly<{ consumingProjectBuildingMode: ConsumingProjectBuildingModes; }>): boolean =>
+                        compoundParameter.consumingProjectBuildingMode !== ConsumingProjectBuildingModes.staticPreview &&
+                        compoundParameter.consumingProjectBuildingMode !== ConsumingProjectBuildingModes.localDevelopment,
+
+                contentHashPostfixSeparator: "--"
+
+              },
+
+          linting: {
+            mustExecute: true
+          },
+
+          logging: {
+
+            filesPaths: true,
+            filesCount: false,
+            partialFilesAndParentEntryPointsCorrespondence: false,
+            filesWatcherEvents: true,
+
+            linting: {
+              starting: true,
+              completionWithoutIssues: true
+            }
+
+          }
+
+        };
 
 
 export default StylesProcessingSettings__Default;

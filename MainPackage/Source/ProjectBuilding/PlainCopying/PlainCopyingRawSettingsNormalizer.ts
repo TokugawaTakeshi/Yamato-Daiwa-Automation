@@ -141,7 +141,7 @@ export default class PlainCopyingRawSettingsNormalizer {
     }>
   ): PlainCopyingSettings__Normalized.FilesGroup.Singular {
 
-    const sourceFileAbsolutePath: string = ImprovedPath.joinPathSegments(
+    const sourceFileAbsolutePath: string = ImprovedPath.joinSegments(
       [ projectRootDirectoryAbsolutePath, sourceFileRelativePath ],
       { alwaysForwardSlashSeparators: true }
     );
@@ -170,7 +170,7 @@ export default class PlainCopyingRawSettingsNormalizer {
         null
     });
 
-    const outputFileAbsolutePath: string = ImprovedPath.joinPathSegments(
+    const outputFileAbsolutePath: string = ImprovedPath.joinSegments(
       [
         projectRootDirectoryAbsolutePath,
         filesSingularGroupSettingsActualForCurrentProjectBuildingMode__rawValid__fromFile.outputDirectoryRelativePath,
@@ -213,12 +213,12 @@ export default class PlainCopyingRawSettingsNormalizer {
 
   ): PlainCopyingSettings__Normalized.FilesGroup.Plural {
 
-    const sourceTopDirectoryAbsolutePath: string = ImprovedPath.joinPathSegments(
+    const sourceTopDirectoryAbsolutePath: string = ImprovedPath.joinSegments(
       [ projectRootDirectoryAbsolutePath, sourceTopDirectoryRelativePath ],
       { alwaysForwardSlashSeparators: true }
     );
 
-    const outputTopDirectoryAbsolutePath: string = ImprovedPath.joinPathSegments(
+    const outputTopDirectoryAbsolutePath: string = ImprovedPath.joinSegments(
       [
         projectRootDirectoryAbsolutePath,
         filesPluralGroupSettingsActualForCurrentProjectBuildingMode__rawValid__fromFile.outputTopDirectoryRelativePath
@@ -239,7 +239,7 @@ export default class PlainCopyingRawSettingsNormalizer {
               ...excludedSubdirectoriesPathsRelativeToAssetsGroupSourceTopDirectory.map(
                 (excludedSubdirectoryPathRelativeToAssetsGroupSourceTopDirectory: string): string =>
                     ImprovedGlob.buildExcludingOfDirectoryWithSubdirectoriesGlobSelector(
-                      ImprovedPath.joinPathSegments(
+                      ImprovedPath.joinSegments(
                         [ sourceTopDirectoryAbsolutePath, excludedSubdirectoryPathRelativeToAssetsGroupSourceTopDirectory ],
                         { alwaysForwardSlashSeparators: true }
                       )
@@ -248,7 +248,7 @@ export default class PlainCopyingRawSettingsNormalizer {
               ...excludedFilesPathsRelativeToAssetsGroupSourceTopDirectory.map(
                 (excludedFilePathRelativeToAssetsGroupSourceTopDirectory: string): string =>
                   ImprovedGlob.includingGlobSelectorToExcludingOne(
-                    ImprovedPath.joinPathSegments(
+                    ImprovedPath.joinSegments(
                       [ sourceTopDirectoryAbsolutePath, excludedFilePathRelativeToAssetsGroupSourceTopDirectory ],
                       { alwaysForwardSlashSeparators: true }
                     )
@@ -261,19 +261,19 @@ export default class PlainCopyingRawSettingsNormalizer {
 
 
       const outputDirectoryAbsolutePath: string = OutputDirectoryPathTransformationsSettingsRepresentative.transform(
-        ImprovedPath.joinPathSegments(
+        ImprovedPath.joinSegments(
           [
             outputTopDirectoryAbsolutePath,
-            ImprovedPath.computeRelativePath({
-              basePath: sourceTopDirectoryAbsolutePath,
-              comparedPath: ImprovedPath.extractDirectoryFromFilePath({
+            ImprovedPath.computeRelative({
+              forWhichPath: ImprovedPath.extractDirectoryFromFilePath({
                 targetPath: sourceFileAbsolutePath,
                 ambiguitiesResolution: {
                   mustConsiderLastSegmentStartingWithDotAsDirectory: false,
                   mustConsiderLastSegmentWithNonLeadingDotAsDirectory: false,
                   mustConsiderLastSegmentWithoutDotsAsFileNameWithoutExtension: false
                 }
-              })
+              }),
+              relativeToWhichPath: sourceTopDirectoryAbsolutePath
             })
           ],
           { alwaysForwardSlashSeparators: true }
@@ -294,7 +294,7 @@ export default class PlainCopyingRawSettingsNormalizer {
         fileRenamings: filesPluralGroupSettingsActualForCurrentProjectBuildingMode__rawValid__fromFile.filesRenamings
       });
 
-      const outputFileAbsolutePath: string = ImprovedPath.joinPathSegments(
+      const outputFileAbsolutePath: string = ImprovedPath.joinSegments(
         [
           outputDirectoryAbsolutePath,
           outputFileNameWithExtensions
@@ -355,9 +355,9 @@ export default class PlainCopyingRawSettingsNormalizer {
             (
               isUndefined(sourceTopDirectoryAbsolutePath) ?
                   sourceFileAbsolutePath :
-                  ImprovedPath.computeRelativePath({
-                    basePath: sourceTopDirectoryAbsolutePath,
-                    comparedPath: sourceFileAbsolutePath,
+                  ImprovedPath.computeRelative({
+                    forWhichPath: sourceFileAbsolutePath,
+                    relativeToWhichPath: sourceTopDirectoryAbsolutePath,
                     alwaysForwardSlashSeparators: true
                   })
             )

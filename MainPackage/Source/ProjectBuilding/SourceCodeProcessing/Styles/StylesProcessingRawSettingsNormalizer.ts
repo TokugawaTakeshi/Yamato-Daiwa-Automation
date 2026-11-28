@@ -83,7 +83,7 @@ export default class StylesProcessingRawSettingsNormalizer extends SourceCodePro
                 stylesProcessingSettings__fromFile__rawValid.linting.enable ??
                 StylesProcessingSettings__Default.linting.mustExecute,
             ...isNotUndefined(stylesProcessingSettings__fromFile__rawValid.linting.presetFileRelativePath) ? {
-              presetFileAbsolutePath: ImprovedPath.joinPathSegments(
+              presetFileAbsolutePath: ImprovedPath.joinSegments(
                 [
                   commonSettings__normalized.projectRootDirectoryAbsolutePath,
                   StlintLinterSpecialist.DEFAULT_CONFIG_FILE_NAME_WITH_EXTENSION
@@ -122,11 +122,11 @@ export default class StylesProcessingRawSettingsNormalizer extends SourceCodePro
         linting: {
 
           starting:
-              stylesProcessingSettings__fromFile__rawValid.logging?.linting.starting ??
+              stylesProcessingSettings__fromFile__rawValid.logging?.linting?.starting ??
               StylesProcessingSettings__Default.logging.linting.starting,
 
           completionWithoutIssues:
-              stylesProcessingSettings__fromFile__rawValid.logging?.linting.completionWithoutIssues ??
+              stylesProcessingSettings__fromFile__rawValid.logging?.linting?.completionWithoutIssues ??
               StylesProcessingSettings__Default.logging.linting.completionWithoutIssues
 
         }
