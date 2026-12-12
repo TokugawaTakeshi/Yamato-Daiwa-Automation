@@ -253,11 +253,11 @@ namespace MarkupProcessingSettings__FromFile__RawValid {
               "linting" |
               "HTML_Validation" |
               "accessibilityChecking"
-          ]:
-            Readonly<{
-              starting?: boolean;
-              completionWithoutIssues?: boolean;
-            }>
+          ]?:
+              Readonly<{
+                starting?: boolean;
+                completionWithoutIssues?: boolean;
+              }>
         }
 
       >;

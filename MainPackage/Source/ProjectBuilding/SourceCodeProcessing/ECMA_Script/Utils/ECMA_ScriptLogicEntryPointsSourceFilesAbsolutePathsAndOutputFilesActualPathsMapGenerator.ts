@@ -11,7 +11,6 @@ import type ECMA_ScriptLogicProcessingSettingsRepresentative from
 import {
   Logger,
   AlgorithmMismatchError,
-  stringifyAndFormatArbitraryValue,
   extractFileNameWithAllExtensionsFromPath,
   removeLastFileNameExtensionFromPath
 } from "@yamato-daiwa/es-extensions";
@@ -91,22 +90,32 @@ export default class ECMA_ScriptLogicEntryPointsSourceFilesAbsolutePathsAndOutpu
 
       if (targetOutputFileSearchResults.length === 0) {
         Logger.throwErrorWithFormattedMessage({
-          errorInstance: new AlgorithmMismatchError(`入点源ファイル:${ sourceFileAbsolutePath }に該当している出力ファイルが見つけられなかった。`),
+          errorInstance:
+              new AlgorithmMismatchError(
+                `The output file corresponding to entry point source file "${ sourceFileAbsolutePath }" has not been found`
+              ),
           occurrenceLocation:
               "ECMA_ScriptLogicEntryPointsSourceFilesAbsolutePathsAndOutputFilesActualPathsMapGenerator" +
-              ".getEntryPointsOutputFileActualAbsolutePath(...parameters)",
+                  ".getEntryPointsOutputFileActualAbsolutePath(...parameters)",
           title: AlgorithmMismatchError.localization.defaultTitle
         });
       } else if (targetOutputFileSearchResults.length > 1) {
         Logger.throwErrorWithFormattedMessage({
           errorInstance: new AlgorithmMismatchError(
-              `入点源ファイル:${ sourceFileAbsolutePath }に該当している出力ファイルが複数件が発見された：\n` +
-              `${ stringifyAndFormatArbitraryValue(targetOutputFileSearchResults) }\n` +
-              "前の構成は自動的に削除されなかった場合、再構成する前に手動で削除して下さい。"
+              `The following entry point source files corresponding to source file "${ sourceFileAbsolutePath }"` +
+                "has been found:\n" +
+              `${ 
+                targetOutputFileSearchResults.map(
+                  (targetOutputFileSearchResult: string): string => 
+                      `● ${ targetOutputFileSearchResult }`
+                ).
+                    join("\n") 
+              }\n` +
+              "If previous build has not been deleted please delete it manually."
           ),
           occurrenceLocation:
-              "ECMA_ScriptLogicEntryPointsSourceFilesAbsolutePathsAndOutputFilesActualPathsMapGenerator" +
-              ".getEntryPointsOutputFileActualAbsolutePath(...parameters)",
+              "ECMA_ScriptLogicEntryPointsSourceFilesAbsolutePathsAndOutputFilesActualPathsMapGenerator." +
+                  "getEntryPointsOutputFileActualAbsolutePath(...parameters)",
           title: AlgorithmMismatchError.localization.defaultTitle
         });
       }

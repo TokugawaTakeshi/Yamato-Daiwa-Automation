@@ -1,21 +1,22 @@
-/* ─── Restrictions ───────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ━━━ < Imports ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/* ┅┅┅ Restrictions ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import ECMA_ScriptLogicProcessingRestrictions from "@ECMA_ScriptProcessing/ECMA_ScriptLogicProcessingRestrictions";
 import SupportedECMA_ScriptRuntimesTypes = ECMA_ScriptLogicProcessingRestrictions.SupportedECMA_ScriptRuntimesTypes;
 
-/* ─── Normalized Settings ────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Normalized Settings ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import type ECMA_ScriptLogicProcessingSettings__Normalized from
     "@ECMA_ScriptProcessing/ECMA_ScriptLogicProcessingSettings__Normalized";
 
-/* ─── Settings Representatives ───────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Settings Representatives ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import type ProjectBuildingMasterConfigRepresentative from "@ProjectBuilding/ProjectBuildingMasterConfigRepresentative";
 import type ECMA_ScriptLogicProcessingSettingsRepresentative from
     "@ECMA_ScriptProcessing/ECMA_ScriptLogicProcessingSettingsRepresentative";
 
-/* ─── Third-party Solutions Specialists ──────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Third-party Solutions Specialists ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import WebpackSpecialist from "@ThirdPartySolutionsSpecialists/WebpackSpecialist";
 import TypeScriptSpecialist from "@ThirdPartySolutionsSpecialists/TypeScriptSpecialist";
 
-/* ─── Applied Utils ──────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Applied Utils ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import Webpack from "webpack";
 import type { Configuration as WebpackConfiguration } from "webpack";
 import type TypeScript from "typescript";
@@ -24,7 +25,7 @@ import provideAccessToNodeJS_ExternalDependencies from "webpack-node-externals";
 import Autoprefixer from "autoprefixer";
 import CSS_Nano from "cssnano";
 
-/* ─── General Utils ──────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ General Utils ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import Path from "path";
 import {
   isUndefined,
@@ -35,16 +36,18 @@ import {
   UnexpectedEventError
 } from "@yamato-daiwa/es-extensions";
 import { ImprovedPath } from "@yamato-daiwa/es-extensions-nodejs";
+/* ━━━ Imports > ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 
 /* [ Approach ] Because of the serious performance impact, the file watching has been delegated to an external watcher. */
 export default abstract class WebpackConfigGenerator {
 
-  private static readonly cachedTypeScriptConfigurations: {
-    [typeScriptConfigurationFileAbsolutePath: string]: TypeScript.CompilerOptions | undefined;
-  } = {};
+  private static readonly cachedTypeScriptConfigurations:
+      { [typeScriptConfigurationFileAbsolutePath: string]: TypeScript.CompilerOptions | undefined; } =
+          {};
 
-  /* [ Approach ] Although the parameter is excessive, its properties are been pre-computed externally for other needs,
+  /* [ Approach ] [ Performance Optimization ]
+   * Although the parameter is excessive, its properties are been pre-computed externally for other needs,
    *   so no need to compute them again. */
   public static generateWebpackConfigurationForEntryPointsGroupWithExistingFiles(
     {
@@ -52,12 +55,13 @@ export default abstract class WebpackConfigGenerator {
       ECMA_ScriptLogicEntryPointsGroupSettings: entryPointsGroupSettings,
       ECMA_ScriptLogicProcessingConfigRepresentative,
       masterConfigRepresentative
-    }: Readonly<{
-      entryPointsSourceFilesAbsolutePaths: ReadonlyArray<string>;
-      ECMA_ScriptLogicEntryPointsGroupSettings: ECMA_ScriptLogicProcessingSettings__Normalized.EntryPointsGroup;
-      ECMA_ScriptLogicProcessingConfigRepresentative: ECMA_ScriptLogicProcessingSettingsRepresentative;
-      masterConfigRepresentative: ProjectBuildingMasterConfigRepresentative;
-    }>
+    }:
+        Readonly<{
+          entryPointsSourceFilesAbsolutePaths: ReadonlyArray<string>;
+          ECMA_ScriptLogicEntryPointsGroupSettings: ECMA_ScriptLogicProcessingSettings__Normalized.EntryPointsGroup;
+          ECMA_ScriptLogicProcessingConfigRepresentative: ECMA_ScriptLogicProcessingSettingsRepresentative;
+          masterConfigRepresentative: ProjectBuildingMasterConfigRepresentative;
+        }>
   ): WebpackConfiguration {
 
     /* [ Reference ] https://webpack.js.org/configuration/entry-context/#context */
@@ -70,14 +74,16 @@ export default abstract class WebpackConfigGenerator {
         );
 
     let typeScriptCompilerOptions: TypeScript.CompilerOptions;
+
     const cachedTypeScriptCompilerOptions: TypeScript.CompilerOptions | undefined = WebpackConfigGenerator.
         cachedTypeScriptConfigurations[entryPointsGroupSettings.typeScriptConfigurationFileAbsolutePath];
 
     if (isUndefined(cachedTypeScriptCompilerOptions)) {
 
-      typeScriptCompilerOptions = TypeScriptSpecialist.readTypeScriptConfigurationFileAndGetCompilerOptions(
-        entryPointsGroupSettings.typeScriptConfigurationFileAbsolutePath
-      );
+      typeScriptCompilerOptions =
+          TypeScriptSpecialist.readTypeScriptConfigurationFileAndGetCompilerOptions(
+            entryPointsGroupSettings.typeScriptConfigurationFileAbsolutePath
+          );
 
       this.cachedTypeScriptConfigurations[entryPointsGroupSettings.typeScriptConfigurationFileAbsolutePath] =
           typeScriptCompilerOptions;
@@ -89,9 +95,8 @@ export default abstract class WebpackConfigGenerator {
     }
 
 
-    const webpackPublicPath: string = WebpackConfigGenerator.computePublicPath(
-      entryPointsGroupSettings, masterConfigRepresentative
-    );
+    const webpackPublicPath: string =
+        WebpackConfigGenerator.computePublicPath(entryPointsGroupSettings, masterConfigRepresentative);
 
     const willBrowserJS_LibraryBeBuilt: boolean =
         entryPointsGroupSettings.distributing?.exposingOfExportsFromEntryPoints.mustExpose === true &&
@@ -135,56 +140,58 @@ export default abstract class WebpackConfigGenerator {
       context: Path.normalize(sourceFilesTopDirectoryAbsolutePath),
 
       /* [ Reference ] https://webpack.js.org/configuration/target/ */
-      target: ((): WebpackConfiguration["target"] => {
+      target:
 
-        switch (entryPointsGroupSettings.targetRuntime.type) {
+          ((): WebpackConfiguration["target"] => {
 
-          case SupportedECMA_ScriptRuntimesTypes.browser:
-          case SupportedECMA_ScriptRuntimesTypes.pug: {
-            return "web";
-          }
+            switch (entryPointsGroupSettings.targetRuntime.type) {
 
-          case SupportedECMA_ScriptRuntimesTypes.webWorker: {
-            return "webworker";
-          }
+              case SupportedECMA_ScriptRuntimesTypes.browser:
+              case SupportedECMA_ScriptRuntimesTypes.pug: {
+                return "web";
+              }
 
-          case SupportedECMA_ScriptRuntimesTypes.nodeJS: {
-            return [
-              `node${ entryPointsGroupSettings.targetRuntime.minimalVersion.major }`,
-              ...isNotUndefined(entryPointsGroupSettings.targetRuntime.minimalVersion.minor) ?
-                  [ `.${ entryPointsGroupSettings.targetRuntime.minimalVersion.minor }` ] : []
-            ].join("");
-          }
+              case SupportedECMA_ScriptRuntimesTypes.webWorker: {
+                return "webworker";
+              }
 
-          case SupportedECMA_ScriptRuntimesTypes.electronMainProcess: {
-            return [
-              `electron${ entryPointsGroupSettings.targetRuntime.minimalVersion.major }`,
-              ...isNotUndefined(entryPointsGroupSettings.targetRuntime.minimalVersion.minor) ?
-                  [ `.${ entryPointsGroupSettings.targetRuntime.minimalVersion.minor }` ] : [],
-              "-main"
-            ].join("");
-          }
+              case SupportedECMA_ScriptRuntimesTypes.nodeJS: {
+                return [
+                  `node${ entryPointsGroupSettings.targetRuntime.minimalVersion.major }`,
+                  ...isNotUndefined(entryPointsGroupSettings.targetRuntime.minimalVersion.minor) ?
+                      [ `.${ entryPointsGroupSettings.targetRuntime.minimalVersion.minor }` ] : []
+                ].join("");
+              }
 
-          case SupportedECMA_ScriptRuntimesTypes.electronRendererProcess: {
-            return [
-              `electron${ entryPointsGroupSettings.targetRuntime.minimalVersion.major }`,
-              ...isNotUndefined(entryPointsGroupSettings.targetRuntime.minimalVersion.minor) ?
-                  [ `.${ entryPointsGroupSettings.targetRuntime.minimalVersion.minor }` ] : [],
-              "-renderer"
-            ].join("");
-          }
+              case SupportedECMA_ScriptRuntimesTypes.electronMainProcess: {
+                return [
+                  `electron${ entryPointsGroupSettings.targetRuntime.minimalVersion.major }`,
+                  ...isNotUndefined(entryPointsGroupSettings.targetRuntime.minimalVersion.minor) ?
+                      [ `.${ entryPointsGroupSettings.targetRuntime.minimalVersion.minor }` ] : [],
+                  "-main"
+                ].join("");
+              }
 
-          case SupportedECMA_ScriptRuntimesTypes.electronPreload: {
-            return [
-              `electron${ entryPointsGroupSettings.targetRuntime.minimalVersion.major }`,
-              ...isNotUndefined(entryPointsGroupSettings.targetRuntime.minimalVersion.minor) ?
-                  [ `.${ entryPointsGroupSettings.targetRuntime.minimalVersion.minor }` ] : [],
-              "-preload"
-            ].join("");
-          }
+              case SupportedECMA_ScriptRuntimesTypes.electronRendererProcess: {
+                return [
+                  `electron${ entryPointsGroupSettings.targetRuntime.minimalVersion.major }`,
+                  ...isNotUndefined(entryPointsGroupSettings.targetRuntime.minimalVersion.minor) ?
+                      [ `.${ entryPointsGroupSettings.targetRuntime.minimalVersion.minor }` ] : [],
+                  "-renderer"
+                ].join("");
+              }
 
-        }
-      })(),
+              case SupportedECMA_ScriptRuntimesTypes.electronPreload: {
+                return [
+                  `electron${ entryPointsGroupSettings.targetRuntime.minimalVersion.major }`,
+                  ...isNotUndefined(entryPointsGroupSettings.targetRuntime.minimalVersion.minor) ?
+                      [ `.${ entryPointsGroupSettings.targetRuntime.minimalVersion.minor }` ] : [],
+                  "-preload"
+                ].join("");
+              }
+
+            }
+          })(),
 
       entry: webpackEntryPointsDefinition,
 
@@ -201,109 +208,121 @@ export default abstract class WebpackConfigGenerator {
             entryPointsGroupSettings.revisioning.mustExecute ?
                 `[name]${ entryPointsGroupSettings.revisioning.contentHashPostfixSeparator }[contenthash].js` : "[name].js",
 
-        chunkFilename: entryPointsGroupSettings.revisioning.mustExecute ?
-            `[id]${ entryPointsGroupSettings.revisioning.contentHashPostfixSeparator }[contenthash].js` :
-            "[id][contenthash].js",
+        chunkFilename:
+            entryPointsGroupSettings.revisioning.mustExecute ?
+                `[id]${ entryPointsGroupSettings.revisioning.contentHashPostfixSeparator }[contenthash].js` :
+                "[id][contenthash].js",
 
-        ...entryPointsGroupSettings.distributing?.exposingOfExportsFromEntryPoints.mustExpose === true ? {
-          library: {
+        ...entryPointsGroupSettings.distributing?.exposingOfExportsFromEntryPoints.mustExpose === true ?
 
-            type: ((): string => {
+            {
+              library: {
 
-              switch (entryPointsGroupSettings.targetRuntime.type) {
+                type: ((): string => {
 
-                case SupportedECMA_ScriptRuntimesTypes.browser:
-                case SupportedECMA_ScriptRuntimesTypes.electronRendererProcess:
-                case SupportedECMA_ScriptRuntimesTypes.electronPreload:
+                  switch (entryPointsGroupSettings.targetRuntime.type) {
 
-                  return entryPointsGroupSettings.distributing.exposingOfExportsFromEntryPoints.mustAssignToWindowObject ?
+                    case SupportedECMA_ScriptRuntimesTypes.browser:
+                    case SupportedECMA_ScriptRuntimesTypes.electronRendererProcess:
+                    case SupportedECMA_ScriptRuntimesTypes.electronPreload:
 
-                      "window" : "module";
+                      return entryPointsGroupSettings.distributing.exposingOfExportsFromEntryPoints.mustAssignToWindowObject ?
 
-                case SupportedECMA_ScriptRuntimesTypes.nodeJS:
-                case SupportedECMA_ScriptRuntimesTypes.electronMainProcess:
+                          "window" : "module";
 
-                    return "commonjs";
+                    case SupportedECMA_ScriptRuntimesTypes.nodeJS:
+                    case SupportedECMA_ScriptRuntimesTypes.electronMainProcess:
 
-                case SupportedECMA_ScriptRuntimesTypes.pug:
+                        return "commonjs";
 
-                  return "umd";
+                    case SupportedECMA_ScriptRuntimesTypes.pug:
 
-                case SupportedECMA_ScriptRuntimesTypes.webWorker: {
+                      return "umd";
 
-                  Logger.throwErrorWithFormattedMessage({
-                    errorInstance: new UnexpectedEventError(
-                      "The web worker could not be the library, while the computing of 'output.library.type' has been " +
-                      "requested"
-                    ),
-                    title: UnexpectedEventError.localization.defaultTitle,
-                    occurrenceLocation: "webpackConfigGenerator." +
-                        "generateSingleWebpackConfigurationIfAtLeastOneTargetEntryPointFileExists(entryPointsGroupSettings)"
-                  });
+                    case SupportedECMA_ScriptRuntimesTypes.webWorker: {
 
-                }
+                      Logger.throwErrorWithFormattedMessage({
+                        errorInstance: new UnexpectedEventError(
+                          "The web worker could not be the library, while the computing of 'output.library.type' has been " +
+                          "requested"
+                        ),
+                        title: UnexpectedEventError.localization.defaultTitle,
+                        occurrenceLocation: "webpackConfigGenerator." +
+                            "generateSingleWebpackConfigurationIfAtLeastOneTargetEntryPointFileExists(entryPointsGroupSettings)"
+                      });
 
-              }
-            })(),
+                    }
 
-            /* [ Theory ]
-             * Must be unset when `target` is `browser` and `library.type` is `module`.
-             * Respected during configuration validation. */
-            name: entryPointsGroupSettings.distributing.exposingOfExportsFromEntryPoints.namespace
+                  }
+                })(),
 
-          }
-        } : null,
+              /* [ Theory ]
+               * Must be unset when `target` is `browser` and `library.type` is `module`.
+               * Respected during configuration validation. */
+              name: entryPointsGroupSettings.distributing.exposingOfExportsFromEntryPoints.namespace
+
+            }
+          } :
+          null,
 
         ...willPugLibraryBeBuilt ? { globalObject: "globalThis" } : null
 
       },
 
-      ...isNotUndefined(distributingSettings) && distributingSettings.externalizingDependencies.length > 0 ? {
-        externals: distributingSettings.externalizingDependencies.
-            reduce(
-              (
-                accumulatingObject: { [packageName: string]: string; }, packageName: string
-              ): { [packageName: string]: string; } => {
-                accumulatingObject[packageName] = packageName;
-                return accumulatingObject;
-              },
-              {}
-            )
-      } : null,
+      ...isNotUndefined(distributingSettings) && distributingSettings.externalizingDependencies.length > 0 ?
+          {
+            externals:
+                distributingSettings.
+                    externalizingDependencies.
+                    reduce(
+                      (
+                        accumulatingObject: { [packageName: string]: string; }, packageName: string
+                      ): { [packageName: string]: string; } => {
+                        accumulatingObject[packageName] = packageName;
+                        return accumulatingObject;
+                      },
+                      {}
+                    )
+          } :
+          null,
 
       ...willBrowserJS_LibraryBeBuilt ? { experiments: { outputModule: true } } : null,
 
-      mode: masterConfigRepresentative.mustProvideIncrementalBuilding ?
-              "development" : "production",
+      mode: masterConfigRepresentative.mustProvideIncrementalBuilding ? "development" : "production",
 
-      /* [ Theory ] Although "cheap-module-source-map" causes both slow first building and slow rebuilding,
-       *   faster alternatives including "eval" could cause the errors related with security.
-       *   See https://stackoverflow.com/a/49100966. */
-      devtool: ((): string | false => {
+      /* [ Theory ]
+       *  Although "cheap-module-source-map" causes both slow first building and slow rebuilding,
+       *    faster alternatives including "eval" may cause the errors related with security.
+       *    See https://stackoverflow.com/a/49100966. */
+      devtool:
 
-        /* eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check --
-         * Currently no sourcemap demanded for non-browser-like environments;
-         * */
-        switch (entryPointsGroupSettings.targetRuntime.type) {
+          ((): string | false => {
 
-          case SupportedECMA_ScriptRuntimesTypes.browser:
-          case SupportedECMA_ScriptRuntimesTypes.electronRendererProcess:
-          case SupportedECMA_ScriptRuntimesTypes.electronPreload:
+            /* eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check --
+             * Currently no sourcemap demanded for non-browser-like environments; */
+            switch (entryPointsGroupSettings.targetRuntime.type) {
 
-            return masterConfigRepresentative.mustProvideIncrementalBuilding ? "cheap-module-source-map" : false;
+              case SupportedECMA_ScriptRuntimesTypes.browser:
+              case SupportedECMA_ScriptRuntimesTypes.electronRendererProcess:
+              case SupportedECMA_ScriptRuntimesTypes.electronPreload:
 
-          default: return false;
+                return masterConfigRepresentative.mustProvideIncrementalBuilding ? "cheap-module-source-map" : false;
 
-        }
+              default: return false;
 
-      })(),
+            }
 
-      ...entryPointsGroupSettings.targetRuntime.type === SupportedECMA_ScriptRuntimesTypes.nodeJS ? {
-        node: {
-          __dirname: true,
-          __filename: true
-        }
-      } : null,
+          })(),
+
+      ...entryPointsGroupSettings.targetRuntime.type === SupportedECMA_ScriptRuntimesTypes.nodeJS ?
+
+          {
+            node: {
+              __dirname: true,
+              __filename: true
+            }
+          } :
+          null,
 
       module: {
         rules: [
@@ -431,9 +450,12 @@ export default abstract class WebpackConfigGenerator {
 
       resolve: {
 
-        extensions: Array.
-            from(ECMA_ScriptLogicProcessingConfigRepresentative.supportedEntryPointsSourceFileNameExtensionsWithoutLeadingDots).
-            map((fileNameExtensionWithoutDot: string): string => `.${ fileNameExtensionWithoutDot }`),
+        extensions:
+            Array.
+                from(
+                  ECMA_ScriptLogicProcessingConfigRepresentative.supportedEntryPointsSourceFileNameExtensionsWithoutLeadingDots
+                ).
+                map((fileNameExtensionWithoutDot: string): string => `.${ fileNameExtensionWithoutDot }`),
 
         alias: {
           ...WebpackSpecialist.convertPathsAliasesFromTypeScriptFormatToWebpackFormat({
@@ -454,14 +476,15 @@ export default abstract class WebpackConfigGenerator {
           ...entryPointsGroupSettings.targetRuntime.type === SupportedECMA_ScriptRuntimesTypes.browser ?
               { vue: "vue/dist/vue.esm-bundler.js" } : null
         }
+
       },
 
-      resolveLoader: WebpackSpecialist.
-          generateLoadersResolvingSettings(masterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath),
+      resolveLoader:
+          WebpackSpecialist.
+              generateLoadersResolvingSettings(masterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath),
 
-      ...entryPointsGroupSettings.targetRuntime.type === SupportedECMA_ScriptRuntimesTypes.nodeJS ? {
-        externals: [ provideAccessToNodeJS_ExternalDependencies() ]
-      } : null,
+      ...entryPointsGroupSettings.targetRuntime.type === SupportedECMA_ScriptRuntimesTypes.nodeJS ?
+          { externals: [ provideAccessToNodeJS_ExternalDependencies() ] } : null,
 
       plugins: [
 
@@ -499,9 +522,7 @@ export default abstract class WebpackConfigGenerator {
       },
 
       ...Object.entries(entryPointsGroupSettings.dependenciesViaGlobals).length > 0 ?
-          {
-            externals: entryPointsGroupSettings.dependenciesViaGlobals
-          } :
+          { externals: entryPointsGroupSettings.dependenciesViaGlobals } :
           null
 
     };
@@ -512,10 +533,11 @@ export default abstract class WebpackConfigGenerator {
     {
       entryPointsSourceFilesAbsolutePaths,
       webpackContext
-    }: Readonly<{
-      entryPointsSourceFilesAbsolutePaths: ReadonlyArray<string>;
-      webpackContext: string;
-    }>
+    }:
+        Readonly<{
+          entryPointsSourceFilesAbsolutePaths: ReadonlyArray<string>;
+          webpackContext: string;
+        }>
   ): Webpack.EntryObject {
 
     /* [ Reference ] https://webpack.js.org/configuration/entry-context/#entry */
@@ -526,8 +548,8 @@ export default abstract class WebpackConfigGenerator {
 
     for (const entryPointSourceFileAbsolutePath of entryPointsSourceFilesAbsolutePaths) {
 
-      const targetSourceFilePathRelativeToSourceEntryPointsTopDirectory: string = ImprovedPath.
-          computeRelative({
+      const targetSourceFilePathRelativeToSourceEntryPointsTopDirectory: string =
+          ImprovedPath.computeRelative({
             forWhichPath: entryPointSourceFileAbsolutePath,
             relativeToWhichPath: webpackContext
           });

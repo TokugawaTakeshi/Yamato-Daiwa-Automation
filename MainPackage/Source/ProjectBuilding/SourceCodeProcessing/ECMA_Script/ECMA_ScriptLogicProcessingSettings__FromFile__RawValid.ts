@@ -1,43 +1,49 @@
-/* ─── Restrictions ───────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ━━━ < Imports ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/* ┅┅┅ Restrictions ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import ECMA_ScriptLogicProcessingRestrictions from "@ECMA_ScriptProcessing/ECMA_ScriptLogicProcessingRestrictions";
 import SupportedECMA_ScriptRuntimesTypes = ECMA_ScriptLogicProcessingRestrictions.SupportedECMA_ScriptRuntimesTypes;
 import ConsumingProjectBuildingModes from "@ProjectBuilding/Common/Restrictions/ConsumingProjectBuildingModes";
 import LintingSettings__FromFile__RawValid from
     "@ProjectBuilding/Common/RawConfig/Reusables/LintingSettings__FromFile__RawValid";
 
-/* ─── Raw Valid Settings ─────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Raw Valid Settings ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import SourceCodeProcessingSettingsGenericProperties__FromFile__RawValid from
     "@ProjectBuilding:Common/RawConfig/SourceCodeProcessingSettingsGenericProperties__FromFile__RawValid";
 import RevisioningSettings__FromFile__RawValid from
     "@ProjectBuilding/Common/RawConfig/Reusables/RevisioningSettings__FromFile__RawValid";
 
-/* ─── Utils ──────────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Utils ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import {
   RawObjectDataProcessor,
   getObjectPropertySafely,
   type ArbitraryObject,
   type ReadonlyParsedJSON_Object
 } from "@yamato-daiwa/es-extensions";
+/* ━━━ Imports > ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 
-type ECMA_ScriptLogicProcessingSettings__FromFile__RawValid = Readonly<{
-  common?: ECMA_ScriptLogicProcessingSettings__FromFile__RawValid.Common;
-  linting?: ECMA_ScriptLogicProcessingSettings__FromFile__RawValid.Linting;
-  entryPointsGroups: Readonly<{ [groupID: string]: ECMA_ScriptLogicProcessingSettings__FromFile__RawValid.EntryPointsGroup; }>;
-  localDevelopmentServerOrchestration?:
-      ECMA_ScriptLogicProcessingSettings__FromFile__RawValid.LocalDevelopmentServerOrchestration;
-  electron?: ECMA_ScriptLogicProcessingSettings__FromFile__RawValid.Electron;
-  logging?: ECMA_ScriptLogicProcessingSettings__FromFile__RawValid.Logging;
-}>;
+type ECMA_ScriptLogicProcessingSettings__FromFile__RawValid =
+
+    Readonly<{
+      common?: ECMA_ScriptLogicProcessingSettings__FromFile__RawValid.Common;
+      linting?: ECMA_ScriptLogicProcessingSettings__FromFile__RawValid.Linting;
+      entryPointsGroups:
+          Readonly<{ [groupID: string]: ECMA_ScriptLogicProcessingSettings__FromFile__RawValid.EntryPointsGroup; }>;
+      localDevelopmentServerOrchestration?:
+          ECMA_ScriptLogicProcessingSettings__FromFile__RawValid.LocalDevelopmentServerOrchestration;
+      electron?: ECMA_ScriptLogicProcessingSettings__FromFile__RawValid.Electron;
+      logging?: ECMA_ScriptLogicProcessingSettings__FromFile__RawValid.Logging;
+    }>;
 
 
 namespace ECMA_ScriptLogicProcessingSettings__FromFile__RawValid {
 
   /* ━━━ Types ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
   /* ┅┅┅ Common ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
-  export type Common = Readonly<{
-    preprocessorVariables?: Common.PreprocessorVariables;
-  }>;
+  export type Common =
+      Readonly<{
+        preprocessorVariables?: Common.PreprocessorVariables;
+      }>;
 
   export namespace Common {
 
@@ -57,7 +63,9 @@ namespace ECMA_ScriptLogicProcessingSettings__FromFile__RawValid {
 
   /* ┅┅┅ Entry Points Group ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
   export type EntryPointsGroup =
+
       SourceCodeProcessingSettingsGenericProperties__FromFile__RawValid.EntryPointsGroup &
+
       Readonly<{
         targetRuntime: EntryPointsGroup.Runtime;
         associatedMarkupEntryPointsGroupID_ForDynamicModulesLoadingWithoutDevelopmentServer?: string;
@@ -65,21 +73,23 @@ namespace ECMA_ScriptLogicProcessingSettings__FromFile__RawValid {
         preprocessorVariables?: ReadonlyParsedJSON_Object;
         dependenciesViaGlobals?: EntryPointsGroup.DependenciesViaGlobals;
         distributing?: EntryPointsGroup.Distributing;
-        buildingModeDependent: Readonly<{
-          [projectBuildingMode in ConsumingProjectBuildingModes]:
-              EntryPointsGroup.EntryPointsGroupBuildingModeDependentSettings;
-        }>;
+        buildingModeDependent:
+            Readonly<{
+              [projectBuildingMode in ConsumingProjectBuildingModes]:
+                  EntryPointsGroup.EntryPointsGroupBuildingModeDependentSettings;
+            }>;
       }>;
 
   export namespace EntryPointsGroup {
 
+    /* ╍╍╍ Runtime ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
     export type Runtime =
         Runtime.Browser |
         Runtime.WebWorker |
         Runtime.NodeJS |
         Runtime.Pug |
         Runtime.Electron.MainProcess |
-        Runtime.Electron.RenderingProces |
+        Runtime.Electron.RenderingProcess |
         Runtime.Electron.Preload;
 
     export namespace Runtime {
@@ -88,13 +98,16 @@ namespace ECMA_ScriptLogicProcessingSettings__FromFile__RawValid {
 
       export type WebWorker = Readonly<{ type: SupportedECMA_ScriptRuntimesTypes.webWorker; }>;
 
-      export type NodeJS = Readonly<{
-        type: SupportedECMA_ScriptRuntimesTypes.nodeJS;
-        minimalVersion: Readonly<{
-          major: number;
-          minor?: number;
-        }>;
-      }>;
+      export type NodeJS =
+
+          Readonly<{
+            type: SupportedECMA_ScriptRuntimesTypes.nodeJS;
+            minimalVersion:
+                Readonly<{
+                  major: number;
+                  minor?: number;
+                }>;
+          }>;
 
       export type Pug = Readonly<{ type: SupportedECMA_ScriptRuntimesTypes.pug; }>;
 
@@ -102,34 +115,43 @@ namespace ECMA_ScriptLogicProcessingSettings__FromFile__RawValid {
       * Valid TypeScript; no problem will be while invoke `Electron` namespace by correct fully qualified name. */
       export namespace Electron {
 
-        export type MainProcess = Readonly<{
-          type: SupportedECMA_ScriptRuntimesTypes.electronMainProcess;
-          minimalVersion: Readonly<{
-            major: number;
-            minor?: number;
-          }>;
-        }>;
+        export type MainProcess =
 
-        export type RenderingProces = Readonly<{
-          type: SupportedECMA_ScriptRuntimesTypes.electronRendererProcess;
-          minimalVersion: Readonly<{
-            major: number;
-            minor?: number;
-          }>;
-        }>;
+            Readonly<{
+              type: SupportedECMA_ScriptRuntimesTypes.electronMainProcess;
+              minimalVersion:
+                  Readonly<{
+                    major: number;
+                    minor?: number;
+                  }>;
+            }>;
 
-        export type Preload = Readonly<{
-          type: SupportedECMA_ScriptRuntimesTypes.electronPreload;
-          minimalVersion: Readonly<{
-            major: number;
-            minor?: number;
-          }>;
-        }>;
+        export type RenderingProcess =
+            Readonly<{
+              type: SupportedECMA_ScriptRuntimesTypes.electronRendererProcess;
+              minimalVersion:
+                  Readonly<{
+                    major: number;
+                    minor?: number;
+                  }>;
+            }>;
+
+        export type Preload =
+            Readonly<{
+              type: SupportedECMA_ScriptRuntimesTypes.electronPreload;
+              minimalVersion:
+                  Readonly<{
+                    major: number;
+                    minor?: number;
+                  }>;
+            }>;
 
       }
 
     }
 
+
+    /* ╍╍╍ Dependencies via Globals ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
     export type DependenciesViaGlobals =
         Readonly<{ [key: DependenciesViaGlobals.PackageID]: DependenciesViaGlobals.GlobalConstantName; }>;
 
@@ -138,32 +160,38 @@ namespace ECMA_ScriptLogicProcessingSettings__FromFile__RawValid {
       export type GlobalConstantName = string;
     }
 
-    export type Distributing = Readonly<{
-      exposingOfExportsFromEntryPoints?: Distributing.ExposingOfExportsFromEntryPoints;
-      externalizingDependencies?: ReadonlyArray<Distributing.ExternalizingDependencies.PackageName>;
-      typeScriptTypesDeclarations?: Distributing.TypeScriptTypesDeclarations;
-    }>;
+
+    /* ╍╍╍ Distributing ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
+    export type Distributing =
+        Readonly<{
+          exposingOfExportsFromEntryPoints?: Distributing.ExposingOfExportsFromEntryPoints;
+          externalizingDependencies?: ReadonlyArray<Distributing.ExternalizingDependencies.PackageName>;
+          typeScriptTypesDeclarations?: Distributing.TypeScriptTypesDeclarations;
+        }>;
 
     export namespace Distributing {
 
-      export type ExposingOfExportsFromEntryPoints = Readonly<{
-        mustExpose: boolean;
-        namespace?: string;
-        mustAssignToWindowObject?: boolean;
-      }>;
+      export type ExposingOfExportsFromEntryPoints =
+          Readonly<{
+            mustExpose: boolean;
+            namespace?: string;
+            mustAssignToWindowObject?: boolean;
+          }>;
 
       export namespace ExternalizingDependencies {
         export type PackageName = string;
       }
 
-      export type TypeScriptTypesDeclarations = Readonly<{
-        mustGenerate?: boolean;
-        fileNameWithoutExtension?: string;
-      }>;
+      export type TypeScriptTypesDeclarations =
+          Readonly<{
+            mustGenerate?: boolean;
+            fileNameWithoutExtension?: string;
+          }>;
 
     }
 
 
+    /* ╍╍╍ Building Mode Dependent ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
     export type EntryPointsGroupBuildingModeDependentSettings =
         SourceCodeProcessingSettingsGenericProperties__FromFile__RawValid.EntryPointsGroup.BuildingModeDependent &
         Readonly<{
@@ -177,18 +205,22 @@ namespace ECMA_ScriptLogicProcessingSettings__FromFile__RawValid {
 
 
   /* ┅┅┅ Local Development Server Orchestration ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
-  export type LocalDevelopmentServerOrchestration = Readonly<{
-    targetSingularEntryPointsGroupID: string;
-    arguments?: ReadonlyArray<string>;
-    environmentVariables?: Readonly<{ [variableName: string]: string; }>;
-    environmentVariablesFileRelativePath?: string;
-  }>;
+  export type LocalDevelopmentServerOrchestration =
+
+      Readonly<{
+        targetSingularEntryPointsGroupID: string;
+        arguments?: ReadonlyArray<string>;
+        environmentVariables?: Readonly<{ [variableName: string]: string; }>;
+        environmentVariablesFileRelativePath?: string;
+      }>;
 
 
   /* ┅┅┅ Electron ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
-  export type Electron = Readonly<{
-    hotReloadingForLocalDevelopmentMode: Electron.HotReloadingForLocalDevelopmentMode;
-  }>;
+  export type Electron =
+
+      Readonly<{
+        hotReloadingForLocalDevelopmentMode: Electron.HotReloadingForLocalDevelopmentMode;
+      }>;
 
   export namespace Electron {
 
@@ -201,19 +233,23 @@ namespace ECMA_ScriptLogicProcessingSettings__FromFile__RawValid {
 
 
   /* ┅┅┅ Logging ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
-  export type Logging = Readonly<{
+  export type Logging =
 
-    filesPaths?: boolean;
-    filesCount?: boolean;
-    partialFilesAndParentEntryPointsCorrespondence?: boolean;
-    filesWatcherEvents?: boolean;
+      Readonly<{
 
-    linting: Readonly<{
-      starting?: boolean;
-      completionWithoutIssues?: boolean;
-    }>;
+        filesPaths?: boolean;
+        filesCount?: boolean;
+        partialFilesAndParentEntryPointsCorrespondence?: boolean;
+        filesWatcherEvents?: boolean;
 
-  }>;
+        linting:
+
+            Readonly<{
+              starting?: boolean;
+              completionWithoutIssues?: boolean;
+            }>;
+
+      }>;
 
 
   /* ━━━ Properties Specification ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
@@ -303,6 +339,7 @@ namespace ECMA_ScriptLogicProcessingSettings__FromFile__RawValid {
 
       entryPointsGroupBuildingModeIndependentSpecificSettingsLocalizedPropertiesSpecification: {
 
+        /* ╍╍╍ Target Runtime ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
         $targetRuntime: {
 
           newName: "targetRuntime",
@@ -368,6 +405,7 @@ namespace ECMA_ScriptLogicProcessingSettings__FromFile__RawValid {
         },
 
 
+        /* ╍╍╍ Associated Markup Entry Points Group ID for Dynamic Modules Loading without Development Server ╍╍╍╍╍╍╍ */
         $associatedMarkupEntryPointsGroupID_ForDynamicModulesLoadingWithoutDevelopmentServer: {
           newName: "associatedMarkupEntryPointsGroupID_ForDynamicModulesLoadingWithoutDevelopmentServer",
           type: String,
@@ -376,6 +414,7 @@ namespace ECMA_ScriptLogicProcessingSettings__FromFile__RawValid {
           minimalCharactersCount: 1
         },
 
+        /* ╍╍╍ TypeScript Configuration File Relative Path ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
         $typeScriptConfigurationFileRelativePath: {
           newName: "typeScriptConfigurationFileRelativePath",
           type: String,
@@ -384,6 +423,8 @@ namespace ECMA_ScriptLogicProcessingSettings__FromFile__RawValid {
           minimalCharactersCount: 1
         },
 
+
+        /* ╍╍╍ Preprocessor Variables ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
         $preprocessorVariables: {
 
           newName: "preprocessorVariables",
@@ -399,6 +440,7 @@ namespace ECMA_ScriptLogicProcessingSettings__FromFile__RawValid {
 
         },
 
+        /* ╍╍╍ Dependencies via Globals ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
         $dependenciesViaGlobals: {
 
           newName: "dependenciesViaGlobals",
@@ -416,6 +458,7 @@ namespace ECMA_ScriptLogicProcessingSettings__FromFile__RawValid {
 
         },
 
+        /* ╍╍╍ Distributing ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
         $distributing: {
 
           newName: "distributing",
@@ -531,6 +574,7 @@ namespace ECMA_ScriptLogicProcessingSettings__FromFile__RawValid {
 
       },
 
+      /* ┅┅┅ Building Mode Dependent ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
       entryPointsGroupBuildingModeDependentSpecificSettingsLocalizedPropertiesSpecification: {
 
         $revisioning: {

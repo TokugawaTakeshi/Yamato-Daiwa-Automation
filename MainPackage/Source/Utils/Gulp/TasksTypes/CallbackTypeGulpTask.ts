@@ -8,3 +8,6 @@ export namespace CallbackTypeGulpTask {
   }
 
 }
+
+
+export default CallbackTypeGulpTask;

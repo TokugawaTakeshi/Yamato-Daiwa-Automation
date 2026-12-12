@@ -8,119 +8,135 @@ const ECMA_ScriptLogicProcessingSettings__Default: Readonly<{
 
   typeScriptConfigurationFileRelativePath: string;
 
-  entryPointsGroupDependent: Readonly<{
-    areExportsFromEntryPointsAccessible: boolean;
-  }>;
+  entryPointsGroupDependent:
+      Readonly<{ areExportsFromEntryPointsAccessible: boolean; }>;
 
-  revisioning: Readonly<{
-    mustExecute: (
-      compoundParameter: Readonly<{
-        consumingProjectBuildingMode: ConsumingProjectBuildingModes;
-        targetRuntimeType: SupportedECMA_ScriptRuntimesTypes;
-      }>
-    ) => boolean;
-    contentHashPostfixSeparator: string;
-  }>;
+  revisioning:
 
-  linting: Readonly<{
-    mustExecute: boolean;
-  }>;
+      Readonly<{
 
-  distributing: Readonly<{
+        mustExecute:
+            (
+              compoundParameter:
+                  Readonly<{
+                    consumingProjectBuildingMode: ConsumingProjectBuildingModes;
+                    targetRuntimeType: SupportedECMA_ScriptRuntimesTypes;
+                  }>
+            ) => boolean;
 
-    exposingOfExportsFromEntryPoints: Readonly<{
-      mustExpose: boolean;
-      mustAssignToWindowObject: boolean;
-    }>;
+        contentHashPostfixSeparator: string;
+      }>;
 
-    typeScriptTypesDeclarations: Readonly<{
-      mustGenerate: boolean;
-      fileNameWithoutExtension: string;
-    }>;
+  linting: Readonly<{ mustExecute: boolean; }>;
 
-  }>;
+  distributing:
 
-  logging: {
+      Readonly<{
 
-    filesPaths: boolean;
-    filesCount: boolean;
-    partialFilesAndParentEntryPointsCorrespondence: boolean;
-    filesWatcherEvents: boolean;
+        exposingOfExportsFromEntryPoints:
 
-    linting: Readonly<{
-      starting: boolean;
-      completionWithoutIssues: boolean;
-    }>;
+            Readonly<{
+              mustExpose: boolean;
+              mustAssignToWindowObject: boolean;
+            }>;
 
-  };
+        typeScriptTypesDeclarations:
 
-}> = {
+            Readonly<{
+              mustGenerate: boolean;
+              fileNameWithoutExtension: string;
+            }>;
 
-  typeScriptConfigurationFileRelativePath: "tsconfig.json",
+      }>;
 
-  entryPointsGroupDependent: {
-    areExportsFromEntryPointsAccessible: false
-  },
+  logging:
 
-  revisioning: {
+      Readonly<{
 
-    mustExecute(
-      compoundParameter: Readonly<{
-        consumingProjectBuildingMode: ConsumingProjectBuildingModes;
-        targetRuntimeType: SupportedECMA_ScriptRuntimesTypes;
-      }>
-    ): boolean {
+        filesPaths: boolean;
+        filesCount: boolean;
+        partialFilesAndParentEntryPointsCorrespondence: boolean;
+        filesWatcherEvents: boolean;
 
-      if (
-        compoundParameter.targetRuntimeType === SupportedECMA_ScriptRuntimesTypes.browser ||
-        compoundParameter.targetRuntimeType === SupportedECMA_ScriptRuntimesTypes.webWorker
-      ) {
-        return compoundParameter.consumingProjectBuildingMode !== ConsumingProjectBuildingModes.staticPreview &&
-            compoundParameter.consumingProjectBuildingMode !== ConsumingProjectBuildingModes.localDevelopment;
+        linting:
+
+            Readonly<{
+              starting: boolean;
+              completionWithoutIssues: boolean;
+            }>;
+
+      }>;
+
+}> =
+
+    {
+
+      typeScriptConfigurationFileRelativePath: "tsconfig.json",
+
+      entryPointsGroupDependent: {
+        areExportsFromEntryPointsAccessible: false
+      },
+
+      revisioning: {
+
+        mustExecute(
+          compoundParameter:
+              Readonly<{
+                consumingProjectBuildingMode: ConsumingProjectBuildingModes;
+                targetRuntimeType: SupportedECMA_ScriptRuntimesTypes;
+              }>
+        ): boolean {
+
+          if (
+            compoundParameter.targetRuntimeType === SupportedECMA_ScriptRuntimesTypes.browser ||
+            compoundParameter.targetRuntimeType === SupportedECMA_ScriptRuntimesTypes.webWorker
+          ) {
+            return compoundParameter.consumingProjectBuildingMode !== ConsumingProjectBuildingModes.staticPreview &&
+                compoundParameter.consumingProjectBuildingMode !== ConsumingProjectBuildingModes.localDevelopment;
+          }
+
+
+          return false;
+
+        },
+
+        contentHashPostfixSeparator: "--"
+
+      },
+
+      linting: {
+        mustExecute: true
+      },
+
+      distributing: {
+
+        exposingOfExportsFromEntryPoints: {
+          mustExpose: false,
+          mustAssignToWindowObject: false
+        },
+
+        typeScriptTypesDeclarations: {
+          mustGenerate: false,
+          fileNameWithoutExtension: "index.d.ts"
+        }
+
+      },
+
+      logging: {
+
+        filesPaths: true,
+        filesCount: false,
+        partialFilesAndParentEntryPointsCorrespondence: false,
+        filesWatcherEvents: true,
+
+        linting: {
+          starting: true,
+          completionWithoutIssues: true
+        }
+
       }
 
-
-      return false;
-
-    },
-
-    contentHashPostfixSeparator: "--"
-
-  },
-
-  linting: {
-    mustExecute: true
-  },
-
-  distributing: {
-
-    exposingOfExportsFromEntryPoints: {
-      mustExpose: false,
-      mustAssignToWindowObject: false
-    },
-
-    typeScriptTypesDeclarations: {
-      mustGenerate: false,
-      fileNameWithoutExtension: "index.d.ts"
-    }
-
-  },
-
-  logging: {
-
-    filesPaths: true,
-    filesCount: false,
-    partialFilesAndParentEntryPointsCorrespondence: false,
-    filesWatcherEvents: true,
-
-    linting: {
-      starting: true,
-      completionWithoutIssues: true
-    }
-
-  }
-
-};
+    };
 
 
 export default ECMA_ScriptLogicProcessingSettings__Default;

@@ -1,15 +1,17 @@
+/* ━━━ < Imports ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/* ┅┅┅ Shared State ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import ECMA_ScriptLogicProcessingSharedState from "@ECMA_ScriptProcessing/ECMA_ScriptLogicProcessingSharedState";
 
-/* ─── Settings Representatives ───────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Settings Representatives ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import type ProjectBuildingMasterConfigRepresentative from "@ProjectBuilding/ProjectBuildingMasterConfigRepresentative";
 import type ECMA_ScriptLogicProcessingSettingsRepresentative from
     "@ECMA_ScriptProcessing/ECMA_ScriptLogicProcessingSettingsRepresentative";
 import ECMA_ScriptLogicProcessingRestrictions from "@ECMA_ScriptProcessing/ECMA_ScriptLogicProcessingRestrictions";
 
-/* ─── Third-party Solutions Specialists ──────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Third-party Solutions Specialists ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import ECMA_ScriptSpecialist from "@ThirdPartySolutionsSpecialists/ECMA_ScriptSpecialist";
 
-/* ─── Applied Utils ──────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Applied Utils ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import Webpack from "webpack";
 import type { Configuration as WebpackConfiguration } from "webpack";
 import WebpackConfigGenerator from "@ECMA_ScriptProcessing/Utils/WebpackConfigGenerator";
@@ -19,8 +21,9 @@ import ECMA_ScriptSourceFilesWatcher from "@ECMA_ScriptProcessing/ECMA_ScriptSou
 import NodeNotifier from "node-notifier";
 import SourceCodeSelectiveReprocessingHelper from "@Utils/SourceCodeSelectiveReprocessingHelper";
 import DotYDA_DirectoryManager from "@Utils/DotYDA_DirectoryManager";
+import CallbackTypeGulpTask from "@Utils/Gulp/TasksTypes/CallbackTypeGulpTask";
 
-/* ─── General Utils ──────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ General Utils ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import {
   isNeitherUndefinedNorNull,
   addEntriesToMap,
@@ -37,6 +40,7 @@ import {
   PoliteErrorsMessagesBuilder
 } from "@yamato-daiwa/es-extensions";
 import { ImprovedPath, ImprovedGlob } from "@yamato-daiwa/es-extensions-nodejs";
+/* ━━━ Imports > ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 
 class ECMA_ScriptLogicProcessor {
@@ -62,13 +66,13 @@ class ECMA_ScriptLogicProcessor {
   /* ━━━ Public Static Methods ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
   public static provideLogicProcessingIfMust(
     projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative
-  ): (callback: (error?: Error) => void) => void {
+  ): CallbackTypeGulpTask {
 
     const ecmaScriptLogicProcessingSettingsRepresentative: ECMA_ScriptLogicProcessingSettingsRepresentative | undefined =
         projectBuildingMasterConfigRepresentative.ECMA_ScriptLogicProcessingSettingsRepresentative;
 
     if (isUndefined(ecmaScriptLogicProcessingSettingsRepresentative)) {
-      return (callback: () => void): void => { callback(); };
+      return CallbackTypeGulpTask.createAndFinishImmediately();
     }
 
 
@@ -76,25 +80,24 @@ class ECMA_ScriptLogicProcessor {
       ecmaScriptLogicProcessingSettingsRepresentative, projectBuildingMasterConfigRepresentative
     );
 
-    return (gulpCallback: (error?: Error) => void): void => {
+    return (callback: (error?: Error) => void): void => {
 
       try {
 
-        dataHoldingSelfInstance.webpackMultiCompiler.run(
-          dataHoldingSelfInstance.generateWebpackCallback(gulpCallback)
-        );
+        dataHoldingSelfInstance.webpackMultiCompiler.
+            run(dataHoldingSelfInstance.generateWebpackCallback(callback));
 
       } catch (error: unknown) {
 
         /* [ Theory ] Once reached here, the Gulp tasks chain will collapse whatever will callback called to no. */
-        gulpCallback(
+        callback(
           new UnexpectedEventError(
             Logger.formatErrorLog({
               title: UnexpectedEventError.localization.defaultTitle,
               errorType: UnexpectedEventError.NAME,
               description:
                   "The error emitted by Webpack has been caught while no error catching required according the official" +
-                  "documentation: https://webpack.js.org/api/node/",
+                    "documentation: https://webpack.js.org/api/node/",
               occurrenceLocation: "ECMA_ScriptLogicProcessor.provideLogicProcessing(projectBuildingMasterConfigRepresentative)",
               caughtError: error
             })
@@ -126,10 +129,11 @@ class ECMA_ScriptLogicProcessor {
           this.ECMAScriptLogicProcessingSettingsRepresentative.relevantEntryPointsGroupsSettings.values()
     ) {
 
-      const entryPointsSourceFilesAbsolutePaths: ReadonlyArray<string> = ImprovedGlob.getFilesAbsolutePathsSynchronously(
-        ECMA_ScriptLogicEntryPointsGroupSettings.sourceFilesGlobSelectors,
-        { alwaysForwardSlashSeparators: true }
-      );
+      const entryPointsSourceFilesAbsolutePaths: ReadonlyArray<string> =
+          ImprovedGlob.getFilesAbsolutePathsSynchronously(
+            ECMA_ScriptLogicEntryPointsGroupSettings.sourceFilesGlobSelectors,
+            { alwaysForwardSlashSeparators: true }
+          );
 
       if (entryPointsSourceFilesAbsolutePaths.length === 0) {
 
@@ -175,14 +179,16 @@ class ECMA_ScriptLogicProcessor {
 
     if (isNull(webpackMultiCompiler)) {
       Logger.throwErrorWithFormattedMessage({
-        errorInstance: new UnexpectedEventError(
-           PoliteErrorsMessagesBuilder.buildMessage({
-            politeExplanation: "It has occurred some problem with changed functionality of Webpack, the dependency of YDA.",
-            technicalDetails:
-                "The `Webpack` function returned the null. " +
-                "Previously according to TypeScript type definitions, the returned value was always non-nullable. "
-          })
-        ),
+        errorInstance:
+            new UnexpectedEventError(
+               PoliteErrorsMessagesBuilder.buildMessage({
+                politeExplanation:
+                    "It has occurred some problem with changed functionality of Webpack, the dependency of YDA.",
+                technicalDetails:
+                    "The `Webpack` function returned the null. " +
+                    "Previously according to TypeScript type definitions, the returned value was always non-nullable. "
+              })
+            ),
         title: UnexpectedEventError.localization.defaultTitle,
         occurrenceLocation: "ECMA_ScriptLogicProcessor.constructor(...parameters)"
       });
@@ -196,37 +202,53 @@ class ECMA_ScriptLogicProcessor {
 
     if (this.projectBuildingMasterConfigRepresentative.mustProvideIncrementalBuilding) {
 
-      this.sourceCodeSelectiveReprocessingHelper = new SourceCodeSelectiveReprocessingHelper({
-        initialEntryPointsSourceFilesAbsolutePaths:
-            this.ECMAScriptLogicProcessingSettingsRepresentative.initialRelevantEntryPointsSourceFilesAbsolutePaths,
-        childrenFilesResolutionRules: {
-          childrenFilesIncludingDeclarationsPatterns: ECMA_ScriptSpecialist.partialFilesIncludingDeclarationPatterns,
-          implicitFilesNamesExtensionsWithoutLeadingDotsOfChildrenFiles:
-              this.ECMAScriptLogicProcessingSettingsRepresentative.
-              supportedEntryPointsSourceFileNameExtensionsWithoutLeadingDots,
-          additionalExplicitFileNameExtensionsWithoutLeadingDotsOfChildrenFiles:
-              ECMA_ScriptLogicProcessingRestrictions.supportedAdditionalFilesNamesExtensionsWithoutLeadingDotsOfChildrenFiles
-        },
-        directoriesAliasesAndTheirAbsolutePatsMap: ECMA_ScriptLogicProcessor.
-            generateUnifiedDirectoriesAliasesAndTheirAbsolutePatsMapForSourceCodeSelectiveReprocessingHelper(
-              this.ECMAScriptLogicProcessingSettingsRepresentative
-            ),
-        isEntryPoint: this.ECMAScriptLogicProcessingSettingsRepresentative.
-            isEntryPoint.
-            bind(this.ECMAScriptLogicProcessingSettingsRepresentative),
-        logging: {
-          mustEnable: this.ECMAScriptLogicProcessingSettingsRepresentative.loggingSettings.
-              partialFilesAndParentEntryPointsCorrespondence,
-          targetFilesTypeInSingularForm: this.ECMAScriptLogicProcessingSettingsRepresentative.
-              TARGET_FILES_KIND_FOR_LOGGING__SINGULAR_FORM
-        },
-        consumingProjectRootDirectoryAbsolutePath:
-            this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
-        cacheFileAbsolutePath: ImprovedPath.joinSegments(
-          DotYDA_DirectoryManager.OPTIMIZATION_FILES_DIRECTORY_ABSOLUTE_PATH,
-          ECMA_ScriptLogicProcessor.ENTRY_POINTS_AND_PARTIAL_FILES_MAPPING_CACHE_FILE_NAME_WITH_EXTENSION
-        )
-      });
+      this.sourceCodeSelectiveReprocessingHelper =
+
+          new SourceCodeSelectiveReprocessingHelper({
+
+            initialEntryPointsSourceFilesAbsolutePaths:
+                this.ECMAScriptLogicProcessingSettingsRepresentative.initialRelevantEntryPointsSourceFilesAbsolutePaths,
+
+            childrenFilesResolutionRules: {
+              childrenFilesIncludingDeclarationsPatterns: ECMA_ScriptSpecialist.partialFilesIncludingDeclarationPatterns,
+              implicitFilesNamesExtensionsWithoutLeadingDotsOfChildrenFiles:
+                  this.ECMAScriptLogicProcessingSettingsRepresentative.
+                  supportedEntryPointsSourceFileNameExtensionsWithoutLeadingDots,
+              additionalExplicitFileNameExtensionsWithoutLeadingDotsOfChildrenFiles:
+                  ECMA_ScriptLogicProcessingRestrictions.supportedAdditionalFilesNamesExtensionsWithoutLeadingDotsOfChildrenFiles
+            },
+
+            directoriesAliasesAndTheirAbsolutePatsMap:
+                ECMA_ScriptLogicProcessor.
+                    generateUnifiedDirectoriesAliasesAndTheirAbsolutePatsMapForSourceCodeSelectiveReprocessingHelper(
+                      this.ECMAScriptLogicProcessingSettingsRepresentative
+                    ),
+
+            isEntryPoint:
+                this.ECMAScriptLogicProcessingSettingsRepresentative.
+                    isEntryPoint.
+                    bind(this.ECMAScriptLogicProcessingSettingsRepresentative),
+
+            logging: {
+              mustEnable:
+                  this.ECMAScriptLogicProcessingSettingsRepresentative.
+                      loggingSettings.
+                      partialFilesAndParentEntryPointsCorrespondence,
+              targetFilesTypeInSingularForm:
+                  this.ECMAScriptLogicProcessingSettingsRepresentative.
+                      TARGET_FILES_KIND_FOR_LOGGING__SINGULAR_FORM
+            },
+
+            consumingProjectRootDirectoryAbsolutePath:
+                this.projectBuildingMasterConfigRepresentative.consumingProjectRootDirectoryAbsolutePath,
+
+            cacheFileAbsolutePath:
+                ImprovedPath.joinSegments(
+                  DotYDA_DirectoryManager.OPTIMIZATION_FILES_DIRECTORY_ABSOLUTE_PATH,
+                  ECMA_ScriptLogicProcessor.ENTRY_POINTS_AND_PARTIAL_FILES_MAPPING_CACHE_FILE_NAME_WITH_EXTENSION
+                )
+
+          });
 
       ECMA_ScriptSourceFilesWatcher.
           initializeIfRequiredAndGetInstance({
@@ -248,7 +270,7 @@ class ECMA_ScriptLogicProcessor {
 
 
   /* ━━━ Private Methods ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-  /* ─── Webpack Callback ─────────────────────────────────────────────────────────────────────────────────────────── */
+  /* ┅┅┅ Webpack Callback ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
   private generateWebpackCallback(
     gulpCallback?: (error?: Error) => void
   ): (hardError?: Error | null, statistics?: Webpack.Stats | Webpack.MultiStats) => void {
@@ -328,7 +350,7 @@ class ECMA_ScriptLogicProcessor {
   }
 
 
-  /* ─── Events Handling ──────────────────────────────────────────────────────────────────────────────────────────── */
+  /* ┅┅┅ Events Handling ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
   private onSourceFilesWatcherEmittedAnyEvent(targetFileAbsolutePath: string): void {
 
     this.absolutePathOfFilesWaitingForReProcessing.add(targetFileAbsolutePath);
@@ -338,58 +360,64 @@ class ECMA_ScriptLogicProcessor {
     }
 
 
-    this.subsequentFilesStateChangeTimeout = setTimeout(
-      (): void => {
+    this.subsequentFilesStateChangeTimeout =
+        setTimeout(
+          (): void => {
 
-        const absolutePathOfEntryPointsWhichMustBeReprocessed__forwardSlashSeparators: ReadonlyArray<string> =
-            this.sourceCodeSelectiveReprocessingHelper?.getAbsolutePathsOfEntryPointsWhichMustBeProcessed(
-              this.absolutePathOfFilesWaitingForReProcessing
-            ) ??
-            [];
+            const absolutePathOfEntryPointsWhichMustBeReprocessed__forwardSlashSeparators: ReadonlyArray<string> =
+                this.sourceCodeSelectiveReprocessingHelper?.getAbsolutePathsOfEntryPointsWhichMustBeProcessed(
+                  this.absolutePathOfFilesWaitingForReProcessing
+                ) ??
+                [];
 
-        const actualConfigurationsNames: ReadonlyArray<string> = Array.from(
-          filterMap({
-            targetMap: this.entryPointsSourceFilesAbsolutePathsAndWebpackConfigurationNamesMap,
-            filter:
-                (targetEntryPointAbsolutePath__forwardSlashSeparators: string): boolean =>
-                    absolutePathOfEntryPointsWhichMustBeReprocessed__forwardSlashSeparators.
-                        includes(targetEntryPointAbsolutePath__forwardSlashSeparators),
-            mutably: false
-          }).values()
+            const actualConfigurationsNames: ReadonlyArray<string> = Array.from(
+              filterMap({
+                targetMap: this.entryPointsSourceFilesAbsolutePathsAndWebpackConfigurationNamesMap,
+                filter:
+                    (targetEntryPointAbsolutePath__forwardSlashSeparators: string): boolean =>
+                        absolutePathOfEntryPointsWhichMustBeReprocessed__forwardSlashSeparators.
+                            includes(targetEntryPointAbsolutePath__forwardSlashSeparators),
+                mutably: false
+              }).values()
+            );
+
+            if (actualConfigurationsNames.length === 1) {
+
+              getArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne(
+                this.webpackMultiCompiler.compilers,
+                (webpackCompiler: Webpack.Compiler): boolean => webpackCompiler.name === actualConfigurationsNames[0],
+                { mustThrowErrorIfElementNotFoundOrMatchesAreMultiple: true }
+              ).
+                  run(this.generateWebpackCallback());
+
+            } else if (actualConfigurationsNames.length > 1) {
+              this.webpackMultiCompiler.run(this.generateWebpackCallback());
+            }
+
+            this.absolutePathOfFilesWaitingForReProcessing.clear();
+
+          },
+          secondsToMilliseconds(1)
         );
-
-        if (actualConfigurationsNames.length === 1) {
-          getArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne(
-            this.webpackMultiCompiler.compilers,
-            (webpackCompiler: Webpack.Compiler): boolean => webpackCompiler.name === actualConfigurationsNames[0],
-            { mustThrowErrorIfElementNotFoundOrMatchesAreMultiple: true }
-          ).run(this.generateWebpackCallback());
-        } else if (actualConfigurationsNames.length > 1) {
-          this.webpackMultiCompiler.run(this.generateWebpackCallback());
-        }
-
-        this.absolutePathOfFilesWaitingForReProcessing.clear();
-
-      },
-      secondsToMilliseconds(1)
-    );
 
   }
 
   private static onEntryPointFileAdded(targetEntryPointSourceFileAbsolutePath: string): void {
     Logger.logWarning({
       title: "Restarting is Required",
-      description: [
-        "New ECMAScript logic entry point has been added:",
-        targetEntryPointSourceFileAbsolutePath,
-        "We are sorry, but current YDA version does not support the building of ECMAScript logic entry points added " +
-          "after the starting of YDA. Please restart the YDA."
-      ].join("\n")
+      description:
+          [
+            "New ECMAScript logic entry point has been added:",
+            targetEntryPointSourceFileAbsolutePath,
+            "We are sorry, but current YDA version does not support the building of ECMAScript logic entry points added " +
+              "after the starting of YDA. Please restart the YDA."
+          ].
+              join("\n")
     });
   }
 
 
-  /* ─── Other ────────────────────────────────────────────────────────────────────────────────────────────────────── */
+  /* ┅┅┅ Other ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
   /* [ Theory ] Although it is a rare case, same directory alias (e.g. "@components") could refer to different
   *    directory depending on entry points group. Because the `SourceCodeSelectiveReprocessingHelper` does not
   *    respect the specific entry points group, all aliases definition must be merged herewith without overwriting. */
@@ -422,7 +450,9 @@ class ECMA_ScriptLogicProcessor {
             newElements: correspondingDirectoriesAbsolutePaths
           });
         }
+
       }
+
     }
 
     return unifiedDirectoriesAliasesAndTheirAbsolutePatsMap;
@@ -434,10 +464,11 @@ class ECMA_ScriptLogicProcessor {
 
 namespace ECMA_ScriptLogicProcessor {
 
-  export type EntryPointsSourceFilesAbsolutePathsAndWebpackConfigurationNamesMap = Map<
-    EntryPointsSourceFilesAbsolutePathsAndWebpackConfigurationNamesMap.EntryPointSourceFileAbsolutePath,
-    EntryPointsSourceFilesAbsolutePathsAndWebpackConfigurationNamesMap.WebpackConfigurationName
-  >;
+  export type EntryPointsSourceFilesAbsolutePathsAndWebpackConfigurationNamesMap =
+      Map<
+        EntryPointsSourceFilesAbsolutePathsAndWebpackConfigurationNamesMap.EntryPointSourceFileAbsolutePath,
+        EntryPointsSourceFilesAbsolutePathsAndWebpackConfigurationNamesMap.WebpackConfigurationName
+      >;
 
   export namespace EntryPointsSourceFilesAbsolutePathsAndWebpackConfigurationNamesMap {
     export type EntryPointSourceFileAbsolutePath = string;

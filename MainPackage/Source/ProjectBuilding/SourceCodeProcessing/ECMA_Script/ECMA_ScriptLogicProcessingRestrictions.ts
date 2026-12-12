@@ -1,12 +1,10 @@
 namespace ECMA_ScriptLogicProcessingRestrictions {
 
-  export const supportedEntryPointsSourceFilesNamesExtensionsWithoutLeadingDots: ReadonlySet<string> = new Set([
-    "js", "mjs", "ts", "mts", "jsx", "tsx"
-  ]);
+  export const supportedEntryPointsSourceFilesNamesExtensionsWithoutLeadingDots: ReadonlySet<string> =
+      new Set([ "js", "mjs", "ts", "mts", "jsx", "tsx" ]);
 
-  export const supportedAdditionalFilesNamesExtensionsWithoutLeadingDotsOfChildrenFiles: ReadonlySet<string> = new Set([
-    "jsx", "tsx", "vue"
-  ]);
+  export const supportedAdditionalFilesNamesExtensionsWithoutLeadingDotsOfChildrenFiles: ReadonlySet<string> =
+      new Set([ "jsx", "tsx", "vue" ]);
 
   export const supportedOutputFilesNamesExtensionsWithoutLeadingDots: ReadonlyArray<string> = [ "js" ];
 
