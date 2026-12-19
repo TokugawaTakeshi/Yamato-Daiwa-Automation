@@ -1,12 +1,14 @@
-/* ─── Normalized Settings ────────────────────────────────────────────────────────────────────────────────────────── */
+/* ━━━ < Imports ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/* ┅┅┅ Normalized Settings ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import type FontsProcessingSettings__Normalized from "@FontsProcessing/FontsProcessingSettings__Normalized";
 import type AssetsProcessingSettingsGenericProperties__Normalized from
     "@ProjectBuilding/Common/NormalizedConfig/AssetsProcessingSettingsGenericProperties__Normalized";
 
-/* ─── Settings Representatives ───────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Settings Representatives ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import type ProjectBuildingMasterConfigRepresentative from "@ProjectBuilding/ProjectBuildingMasterConfigRepresentative";
 import AssetsProcessingSettingsRepresentative from
     "@ProjectBuilding/Common/SettingsRepresentatives/AssetsProcessingSettingsRepresentative";
+/* ━━━ Imports > ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 
 export default class FontsProcessingSettingsRepresentative extends AssetsProcessingSettingsRepresentative<
@@ -40,10 +42,12 @@ export default class FontsProcessingSettingsRepresentative extends AssetsProcess
     this.assetsProcessingCommonSettings = fontsManagementSettings.common;
     this.relevantAssetsGroupsSettingsMappedByGroupID = fontsManagementSettings.assetsGroups;
 
-    this.relevantSourceFilesGlobSelectors = Array.from(this.relevantAssetsGroupsSettingsMappedByGroupID.values()).map(
-        (fontsGroupSettings: FontsProcessingSettings__Normalized.AssetsGroup): string =>
-            fontsGroupSettings.sourceFilesGlobSelector
-    );
+    this.relevantSourceFilesGlobSelectors =
+        Array.from(this.relevantAssetsGroupsSettingsMappedByGroupID.values()).
+            map(
+              (fontsGroupSettings: FontsProcessingSettings__Normalized.AssetsGroup): string =>
+                    fontsGroupSettings.sourceFilesGlobSelector
+            );
 
   }
 

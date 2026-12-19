@@ -56,7 +56,7 @@ class MarkupEntryPointVinylFile extends VinylFileClass {
       contents: Buffer.isBuffer(initialPlainVinylFile.contents) ? initialPlainVinylFile.contents : Buffer.from("")
     });
 
-    this.sourceAbsolutePath = ImprovedPath.replacePathSeparatorsToForwardSlashes(initialPlainVinylFile.path);
+    this.sourceAbsolutePath = ImprovedPath.replaceSeparatorsToForwardSlashes(initialPlainVinylFile.path);
 
     this.markupProcessingSettingsRepresentative = markupProcessingSettingsRepresentative;
 

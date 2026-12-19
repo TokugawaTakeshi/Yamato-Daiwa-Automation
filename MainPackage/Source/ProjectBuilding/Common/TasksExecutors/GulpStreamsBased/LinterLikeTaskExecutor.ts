@@ -206,7 +206,7 @@ abstract class LinterLikeTaskExecutor<SourceFileCheckingIssue extends ParsedJSON
   private async registerFoundFileMentionedInCache(targetFile: VinylFile): Promise<GulpStreamModifier.CompletionSignals> {
 
     const targetFileRelativePath__alwaysFrowardSlashesPathSeparators: string =
-        ImprovedPath.replacePathSeparatorsToForwardSlashes(targetFile.relative);
+        ImprovedPath.replaceSeparatorsToForwardSlashes(targetFile.relative);
 
     if (
       this.isFirstGulpPipelinePass &&
@@ -223,7 +223,7 @@ abstract class LinterLikeTaskExecutor<SourceFileCheckingIssue extends ParsedJSON
 
   private areUpToDateCheckingResultsForSpecificFilePresentsInCache(targetFile: VinylFile): boolean {
     return this.sourceFilesCheckingCachedResults.
-        files[ImprovedPath.replacePathSeparatorsToForwardSlashes(targetFile.relative)]?.
+        files[ImprovedPath.replaceSeparatorsToForwardSlashes(targetFile.relative)]?.
         modificationDateTime__ISO_8601 ===
             targetFile.stat?.mtime.toISOString();
   }
@@ -257,7 +257,7 @@ abstract class LinterLikeTaskExecutor<SourceFileCheckingIssue extends ParsedJSON
     Logger.logInfo({
       mustOutputIf: this.logging.checkingStart,
       title: `${ this.TASK_TITLE_FOR_LOGGING }, file checking started...`,
-      description: `Path: ${ ImprovedPath.replacePathSeparatorsToForwardSlashes(targetFile.relative) }`
+      description: `Path: ${ ImprovedPath.replaceSeparatorsToForwardSlashes(targetFile.relative) }`
     });
 
     return Promise.resolve(GulpStreamModifier.CompletionSignals.PASSING_ON);
@@ -296,7 +296,7 @@ abstract class LinterLikeTaskExecutor<SourceFileCheckingIssue extends ParsedJSON
     Logger.logSuccess({
       mustOutputIf: this.logging.completionWithoutIssues && fileCheckingIssues.length === 0,
       title: `${ this.TASK_TITLE_FOR_LOGGING }, no issues found in the file`,
-      description: `Path: ${ ImprovedPath.replacePathSeparatorsToForwardSlashes(targetSourceFile.relative) }`
+      description: `Path: ${ ImprovedPath.replaceSeparatorsToForwardSlashes(targetSourceFile.relative) }`
     });
 
     return Promise.resolve(GulpStreamModifier.CompletionSignals.PASSING_ON);

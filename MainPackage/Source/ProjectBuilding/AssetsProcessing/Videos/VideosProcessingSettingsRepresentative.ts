@@ -1,12 +1,14 @@
-/* ─── Normalized Settings ────────────────────────────────────────────────────────────────────────────────────────── */
+/* ━━━ < Imports ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/* ┅┅┅ Normalized Settings ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import type VideosProcessingSettings__Normalized from "@VideosProcessing/VideosProcessingSettings__Normalized";
 import type AssetsProcessingSettingsGenericProperties__Normalized from
     "@ProjectBuilding/Common/NormalizedConfig/AssetsProcessingSettingsGenericProperties__Normalized";
 
-/* ─── Settings Representatives ───────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Settings Representatives ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import type ProjectBuildingMasterConfigRepresentative from "@ProjectBuilding/ProjectBuildingMasterConfigRepresentative";
 import AssetsProcessingSettingsRepresentative from
     "@ProjectBuilding/Common/SettingsRepresentatives/AssetsProcessingSettingsRepresentative";
+/* ━━━ Imports > ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 
 export default class VideosProcessingSettingsRepresentative extends AssetsProcessingSettingsRepresentative<
@@ -40,10 +42,12 @@ export default class VideosProcessingSettingsRepresentative extends AssetsProces
     this.assetsProcessingCommonSettings = videosManagementSettings.common;
     this.relevantAssetsGroupsSettingsMappedByGroupID = videosManagementSettings.assetsGroups;
 
-    this.relevantSourceFilesGlobSelectors = Array.from(this.relevantAssetsGroupsSettingsMappedByGroupID.values()).map(
-      (videosGroupSettings: VideosProcessingSettings__Normalized.AssetsGroup): string =>
-          videosGroupSettings.sourceFilesGlobSelector
-    );
+    this.relevantSourceFilesGlobSelectors =
+        Array.from(this.relevantAssetsGroupsSettingsMappedByGroupID.values()).
+            map(
+              (videosGroupSettings: VideosProcessingSettings__Normalized.AssetsGroup): string =>
+                  videosGroupSettings.sourceFilesGlobSelector
+            );
 
   }
 

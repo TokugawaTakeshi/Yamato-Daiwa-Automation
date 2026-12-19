@@ -1,27 +1,28 @@
-/* ─── Restrictions ───────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ━━━ < Imports ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+import AssetsProcessingRawSettingsNormalizer from
+    "@ProjectBuilding/Common/RawSettingsNormalizers/AssetsProcessingRawSettingsNormalizer";
+
+/* ┅┅┅ Restrictions ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import ImagesProcessingRestrictions from "@ImagesProcessing/ImagesProcessingRestrictions";
 
-/* ─── Default Settings ───────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Default Settings ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import ImagesProcessingSettings__Default from "@ImagesProcessing/ImagesProcessingSettings__Default";
 
-/* ─── Raw Valid Settings ─────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Raw Valid Settings ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import type ImagesProcessingSettings__FromFile__RawValid from "@ImagesProcessing/ImagesProcessingSettings__FromFile__RawValid";
 
-/* ─── Normalized Settings ────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Normalized Settings ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import type ProjectBuildingCommonSettings__Normalized from
     "@ProjectBuilding:Common/NormalizedConfig/ProjectBuildingCommonSettings__Normalized";
 import type ImagesProcessingSettings__Normalized from "@ImagesProcessing/ImagesProcessingSettings__Normalized";
 import type AssetsProcessingSettingsGenericProperties__Normalized from
     "@ProjectBuilding/Common/NormalizedConfig/AssetsProcessingSettingsGenericProperties__Normalized";
 
-/* ─── Superclass ─────────────────────────────────────────────────────────────────────────────────────────────────── */
-import AssetsProcessingRawSettingsNormalizer from
-      "@ProjectBuilding/Common/RawSettingsNormalizers/AssetsProcessingRawSettingsNormalizer";
-
-/* ─── Utils ──────────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Utils ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import DotYDA_DirectoryManager from "@Utils/DotYDA_DirectoryManager";
 import { isNotUndefined } from "@yamato-daiwa/es-extensions";
 import { ImprovedPath, ImprovedGlob } from "@yamato-daiwa/es-extensions-nodejs";
+/* ━━━ Imports > ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 
 export default class ImagesProcessingRawSettingsNormalizer extends AssetsProcessingRawSettingsNormalizer {
@@ -33,21 +34,23 @@ export default class ImagesProcessingRawSettingsNormalizer extends AssetsProcess
     {
       imagesProcessingSettings__fromFile__rawValid,
       commonSettings__normalized
-    }: Readonly<{
-      imagesProcessingSettings__fromFile__rawValid: ImagesProcessingSettings__FromFile__RawValid;
-      commonSettings__normalized: ProjectBuildingCommonSettings__Normalized;
-    }>
+    }:
+        Readonly<{
+          imagesProcessingSettings__fromFile__rawValid: ImagesProcessingSettings__FromFile__RawValid;
+          commonSettings__normalized: ProjectBuildingCommonSettings__Normalized;
+        }>
   ): ImagesProcessingSettings__Normalized {
 
     const dataHoldingSelfInstance: ImagesProcessingRawSettingsNormalizer =
+
         new ImagesProcessingRawSettingsNormalizer({
 
-          ...isNotUndefined(commonSettings__normalized.tasksAndSourceFilesSelection) ? {
-            assetsGroupsIDsSelection: commonSettings__normalized.tasksAndSourceFilesSelection.imagesProcessing
-          } : null,
+          ...isNotUndefined(commonSettings__normalized.tasksAndSourceFilesSelection) ?
+              { assetsGroupsIDsSelection: commonSettings__normalized.tasksAndSourceFilesSelection.imagesProcessing } :
+              null,
 
-          supportedSourceFilesNamesExtensionsWithoutLeadingDots: ImagesProcessingRestrictions.
-              supportedSourceFilesNamesExtensionsWithoutLeadingDots,
+          supportedSourceFilesNamesExtensionsWithoutLeadingDots:
+              ImagesProcessingRestrictions.supportedSourceFilesNamesExtensionsWithoutLeadingDots,
 
           imagesProcessingSettings__fromFile__rawValid,
 
@@ -68,6 +71,7 @@ export default class ImagesProcessingRawSettingsNormalizer extends AssetsProcess
             ImagesProcessingSettings__Default.periodBetweenFileUpdatingAndRebuildingStarting__seconds,
 
         imagesOptimization:
+
             ImagesProcessingRawSettingsNormalizer.normalizeImagesOptimizationCommonSettings(
               commonSettings__normalized,
               imagesProcessingSettings__fromFile__rawValid.common?.imagesOptimization
@@ -76,9 +80,11 @@ export default class ImagesProcessingRawSettingsNormalizer extends AssetsProcess
       },
 
       assetsGroups:
+
           dataHoldingSelfInstance.createNormalizedAssetsGroupsSettings(
             dataHoldingSelfInstance.imagesProcessingSettings__fromFile__rawValid.assetsGroups,
-            dataHoldingSelfInstance.completeAssetsGroupNormalizedSettingsCommonPropertiesUntilImagesGroupNormalizedSettings.
+            dataHoldingSelfInstance.
+                completeAssetsGroupNormalizedSettingsCommonPropertiesUntilImagesGroupNormalizedSettings.
                 bind(dataHoldingSelfInstance)
           ),
 

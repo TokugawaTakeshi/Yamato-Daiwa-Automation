@@ -5,10 +5,10 @@ import {
   UnexpectedEventError,
   FileReadingFailedError,
   RawObjectDataProcessor,
-  extractLastExtensionOfFileName,
+  getLastExtensionOfFileNameByPath,
   addElementsToSet,
   createSetBasedOnOtherSet,
-  replaceArrayElementsByIndexesImmutably,
+  replaceArrayElementsByIndexes,
   mergeSets,
   isString,
   isNonEmptyString,
@@ -147,7 +147,7 @@ class SourceCodeSelectiveReprocessingHelper {
       new Set(
         initializationProperties.initialEntryPointsSourceFilesAbsolutePaths.map(
           (entryPointFileAbsolutePath__potentiallyWithOperatingSystemDependentPathSeparators: string): string =>
-              ImprovedPath.replacePathSeparatorsToForwardSlashes(
+              ImprovedPath.replaceSeparatorsToForwardSlashes(
                 entryPointFileAbsolutePath__potentiallyWithOperatingSystemDependentPathSeparators
               )
         )
@@ -612,7 +612,7 @@ class SourceCodeSelectiveReprocessingHelper {
 
     let possibleIntermediatePathsOfChildFileWithResolvedAlias: Set<string> = new Set();
 
-    const segmentsOfChildFileRawPath: ReadonlyArray<string> = ImprovedPath.explodePathToSegments(childFileRawPath);
+    const segmentsOfChildFileRawPath: ReadonlyArray<string> = ImprovedPath.explodeToSegments(childFileRawPath);
     const firstSegmentOfChildFileRawPath: string | undefined = segmentsOfChildFileRawPath[0];
 
     if (isNonEmptyString(firstSegmentOfChildFileRawPath)) {
@@ -620,10 +620,11 @@ class SourceCodeSelectiveReprocessingHelper {
         this.directoriesAliasesAndTheirAbsolutePatsMap.get(firstSegmentOfChildFileRawPath) ?? new Set<string>(),
         (absolutePathOfDirectoryOnWhichAliasedFirstPathSegmentCouldRefer: string): string =>
             ImprovedPath.joinSegments(
-              replaceArrayElementsByIndexesImmutably({
+              replaceArrayElementsByIndexes({
                 targetArray: segmentsOfChildFileRawPath,
                 index: 0,
-                newElement: absolutePathOfDirectoryOnWhichAliasedFirstPathSegmentCouldRefer
+                newElement: absolutePathOfDirectoryOnWhichAliasedFirstPathSegmentCouldRefer,
+                mutably: false
               }),
               { alwaysForwardSlashSeparators: true }
             )
@@ -675,7 +676,7 @@ class SourceCodeSelectiveReprocessingHelper {
     const possibleAbsolutePathsOfTargetChildFile__forwardSlashSeparators: Set<string> = new Set();
 
     const explicitlySpecifiedLastFileNameExtensionInChildrenFileRawPath: string | null =
-        extractLastExtensionOfFileName({ targetPath: childFileRawPath, withLeadingDot: false });
+        getLastExtensionOfFileNameByPath({ targetPath: childFileRawPath, withLeadingDot: false });
 
     /* [ Approach ]
     * The second condition of if-branch is aimed to the processing of paths with multiple files names extensions.

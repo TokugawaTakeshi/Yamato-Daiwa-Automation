@@ -147,7 +147,7 @@ export default class FontsProcessor extends GulpStreamsBasedAssetsProcessor<
   private static async postProcessFile(processedFontFile: AssetVinylFile): Promise<GulpStreamModifier.CompletionSignals> {
 
     FontsProcessingSharedState.sourceFilesAbsolutePathsAndOutputFilesActualPathsMap.set(
-      ImprovedPath.replacePathSeparatorsToForwardSlashes(processedFontFile.sourceAbsolutePath),
+      ImprovedPath.replaceSeparatorsToForwardSlashes(processedFontFile.sourceAbsolutePath),
         ImprovedPath.joinSegments(
           [ processedFontFile.outputDirectoryAbsolutePath, processedFontFile.basename ],
           { alwaysForwardSlashSeparators: true }

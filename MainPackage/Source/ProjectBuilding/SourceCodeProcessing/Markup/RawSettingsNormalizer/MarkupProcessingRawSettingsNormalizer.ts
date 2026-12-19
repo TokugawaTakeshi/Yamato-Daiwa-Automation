@@ -30,7 +30,6 @@ import markupProcessingRawSettingsNormalizerLocalization__english from
 /* ┅┅┅ Utils ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import {
   appendLastFileNameExtension,
-  removeAllFileNameExtensions,
   stringifyAndFormatArbitraryValue,
   removeSetElementsByPredicates,
   isArbitraryObject,
@@ -45,6 +44,8 @@ import {
 import type { ArbitraryObject, WarningLog } from "@yamato-daiwa/es-extensions";
 import isSubdirectory from "@Incubators/@yamato-daiwa/es-extensions-nodejs/isSubdirectory";
 import { ObjectDataFilesProcessor, ImprovedPath } from "@yamato-daiwa/es-extensions-nodejs";
+import { FilesAndDirectoriesPathsParser } from
+    "@Incubators/@yamato-daiwa/es-extensions/Strings/FilesAndDirectoriesPathsParser";
 /* ━━━ Imports > ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 
@@ -453,18 +454,30 @@ class MarkupProcessingRawSettingsNormalizer extends SourceCodeProcessingRawSetti
         { alwaysForwardSlashSeparators: true }
       );
 
-      const derivedPagesAndStatesMap: Map<
-        MarkupProcessingSettings__Normalized.StaticPreview.PagesVariations.StateDependent.DerivedFileAbsolutePath,
-        ArbitraryObject
-      > = new Map();
+      const derivedPagesAndStatesMap:
+          Map<
+            MarkupProcessingSettings__Normalized.StaticPreview.PagesVariations.StateDependent.DerivedFileAbsolutePath,
+            ArbitraryObject
+          > =
+              new Map();
 
       for (
-        const [ fineNamePostfix, stateData ] of
+        const [ fileNamePostfix, stateData ] of
             Object.entries(stateDependentPageVariationsData.$stateDependentVariations)
       ) {
 
+        const {
+          rootAndDirectory,
+          fileNameWithoutExtensions,
+          fileNameExtensions
+        }: FilesAndDirectoriesPathsParser.ParsedPath.EmptyStringsForAbsentingParts =
+            FilesAndDirectoriesPathsParser.parse({
+              targetPath: markupSourceFileFileAbsolutePath,
+              mustReturnAbsentingPartsAsEmptyStrings: true
+            });
+
         const derivedFileAbsolutePath: string =
-            `${ removeAllFileNameExtensions(markupSourceFileFileAbsolutePath) }${ fineNamePostfix }.pug`;
+            `${ rootAndDirectory }/${ fileNameWithoutExtensions }${ fileNamePostfix }.${ fileNameExtensions.join(".") }`;
 
         if (!isArbitraryObject(stateData)) {
           Logger.throwErrorWithFormattedMessage({

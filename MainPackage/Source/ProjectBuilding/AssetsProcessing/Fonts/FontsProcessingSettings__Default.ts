@@ -1,24 +1,28 @@
-const FontsProcessingSettings__Default: Readonly<{
+const FontsProcessingSettings__Default:
 
-  periodBetweenFileUpdatingAndRebuildingStarting__seconds: number;
+    Readonly<{
 
-  logging: Readonly<{
-    filesPaths: boolean;
-    filesCount: boolean;
-    filesWatcherEvents: boolean;
-  }>;
+      periodBetweenFileUpdatingAndRebuildingStarting__seconds: number;
 
-}> = {
+      logging: Readonly<{
+        filesPaths: boolean;
+        filesCount: boolean;
+        filesWatcherEvents: boolean;
+      }>;
 
-  periodBetweenFileUpdatingAndRebuildingStarting__seconds: 1,
+    }> =
 
-  logging: {
-    filesPaths: true,
-    filesCount: true,
-    filesWatcherEvents: true
-  }
+        {
 
-};
+          periodBetweenFileUpdatingAndRebuildingStarting__seconds: 1,
+
+          logging: {
+            filesPaths: true,
+            filesCount: true,
+            filesWatcherEvents: true
+          }
+
+        };
 
 
 export default FontsProcessingSettings__Default;

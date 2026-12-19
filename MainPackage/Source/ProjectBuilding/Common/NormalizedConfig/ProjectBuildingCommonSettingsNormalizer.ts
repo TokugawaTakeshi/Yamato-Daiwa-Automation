@@ -43,7 +43,7 @@ export default abstract class ProjectBuildingCommonSettingsNormalizer {
   ): ProjectBuildingCommonSettings__Normalized {
 
     const consumingProjectRootDirectoryAbsolutePath__forwardSlashes: string = ImprovedPath.
-        replacePathSeparatorsToForwardSlashes(consumingProjectRootDirectoryAbsolutePath);
+        replaceSeparatorsToForwardSlashes(consumingProjectRootDirectoryAbsolutePath);
 
     const actualPublicDirectoryRelativePath: string | undefined =
         commonSettings__fromFile__rawValid.publicDirectoriesRelativePaths?.[projectBuildingMode];

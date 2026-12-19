@@ -237,7 +237,7 @@ export default class ECMA_ScriptLogicProcessingRawSettingsNormalizer extends Sou
         EntryPointsGroup.Distributing | undefined =
             entryPointsGroupSettings__rawValid.distributing;
 
-    const typeScriptConfigurationFileRelativePath: string = ImprovedPath.replacePathSeparatorsToForwardSlashes(
+    const typeScriptConfigurationFileRelativePath: string = ImprovedPath.replaceSeparatorsToForwardSlashes(
       entryPointsGroupSettings__rawValid.typeScriptConfigurationFileRelativePath ??
       ECMA_ScriptLogicProcessingSettings__Default.typeScriptConfigurationFileRelativePath
     );

@@ -148,7 +148,7 @@ export default class AudiosProcessor extends GulpStreamsBasedAssetsProcessor<
   private static async postProcessFile(processedAudioFile: AssetVinylFile): Promise<GulpStreamModifier.CompletionSignals> {
 
     AudiosProcessingSharedState.sourceFilesAbsolutePathsAndOutputFilesActualPathsMap.set(
-      ImprovedPath.replacePathSeparatorsToForwardSlashes(processedAudioFile.sourceAbsolutePath),
+      ImprovedPath.replaceSeparatorsToForwardSlashes(processedAudioFile.sourceAbsolutePath),
         ImprovedPath.joinSegments(
           [ processedAudioFile.outputDirectoryAbsolutePath, processedAudioFile.basename ],
           { alwaysForwardSlashSeparators: true }

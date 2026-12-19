@@ -27,7 +27,7 @@ import {
   RawObjectDataProcessor,
   PoliteErrorsMessagesBuilder,
   Logger,
-  replaceArrayElementsByIndexesImmutably,
+  replaceArrayElementsByIndexes,
   splitString,
   cropArray,
   cropString,
@@ -356,7 +356,7 @@ class ECMA_ScriptSourceCodeLinter extends LinterLikeTaskExecutor<ECMA_ScriptSour
       /* [ Maintainability ] Keep these variables for easier debugging. */
       codeFragmentBeforeHighlighting = cropArray({
         fromStart: true,
-        targetArray: replaceArrayElementsByIndexesImmutably({
+        targetArray: replaceArrayElementsByIndexes({
           targetArray: sourceCodeExplodedToLines,
           index: rawIssue.line - 1,
           newElement: rawIssue.column > 1 ?
@@ -366,7 +366,8 @@ class ECMA_ScriptSourceCodeLinter extends LinterLikeTaskExecutor<ECMA_ScriptSour
               endingCharacterNumber__numerationFrom1: rawIssue.column - 1,
               mustThrowErrorIfSpecifiedCharactersNumbersIsOutOfRange: true
             }) :
-            ""
+            "",
+          mutably: false
         }),
         startingElementNumber__numerationFrom1: limitMinimalValue({
           targetNumber: rawIssue.line - this.DISPLAYING_LINES_COUNT_BEFORE_ISSUED_LINE_IN_CODE_LISTING_OF_REPORT,
@@ -379,7 +380,7 @@ class ECMA_ScriptSourceCodeLinter extends LinterLikeTaskExecutor<ECMA_ScriptSour
 
       highlightedCodeFragment = cropArray({
         fromStart: true,
-        targetArray: replaceArrayElementsByIndexesImmutably({
+        targetArray: replaceArrayElementsByIndexes({
           targetArray: sourceCodeExplodedToLines,
           replacements: [
             ...rawIssue.line === rawIssue.endLine ?
@@ -418,7 +419,8 @@ class ECMA_ScriptSourceCodeLinter extends LinterLikeTaskExecutor<ECMA_ScriptSour
                       }
                     ] : []
               ]
-          ]
+          ],
+          mutably: false
         }),
         startingElementNumber__numerationFrom1: rawIssue.line,
         endingElementNumber__numerationFrom1__including: rawIssue.endLine,
@@ -430,7 +432,7 @@ class ECMA_ScriptSourceCodeLinter extends LinterLikeTaskExecutor<ECMA_ScriptSour
 
       codeFragmentAfterHighlighting = cropArray({
         fromStart: true,
-        targetArray: replaceArrayElementsByIndexesImmutably({
+        targetArray: replaceArrayElementsByIndexes({
           targetArray: sourceCodeExplodedToLines,
           index: rawIssue.endLine - 1,
           newElement: lastLineOfHighlightedCodeFragment.length === rawIssue.endColumn ?
@@ -440,7 +442,8 @@ class ECMA_ScriptSourceCodeLinter extends LinterLikeTaskExecutor<ECMA_ScriptSour
                 startingCharacterNumber__numerationFrom1: rawIssue.endColumn,
                 untilEnd: true,
                 mustThrowErrorIfSpecifiedCharactersNumbersIsOutOfRange: true
-              })
+              }),
+          mutably: false
         }),
         startingElementNumber__numerationFrom1: rawIssue.endLine,
         endingElementNumber__numerationFrom1__including: limitMaximalValue({

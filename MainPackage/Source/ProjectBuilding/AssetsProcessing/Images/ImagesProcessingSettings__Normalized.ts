@@ -2,14 +2,22 @@ import type AssetsProcessingSettingsGenericProperties__Normalized from
     "@ProjectBuilding/Common/NormalizedConfig/AssetsProcessingSettingsGenericProperties__Normalized";
 
 
-type ImagesProcessingSettings__Normalized = Readonly<{
-  common: ImagesProcessingSettings__Normalized.Common;
-  assetsGroups: ReadonlyMap<
-    AssetsProcessingSettingsGenericProperties__Normalized.AssetsGroup.ID,
-    ImagesProcessingSettings__Normalized.AssetsGroup
-  >;
-  logging: AssetsProcessingSettingsGenericProperties__Normalized.Logging;
-}>;
+type ImagesProcessingSettings__Normalized =
+
+    Readonly<{
+
+      common: ImagesProcessingSettings__Normalized.Common;
+
+      assetsGroups:
+
+          ReadonlyMap<
+            AssetsProcessingSettingsGenericProperties__Normalized.AssetsGroup.ID,
+            ImagesProcessingSettings__Normalized.AssetsGroup
+          >;
+
+      logging: AssetsProcessingSettingsGenericProperties__Normalized.Logging;
+
+    }>;
 
 
 namespace ImagesProcessingSettings__Normalized {
@@ -21,10 +29,11 @@ namespace ImagesProcessingSettings__Normalized {
       }>;
 
   export namespace Common {
-    export type ImagesOptimization = Readonly<{
-      cachedOptimizedImagesDirectoryAbsolutePath: string;
-      ignoresFilesGlobs: ReadonlySet<string>;
-    }>;
+    export type ImagesOptimization =
+        Readonly<{
+          cachedOptimizedImagesDirectoryAbsolutePath: string;
+          ignoresFilesGlobs: ReadonlySet<string>;
+        }>;
   }
 
   export type AssetsGroup =
@@ -35,9 +44,8 @@ namespace ImagesProcessingSettings__Normalized {
 
   export namespace AssetsGroup {
 
-    export type ImagesOptimization = Readonly<{
-      mustOptimize: boolean;
-    }>;
+    export type ImagesOptimization =
+        Readonly<{ mustOptimize: boolean; }>;
 
   }
 

@@ -1,13 +1,14 @@
-/* ─── Related Classes ────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ━━━ < Imports ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 import AssetsSourceFilesWatcher from "@ProjectBuilding/FilesWatching/Watchers/AssetsSourceFilesWatcher";
 import FilesMasterWatcher from "@ProjectBuilding/FilesWatching/Watchers/FilesMasterWatcher";
 
-/* ─── Settings Representatives ───────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Settings Representatives ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import type AudiosProcessingSettingsRepresentative from "@AudiosProcessing/AudiosProcessingSettingsRepresentative";
 import type ProjectBuildingMasterConfigRepresentative from "@ProjectBuilding/ProjectBuildingMasterConfigRepresentative";
 
-/* ─── Utils ──────────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Utils ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import { isNull } from "@yamato-daiwa/es-extensions";
+/* ━━━ Imports > ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 
 class AudiosSourceFilesWatcher extends AssetsSourceFilesWatcher {
@@ -33,15 +34,17 @@ class AudiosSourceFilesWatcher extends AssetsSourceFilesWatcher {
     {
       audiosProcessingSettingsRepresentative,
       projectBuildingMasterConfigRepresentative
-    }: AudiosSourceFilesWatcher.InitializationRequirements
+    }:
+        AudiosSourceFilesWatcher.InitializationRequirements
   ) {
 
     super({
       ID: "AUDIOS_SOURCE_FILES_WATCHER",
       mustLogEvents: audiosProcessingSettingsRepresentative.loggingSettings.filesWatcherEvents,
       projectBuildingMasterConfigRepresentative,
-      targetFilesNamesExtensionsWithoutLeadingDots: audiosProcessingSettingsRepresentative.
-          supportedSourceFilesNamesExtensionsWithoutLeadingDots,
+      targetFilesNamesExtensionsWithoutLeadingDots:
+          audiosProcessingSettingsRepresentative.
+              supportedSourceFilesNamesExtensionsWithoutLeadingDots,
       outputFilesGlobSelectors: audiosProcessingSettingsRepresentative.actualOutputFilesGlobSelectors,
       targetSourceFilesType__singularForm: "Audio"
     });
@@ -53,10 +56,11 @@ class AudiosSourceFilesWatcher extends AssetsSourceFilesWatcher {
 
 namespace AudiosSourceFilesWatcher {
 
-  export type InitializationRequirements = Readonly<{
-    audiosProcessingSettingsRepresentative: AudiosProcessingSettingsRepresentative;
-    projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative;
-  }>;
+  export type InitializationRequirements =
+      Readonly<{
+        audiosProcessingSettingsRepresentative: AudiosProcessingSettingsRepresentative;
+        projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative;
+      }>;
 
 }
 

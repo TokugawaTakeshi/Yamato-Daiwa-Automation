@@ -8,11 +8,13 @@ import type { RawObjectDataProcessor } from "@yamato-daiwa/es-extensions";
 /* ━━━ Imports > ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 
-type ImagesProcessingSettings__FromFile__RawValid = Readonly<{
-  common?: ImagesProcessingSettings__FromFile__RawValid.Common;
-  assetsGroups: Readonly<{ [groupID: string]: ImagesProcessingSettings__FromFile__RawValid.AssetsGroup; }>;
-  logging?: ImagesProcessingSettings__FromFile__RawValid.Logging;
-}>;
+type ImagesProcessingSettings__FromFile__RawValid =
+
+    Readonly<{
+      common?: ImagesProcessingSettings__FromFile__RawValid.Common;
+      assetsGroups: Readonly<{ [groupID: string]: ImagesProcessingSettings__FromFile__RawValid.AssetsGroup; }>;
+      logging?: ImagesProcessingSettings__FromFile__RawValid.Logging;
+    }>;
 
 
 namespace ImagesProcessingSettings__FromFile__RawValid {
@@ -27,11 +29,12 @@ namespace ImagesProcessingSettings__FromFile__RawValid {
 
   export namespace Common {
 
-    export type ImagesOptimization = Readonly<{
-      cachedOptimizedImagesDirectoryRelativePath?: string;
-      relativePathsOfIgnoredFiles?: ReadonlyArray<string>;
-      relativePathsOfIgnoredDirectories?: ReadonlyArray<string>;
-    }>;
+    export type ImagesOptimization =
+        Readonly<{
+          cachedOptimizedImagesDirectoryRelativePath?: string;
+          relativePathsOfIgnoredFiles?: ReadonlyArray<string>;
+          relativePathsOfIgnoredDirectories?: ReadonlyArray<string>;
+        }>;
 
   }
 
@@ -44,9 +47,7 @@ namespace ImagesProcessingSettings__FromFile__RawValid {
       }>;
 
   export namespace AssetsGroup {
-    export type ImagesOptimization = Readonly<{
-      enabled?: boolean;
-    }>;
+    export type ImagesOptimization = Readonly<{ enabled?: boolean; }>;
   }
 
 

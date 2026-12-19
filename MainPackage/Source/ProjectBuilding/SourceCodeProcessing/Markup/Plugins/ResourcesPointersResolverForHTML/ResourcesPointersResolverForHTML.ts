@@ -42,7 +42,7 @@ import {
   stringifyAndFormatArbitraryValue,
   replaceMatchesWithRegularExpressionToDynamicValue,
   createMapBasedOnOtherMap,
-  extractLastExtensionOfFileName,
+  getLastExtensionOfFileNameByPath,
   filterMap,
   appendLastFileNameExtension,
   explodeURI_PathToSegments,
@@ -1032,7 +1032,7 @@ class ResourcesPointersResolverForHTML {
       );
 
       const explicitlySpecifiedLastFileNameExtensionWithoutDotOfSourceFile: string | null =
-          extractLastExtensionOfFileName({
+          getLastExtensionOfFileNameByPath({
             targetPath: sourceFileComputedAbsolutePathPossiblyWithoutFileNameExtension,
             withLeadingDot: false
           });

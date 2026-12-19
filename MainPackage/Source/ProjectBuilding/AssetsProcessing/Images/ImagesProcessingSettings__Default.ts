@@ -1,34 +1,38 @@
 import ConsumingProjectBuildingModes from "@ProjectBuilding/Common/Restrictions/ConsumingProjectBuildingModes";
 
 
-const ImagesProcessingSettings__Default: Readonly<{
+const ImagesProcessingSettings__Default:
 
-  periodBetweenFileUpdatingAndRebuildingStarting__seconds: number;
+    Readonly<{
 
-  logging: Readonly<{
-    filesPaths: boolean;
-    filesCount: boolean;
-    filesWatcherEvents: boolean;
-  }>;
+      periodBetweenFileUpdatingAndRebuildingStarting__seconds: number;
 
-  mustOptimize: (consumingProjectBuildingMode: ConsumingProjectBuildingModes) => boolean;
+      logging: Readonly<{
+        filesPaths: boolean;
+        filesCount: boolean;
+        filesWatcherEvents: boolean;
+      }>;
 
-}> = {
+      mustOptimize: (consumingProjectBuildingMode: ConsumingProjectBuildingModes) => boolean;
 
-  periodBetweenFileUpdatingAndRebuildingStarting__seconds: 1,
+    }> =
 
-  logging: {
-    filesPaths: true,
-    filesCount: true,
-    filesWatcherEvents: true
-  },
+        {
 
-  mustOptimize:
-      (consumingProjectBuildingMode: ConsumingProjectBuildingModes): boolean =>
-          consumingProjectBuildingMode !== ConsumingProjectBuildingModes.staticPreview &&
-          consumingProjectBuildingMode !== ConsumingProjectBuildingModes.localDevelopment
+          periodBetweenFileUpdatingAndRebuildingStarting__seconds: 1,
 
-};
+          logging: {
+            filesPaths: true,
+            filesCount: true,
+            filesWatcherEvents: true
+          },
+
+          mustOptimize:
+              (consumingProjectBuildingMode: ConsumingProjectBuildingModes): boolean =>
+                  consumingProjectBuildingMode !== ConsumingProjectBuildingModes.staticPreview &&
+                  consumingProjectBuildingMode !== ConsumingProjectBuildingModes.localDevelopment
+
+        };
 
 
 export default ImagesProcessingSettings__Default;

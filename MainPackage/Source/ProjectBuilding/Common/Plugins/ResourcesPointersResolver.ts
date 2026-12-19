@@ -7,7 +7,7 @@ import {
   appendFragmentToURI,
   appendLastFileNameExtension,
   explodeURI_PathToSegments,
-  extractLastExtensionOfFileName,
+  getLastExtensionOfFileNameByPath,
   filterMap,
   getURI_Fragment,
   getURI_PartWithoutFragment,
@@ -95,7 +95,7 @@ abstract class ResourcesPointersResolver {
       );
 
       const explicitlySpecifiedLastFileNameExtensionWithoutDotOfSourceFile: string | null =
-          extractLastExtensionOfFileName({
+          getLastExtensionOfFileNameByPath({
             targetPath: sourceFileComputedAbsolutePathPossiblyWithoutFileNameExtension,
             withLeadingDot: false
           });

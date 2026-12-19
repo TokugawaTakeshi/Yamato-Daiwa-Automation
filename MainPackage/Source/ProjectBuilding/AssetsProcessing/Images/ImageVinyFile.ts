@@ -29,7 +29,8 @@ class ImageVinyFile extends AssetVinylFile<ImagesProcessingSettings__Normalized.
       consumingProjectRootDirectoryAbsolutePath,
       cachedOptimizedImagesDirectoryAbsolutePath,
       ...constructorParameter
-    }: ImageVinyFile.ConstructorParameter
+    }:
+        ImageVinyFile.ConstructorParameter
   ) {
 
     super(constructorParameter);
@@ -46,7 +47,7 @@ class ImageVinyFile extends AssetVinylFile<ImagesProcessingSettings__Normalized.
 
     /* [ Theory ]
      * `this.stats` (means the stats of the Vinyl file) is still null here, and even it will become non null,
-     *   it will be the date time current to closest one, not the modification datetime of the source file.  */
+     *   it will be the date time current to the closest one, not the modification datetime of the source file. */
     this.sourceFileLastModificationDateTime__ISO8601 = FileSystem.statSync(this.sourceAbsolutePath).mtime.toISOString();
 
     if (mustBeOptimizedIfNoAlreadyOptimizedCachedFile) {

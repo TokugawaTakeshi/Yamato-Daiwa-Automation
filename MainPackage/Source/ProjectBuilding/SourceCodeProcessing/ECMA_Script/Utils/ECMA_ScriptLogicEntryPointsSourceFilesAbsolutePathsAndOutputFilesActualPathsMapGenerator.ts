@@ -37,7 +37,7 @@ export default class ECMA_ScriptLogicEntryPointsSourceFilesAbsolutePathsAndOutpu
 
       for (const sourceFileAbsolutePath of sourceFilesAbsolutePaths) {
         entryPointsSourceFilesAbsolutePathsAndOutputFilesActualPathsMap.set(
-          ImprovedPath.replacePathSeparatorsToForwardSlashes(sourceFileAbsolutePath),
+          ImprovedPath.replaceSeparatorsToForwardSlashes(sourceFileAbsolutePath),
           ECMA_ScriptLogicEntryPointsSourceFilesAbsolutePathsAndOutputFilesActualPathsMapGenerator.
               getEntryPointsOutputFileActualAbsolutePath(sourceFileAbsolutePath, entryPointsGroupNormalizedSettings)
         );

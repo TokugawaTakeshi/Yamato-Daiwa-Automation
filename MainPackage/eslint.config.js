@@ -1,24 +1,31 @@
 const YamatoDaiwaStyleGuides = require("@yamato-daiwa/style_guides/ECMAScript");
+const { setNodeJS_Scope } = require("@yamato-daiwa/style_guides/ESLintUtils");
 
 
 module.exports = [
+
   {
     ignores: [
       "EntryPoint.js",
       "ForDocumentation.js"
     ]
   },
+
   ...YamatoDaiwaStyleGuides,
+
+  setNodeJS_Scope([ "Source/**/*.ts" ]),
+
   {
     languageOptions: {
       globals: {
         __IS_DEVELOPMENT_BUILDING_MODE__: "readonly",
-        __IS_PRODUCTION_BUILDING_MODE__: "readonly",
-        NodeJS: "readonly"
+        __IS_PRODUCTION_BUILDING_MODE__: "readonly"
       }
     }
   },
+
   {
+
     files: [
       "**/*Settings__FromFile__RawValid.ts",
       "ProjectBuildingConfig__FromFile__RawValid.ts",
@@ -28,6 +35,7 @@ module.exports = [
       "Source/ProjectBuilding/SourceCodeProcessing/Markup/Worktypes/PagesVariationsMetadata.ts",
       "Source/Utils/Gulp/TasksTypes/*.ts"
     ],
+
     rules: {
 
       /* The merging of type/interface and namespace is completely valid TypeScript, but @typescript-eslint community
@@ -35,5 +43,7 @@ module.exports = [
       "@typescript-eslint/no-redeclare": "off"
 
     }
+
   }
+
 ];

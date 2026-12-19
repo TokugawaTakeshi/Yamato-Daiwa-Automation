@@ -1,13 +1,14 @@
-/* ─── Related Classes ────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ━━━ < Imports ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 import AssetsSourceFilesWatcher from "@ProjectBuilding/FilesWatching/Watchers/AssetsSourceFilesWatcher";
 import FilesMasterWatcher from "@ProjectBuilding/FilesWatching/Watchers/FilesMasterWatcher";
 
-/* ─── Settings Representatives ───────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Settings Representatives ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import type FontsProcessingSettingsRepresentative from "@FontsProcessing/FontsProcessingSettingsRepresentative";
 import type ProjectBuildingMasterConfigRepresentative from "@ProjectBuilding/ProjectBuildingMasterConfigRepresentative";
 
-/* ─── Utils ──────────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Utils ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import { isNull } from "@yamato-daiwa/es-extensions";
+/* ━━━ Imports > ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 
 class FontsSourceFilesWatcher extends AssetsSourceFilesWatcher {
@@ -33,15 +34,17 @@ class FontsSourceFilesWatcher extends AssetsSourceFilesWatcher {
     {
       fontsProcessingSettingsRepresentative,
       projectBuildingMasterConfigRepresentative
-    }: FontsSourceFilesWatcher.InitializationRequirements
+    }:
+        FontsSourceFilesWatcher.InitializationRequirements
   ) {
 
     super({
       ID: "FONTS_SOURCE_FILES_WATCHER",
       mustLogEvents: fontsProcessingSettingsRepresentative.loggingSettings.filesWatcherEvents,
       projectBuildingMasterConfigRepresentative,
-      targetFilesNamesExtensionsWithoutLeadingDots: fontsProcessingSettingsRepresentative.
-          supportedSourceFilesNamesExtensionsWithoutLeadingDots,
+      targetFilesNamesExtensionsWithoutLeadingDots:
+          fontsProcessingSettingsRepresentative.
+              supportedSourceFilesNamesExtensionsWithoutLeadingDots,
       outputFilesGlobSelectors: fontsProcessingSettingsRepresentative.actualOutputFilesGlobSelectors,
       targetSourceFilesType__singularForm: "Video"
     });
@@ -53,10 +56,11 @@ class FontsSourceFilesWatcher extends AssetsSourceFilesWatcher {
 
 namespace FontsSourceFilesWatcher {
 
-  export type InitializationRequirements = Readonly<{
-    fontsProcessingSettingsRepresentative: FontsProcessingSettingsRepresentative;
-    projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative;
-  }>;
+  export type InitializationRequirements =
+      Readonly<{
+        fontsProcessingSettingsRepresentative: FontsProcessingSettingsRepresentative;
+        projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative;
+      }>;
 
 }
 

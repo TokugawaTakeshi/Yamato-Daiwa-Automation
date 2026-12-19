@@ -87,7 +87,7 @@ abstract class FilesMasterWatcher {
     }
 
     const targetFileAbsolutePath__forwardSlashesPathSeparators: string = ImprovedPath.
-        replacePathSeparatorsToForwardSlashes(
+        replaceSeparatorsToForwardSlashes(
           targetFileOrDirectoryAbsolutePath__operatingSystemDependentPathSeparators
         );
 

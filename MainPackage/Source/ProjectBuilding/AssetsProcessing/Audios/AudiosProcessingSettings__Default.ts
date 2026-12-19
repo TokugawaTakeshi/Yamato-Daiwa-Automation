@@ -1,24 +1,28 @@
-const AudiosProcessingSettings__Default: Readonly<{
+const AudiosProcessingSettings__Default:
 
-  periodBetweenFileUpdatingAndRebuildingStarting__seconds: number;
+    Readonly<{
 
-  logging: Readonly<{
-    filesPaths: boolean;
-    filesCount: boolean;
-    filesWatcherEvents: boolean;
-  }>;
+      periodBetweenFileUpdatingAndRebuildingStarting__seconds: number;
 
-}> = {
+      logging: Readonly<{
+        filesPaths: boolean;
+        filesCount: boolean;
+        filesWatcherEvents: boolean;
+      }>;
 
-  periodBetweenFileUpdatingAndRebuildingStarting__seconds: 1,
+    }> =
 
-  logging: {
-    filesPaths: true,
-    filesCount: true,
-    filesWatcherEvents: true
-  }
+        {
 
-};
+          periodBetweenFileUpdatingAndRebuildingStarting__seconds: 1,
+
+          logging: {
+            filesPaths: true,
+            filesCount: true,
+            filesWatcherEvents: true
+          }
+
+        };
 
 
 export default AudiosProcessingSettings__Default;

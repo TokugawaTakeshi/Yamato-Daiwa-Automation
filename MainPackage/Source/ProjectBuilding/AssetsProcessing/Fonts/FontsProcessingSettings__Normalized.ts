@@ -2,14 +2,22 @@ import type AssetsProcessingSettingsGenericProperties__Normalized from
     "@ProjectBuilding/Common/NormalizedConfig/AssetsProcessingSettingsGenericProperties__Normalized";
 
 
-type FontsProcessingSettings__Normalized = Readonly<{
-  common: FontsProcessingSettings__Normalized.Common;
-  assetsGroups: ReadonlyMap<
-    AssetsProcessingSettingsGenericProperties__Normalized.AssetsGroup.ID,
-    AssetsProcessingSettingsGenericProperties__Normalized.AssetsGroup
-  >;
-  logging: AssetsProcessingSettingsGenericProperties__Normalized.Logging;
-}>;
+type FontsProcessingSettings__Normalized =
+
+    Readonly<{
+
+      common: FontsProcessingSettings__Normalized.Common;
+
+      assetsGroups:
+
+          ReadonlyMap<
+            AssetsProcessingSettingsGenericProperties__Normalized.AssetsGroup.ID,
+            AssetsProcessingSettingsGenericProperties__Normalized.AssetsGroup
+          >;
+
+      logging: AssetsProcessingSettingsGenericProperties__Normalized.Logging;
+
+    }>;
 
 
 namespace FontsProcessingSettings__Normalized {

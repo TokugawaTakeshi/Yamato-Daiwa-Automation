@@ -1,13 +1,14 @@
-/* ─── Related Classes ────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ━━━ < Imports ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 import AssetsSourceFilesWatcher from "@ProjectBuilding/FilesWatching/Watchers/AssetsSourceFilesWatcher";
 import FilesMasterWatcher from "@ProjectBuilding/FilesWatching/Watchers/FilesMasterWatcher";
 
-/* ─── Settings Representatives ───────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Settings Representatives ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import type ImagesProcessingSettingsRepresentative from "@ImagesProcessing/ImagesProcessingSettingsRepresentative";
 import type ProjectBuildingMasterConfigRepresentative from "@ProjectBuilding/ProjectBuildingMasterConfigRepresentative";
 
-/* ─── Utils ──────────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ┅┅┅ Utils ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 import { isNull } from "@yamato-daiwa/es-extensions";
+/* ━━━ Imports > ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 
 class ImagesSourceFilesWatcher extends AssetsSourceFilesWatcher {
@@ -33,15 +34,17 @@ class ImagesSourceFilesWatcher extends AssetsSourceFilesWatcher {
     {
       imagesProcessingSettingsRepresentative,
       projectBuildingMasterConfigRepresentative
-    }: ImagesSourceFilesWatcher.InitializationRequirements
+    }:
+        ImagesSourceFilesWatcher.InitializationRequirements
   ) {
 
     super({
       ID: "IMAGE_SOURCE_FILES_WATCHER",
       mustLogEvents: imagesProcessingSettingsRepresentative.loggingSettings.filesWatcherEvents,
       projectBuildingMasterConfigRepresentative,
-      targetFilesNamesExtensionsWithoutLeadingDots: imagesProcessingSettingsRepresentative.
-          supportedSourceFilesNamesExtensionsWithoutLeadingDots,
+      targetFilesNamesExtensionsWithoutLeadingDots:
+          imagesProcessingSettingsRepresentative.
+              supportedSourceFilesNamesExtensionsWithoutLeadingDots,
       outputFilesGlobSelectors: imagesProcessingSettingsRepresentative.actualOutputFilesGlobSelectors,
       targetSourceFilesType__singularForm: "Image"
     });
@@ -53,10 +56,11 @@ class ImagesSourceFilesWatcher extends AssetsSourceFilesWatcher {
 
 namespace ImagesSourceFilesWatcher {
 
-  export type InitializationRequirements = Readonly<{
-    imagesProcessingSettingsRepresentative: ImagesProcessingSettingsRepresentative;
-    projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative;
-  }>;
+  export type InitializationRequirements =
+      Readonly<{
+        imagesProcessingSettingsRepresentative: ImagesProcessingSettingsRepresentative;
+        projectBuildingMasterConfigRepresentative: ProjectBuildingMasterConfigRepresentative;
+      }>;
 
 }
 

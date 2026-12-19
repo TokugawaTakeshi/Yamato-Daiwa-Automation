@@ -25,7 +25,7 @@ import Timeout = NodeJS.Timeout;
 import {
   Logger,
   secondsToMilliseconds,
-  extractLastExtensionOfFileName,
+  getLastExtensionOfFileNameByPath,
   isUndefined,
   isNull,
   isNotNull,
@@ -264,7 +264,7 @@ class BrowserLiveReloader {
      * */
     if (
       this.processingOnDemandSettings.enabled &&
-          extractLastExtensionOfFileName({
+          getLastExtensionOfFileNameByPath({
             targetPath: targetFileAbsolutePath__forwardSlashesPathSeparators,
             withLeadingDot: true
           }) === "html"
@@ -330,7 +330,7 @@ class BrowserLiveReloader {
         );
 
     if (
-      extractLastExtensionOfFileName({
+      getLastExtensionOfFileNameByPath({
         targetPath: targetHTML_FileAbsolutePath__forwardSlashesPathSeparators, withLeadingDot: false
       }) !== "html"
     ) {

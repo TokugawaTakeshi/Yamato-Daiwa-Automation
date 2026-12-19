@@ -28,7 +28,7 @@ import generateRevisionHash from "rev-hash";
 import FileSystem from "fs";
 import {
   removeAllFileNameExtensions,
-  extractAllFileNameExtensions,
+  getAllExtensionsOfFileNameByPath,
   addEntriesToMap,
   extractFileNameWithAllExtensionsFromPath,
   isNotUndefined,
@@ -375,13 +375,16 @@ export default class PlainCopyingRawSettingsNormalizer {
     if (mustAppendContentHashPostfixSeparator) {
 
       const fileContent: string = FileSystem.readFileSync(sourceFileAbsolutePath, "utf-8");
-      const fileNameWihtoutExtensions: string = removeAllFileNameExtensions(finalOutputFileNameWithExtensions);
+      const fileNameWithoutExtensions: string = removeAllFileNameExtensions(finalOutputFileNameWithExtensions);
 
       finalOutputFileNameWithExtensions = [
-        fileNameWihtoutExtensions,
+        fileNameWithoutExtensions,
         revisioningSettings?.contentHashPostfixSeparator ?? PlainCopyingSettings__Default.revisioning.contentHashPostfixSeparator,
         generateRevisionHash(fileContent),
-        `.${ extractAllFileNameExtensions({ targetPath: finalOutputFileNameWithExtensions, withLeadingDots: false }).join(".") }`
+        `.${ 
+          getAllExtensionsOfFileNameByPath({ targetPath: finalOutputFileNameWithExtensions, withLeadingDots: false }).
+              join(".") 
+        }`
       ].join("");
 
     }

@@ -147,7 +147,7 @@ export default class VideosProcessor extends GulpStreamsBasedAssetsProcessor<
   private static async postProcessFile(processedVideoFile: AssetVinylFile): Promise<GulpStreamModifier.CompletionSignals> {
 
     VideosProcessingSharedState.sourceFilesAbsolutePathsAndOutputFilesActualPathsMap.set(
-      ImprovedPath.replacePathSeparatorsToForwardSlashes(processedVideoFile.sourceAbsolutePath),
+      ImprovedPath.replaceSeparatorsToForwardSlashes(processedVideoFile.sourceAbsolutePath),
         ImprovedPath.joinSegments(
           [ processedVideoFile.outputDirectoryAbsolutePath, processedVideoFile.basename ],
           { alwaysForwardSlashSeparators: true }

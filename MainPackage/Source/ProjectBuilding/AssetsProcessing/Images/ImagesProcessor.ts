@@ -370,7 +370,7 @@ export default class ImagesProcessor extends GulpStreamsBasedAssetsProcessor<
   private static async postProcessFile(processedImageFile: ImageVinyFile): Promise<GulpStreamModifier.CompletionSignals> {
 
     ImagesProcessingSharedState.sourceFilesAbsolutePathsAndOutputFilesActualPathsMap.set(
-      ImprovedPath.replacePathSeparatorsToForwardSlashes(processedImageFile.sourceAbsolutePath),
+      ImprovedPath.replaceSeparatorsToForwardSlashes(processedImageFile.sourceAbsolutePath),
       ImprovedPath.joinSegments(
         [ processedImageFile.outputDirectoryAbsolutePath, processedImageFile.basename ],
         { alwaysForwardSlashSeparators: true }
